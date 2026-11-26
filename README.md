@@ -1,72 +1,28 @@
 # AAWF Skill
 
-AAWF chooses the right model, tools, prompt, and workflow for each task—reducing unnecessary tokens, retries, compute, cost, and environmental impact while maintaining quality.
+AAWF helps your existing assistant reuse approved work, preserve requirements and verify the result. The current release is **0.7.0-preview.65** for Main, Coding, Research, Work and Everyday. Lite is a separate compatibility option at **0.7.0-preview.22**.
 
-AAWF is a lean workflow skill. It understands the task, detects the AI platform and plan, selects a suitable available model, refines the prompt, limits unnecessary context and agent overhead, completes the task in the current host when requested, verifies the result, and reports an honest efficiency trace.
+## Install
+
+For Codex, copy one complete folder from [skills/](skills/) into your project’s `.agents/skills/` directory, then select it in a fresh chat. For example, copy `skills/aawf-coding` and ask “Use $aawf-coding to fix this bug and verify the result.” Main is also available at the repository root for existing integrations that read `SKILL.md` there.
+
+| Choose one | Folder | Standard archive | Gemini archive |
+| --- | --- | --- | --- |
+| Main | [aawf](skills/aawf/) | [ZIP](downloads/aawf-skill.zip) | [ZIP](downloads/aawf-gemini.zip) |
+| Coding | [aawf-coding](skills/aawf-coding/) | [ZIP](downloads/aawf-coding.zip) | [ZIP](downloads/aawf-coding-gemini.zip) |
+| Research | [aawf-research](skills/aawf-research/) | [ZIP](downloads/aawf-research.zip) | [ZIP](downloads/aawf-research-gemini.zip) |
+| Work | [aawf-work](skills/aawf-work/) | [ZIP](downloads/aawf-work.zip) | [ZIP](downloads/aawf-work-gemini.zip) |
+| Everyday | [aawf-everyday](skills/aawf-everyday/) | [ZIP](downloads/aawf-everyday.zip) | [ZIP](downloads/aawf-everyday-gemini.zip) |
+| Lite | [aawf-lite](skills/aawf-lite/) | [ZIP](downloads/aawf-lite.zip) | [ZIP](downloads/aawf-lite-gemini.zip) |
+
+Claude supports the individual upload archive. For Gemini, extract the Gemini archive and import its files together. A text-only host can use the [ChatGPT instructions](downloads/aawf-chatgpt-instructions.md). For host-specific steps and optional connections, read the [setup guide](SKILL_SETUP.md). The [five-Skill bundle](downloads/aawf-github-ready.zip) includes the complete selectable folders and setup guide.
 
 ## What it does
 
-- Works across ChatGPT, Codex, Claude, Gemini, Ollama, OpenRouter, and other platforms.
-- Uses the visible model picker as the source of truth; plan names such as Free, Plus, or Pro are context, not assumed entitlements.
-- Asks one short setup question when the platform or available model list is unknown.
-- Gives a plain-language recommendation first, with detailed evidence afterward.
-- Provides a short task-specific execution recipe and quality checks for website building, coding, debugging, research, writing, decisions, and routine work.
-- Helps the current model work from a compact brief, read context only when needed, verify once proportionately, and stop when the requested result is complete.
-- Separates first-call token impact from possible session savings caused by avoiding clarification or retries.
-- Reports `No first-call savings` when prompt refinement adds tokens to a small task.
-- Shows a cautious, research-anchored water-impact scenario only for complete model calls that may have been avoided.
+- **Task and workflow selection.** Main handles ordinary tasks directly and can use a field guide or an approved workflow when the task calls for it.
+- **Context filtering.** An optional helper can prepare supplied material when counted future benefit covers the work. Required text and source associations are preserved.
+- **Execution and verification.** The assistant reuses suitable work and checks the affected requirements. For ongoing projects it can maintain a single [project map](skills/aawf/references/project-map-template.md).
+- **Shared task memory.** With an authorized connection, an assistant can save or recall a project checkpoint across participating hosts.
+- **Usage measurement.** Requested reporting records the available evidence and its limits. A shorter response alone cannot establish savings.
 
-## How it starts
-
-If AAWF can see the AI platform and model choices, it gives a direct recommendation. If not, it asks only:
-
-> Which AI tool are you using, and which model names can you see in its model picker? If relevant, include your plan.
-
-This keeps the setup simple while avoiding invented model access.
-
-## What it does not do
-
-AAWF does not route provider calls, automatically switch models, create real sub-agents, access accounts, control hidden reasoning tokens, or claim measured environmental savings without telemetry. Its water figures are clearly labelled scenarios, not provider measurements.
-
-## Install in Codex
-
-1. Download or clone this repository.
-2. Rename the cloned folder to `aawf` if needed, then copy that complete folder into your Codex skills directory.
-3. Restart Codex.
-4. Invoke it explicitly with `$aawf`.
-
-The skill is configured for explicit invocation only.
-
-## Sharjah prototype demo
-
-Use a short request so the audience can see AAWF improve the workflow rather than relying on a long prepared prompt:
-
-```text
-$aawf Build a polished, responsive one-page website for NOVA Study, an AI study companion for high-school students. Create the local files and verify the result.
-```
-
-For the demonstration, show that AAWF:
-
-1. Recognizes the current AI platform, available model, and any named design or coding tool.
-2. Uses a compact brief, targeted context, one proportionate implementation pass, and focused verification.
-3. Delivers the requested result before a short, understandable AAWF summary.
-4. Says `No first-call savings` when clarification made a small prompt longer.
-5. Separates possible avoided-retry tokens from achieved savings.
-6. Shows water only as provider telemetry or a clearly labelled avoided-call research scenario.
-
-For an honest award presentation, describe this as a working skill prototype with deterministic estimation and validated workflow rules. Do not describe the water range as a measurement from the user's live provider.
-
-## Validate locally
-
-Run these commands from the skill folder:
-
-```powershell
-python -m unittest discover -s tests -v
-python scripts/validate_benchmark.py evals/benchmark.jsonl
-```
-
-The benchmark contains 36 cases across coding, debugging, research, writing, architecture, and routine execution.
-
-## License
-
-Apache License 2.0. See [LICENSE](LICENSE).
+Basic use works offline. Connected workflows, memory and reporting require the corresponding service and permissions. The host assistant writes the answer. See [validation](VALIDATION.md) for package checks and the limits of the evidence.

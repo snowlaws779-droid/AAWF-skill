@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Transparent character-based input-token range estimator for AAWF Phase 1."""
+"""Optional character heuristic for supplied text; not calibrated provider usage bounds."""
 
 from __future__ import annotations
 
@@ -32,6 +32,9 @@ class Estimate:
     impact: str
     method: str
     not_measured: tuple[str, ...]
+    accounting_scope: str = "supplied text transformation only; not a completed host workload"
+    achieved_credit_savings: None = None
+    savings_badge_eligible: bool = False
 
 
 @dataclass(frozen=True)
@@ -113,6 +116,8 @@ def estimate(
         impact=impact,
         method="character range: ceil(chars/5) to ceil(chars/3); reduction estimated from net removed characters",
         not_measured=(
+            "skill loading and tool overhead not supplied in these text fields",
+            "already processed original prompt",
             "output tokens",
             "retries",
             "latency",

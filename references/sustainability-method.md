@@ -1,10 +1,10 @@
-# AAWF Sustainability Estimate
+# AAWF Sustainability Reporting
 
-AAWF reports a water-impact scenario only when an entire model call may have been avoided. Token reduction inside a call cannot be converted reliably into water saved without provider telemetry about the model, hardware, location, electricity mix, cooling system, and workload.
+AAWF's mission is to reduce unnecessary AI compute, electricity, and water while keeping answers useful. The gateway currently records provider activity and may calculate provider cost; it does not measure electricity (kWh) or water. Show those fields as **not measured** unless the complete AAWF workload was measured independently. Token reduction inside a call cannot be converted directly into electricity or water saved.
 
-## Evidence bands
+## Published research anchors
 
-Use these only as broad research anchors, not universal conversion factors:
+These are examples of provider- and infrastructure-specific studies, not AAWF values, universal conversion factors, or per-prompt estimates to apply to AAWF:
 
 - **Median text-call anchor:** Google measured a median Gemini Apps text prompt at about `0.26 mL` of water in its production stack. This is provider- and workload-specific.
 - **Efficient-model anchor:** a 2025 infrastructure-aware study estimated several efficient models at under `2 mL` per query across tested input lengths.
@@ -18,11 +18,10 @@ Sources:
 
 ## Reporting rules
 
-1. If no complete call was avoided or forecast, report `Water saving: not claimable`.
-2. If provider telemetry supplies water use, report that value and identify it as telemetry.
-3. For one credibly avoided ordinary text call with an unknown provider, report only: `Illustrative water range: roughly 0.26–2 mL, low confidence; provider and location unknown.`
-4. For a credibly avoided long or reasoning-heavy call, report: `Illustrative water range: roughly 2–150+ mL, very low confidence; not a provider measurement.`
-5. Multiply only by the explicit avoided-call scenario. Keep a range when the avoided-call count is a range.
-6. Never call a forecast an achieved saving. Use `potentially avoided` until provider telemetry or an observed avoided retry exists.
+1. Report `Electricity (kWh): not measured` and `Water: not measured` when those metrics are unavailable. Do not infer a water value from a research anchor.
+2. If provider telemetry supplies electricity or water for the relevant complete workload, report the field and identify it as provider telemetry, with provider, model, site, and date.
+3. If an owner asks for an illustrative scenario, label it **illustrative scenario—not measured** in the headline, chart/table, and caption. State the user/workload mix, model/hardware/site assumptions, baseline intensity, cache-hit rate, optimizer and rework overhead, and uncertainty. Subtract extra optimizer and rework consumption from gross avoided use.
+4. Show provider calls, reported tokens, and calculated cost separately from electricity and water. Include failures, accepted-answer regressions, and higher-cost cases beside favorable results.
+5. Never call a forecast an achieved saving. Do not present a cross-provider water range as an AAWF estimate.
 
-Do not convert water to bottles, cups, or household equivalents unless the user asks. Small estimates should remain in milliliters.
+Do not convert water to bottles, cups, or household equivalents unless the user asks. If measurements or all scenario assumptions are missing, leave water **not measured** rather than providing a numeric estimate.

@@ -91,8 +91,18 @@ class EstimateTokensTests(unittest.TestCase):
         result = MODULE.estimate("task", [], "task", [])
         self.assertEqual(
             set(result.not_measured),
-            {"output tokens", "retries", "latency", "cost", "model energy", "carbon", "water"},
+            {"output tokens", "retries", "latency", "cost", "model energy", "carbon", "water",
+             "skill loading and tool overhead not supplied in these text fields",
+             "already processed original prompt"},
         )
+        self.assertIsNone(result.achieved_credit_savings)
+        self.assertFalse(result.savings_badge_eligible)
+
+    def test_large_text_reduction_cannot_establish_achieved_credits(self):
+        result = MODULE.estimate("x"*1000, [], "x"*100, [])
+        self.assertGreater(result.reduction_percent[0], 40)
+        self.assertFalse(result.savings_badge_eligible)
+        self.assertIsNone(result.achieved_credit_savings)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,7 @@
 # Phase 1 Behavioral Trial Scorecard
 
+Historical September 2026 benchmark material. For the current package and installation instructions, see the [release guide](../README.md).
+
 This pack defines a later behavioral trial. Creating and structurally validating the pack does not prove that a model follows the skill consistently.
 
 ## Procedure

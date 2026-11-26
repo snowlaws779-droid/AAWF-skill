@@ -1,5 +1,7 @@
 # Example: Garlic and Sauce Cafe Hero
 
+Historical September 2026 benchmark material. For the current package and installation instructions, see the [release guide](../README.md).
+
 This is a format-calibration example for the benchmark case. It is not evidence that the skill was executed.
 
 # AAWF Recommendation

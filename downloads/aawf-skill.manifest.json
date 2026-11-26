@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "skill_version": "0.7.0-preview.65",
+  "status": "evaluation",
+  "sha256": "4d542a623c820fe907ff9085819885b4fd84a6ca60afb50745b574fd455003cd",
+  "files": {
+    "SKILL.md": {
+      "sha256": "d550861c3ecba98027f17016b26b43217886b70005bb157d827ed38f625ca212",
+      "bytes": 3052
+    },
+    "agents/openai.yaml": {
+      "sha256": "ce8a89b818480ba58ef3ec11c66181c1884045cb481fb2c31e1bcb5aa37eb9fb",
+      "bytes": 299
+    },
+    "LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "scripts/estimate_tokens.py": {
+      "sha256": "9c5cbd592eaa356db3eb17773105be54c754507c66ebc8a31d2ce69e648e44d9",
+      "bytes": 8456
+    },
+    "scripts/prepare_aawf_context.py": {
+      "sha256": "f8d55d19763582dfb8cb7880c010917b3a38ccefe03b132ac43efb5e04f15d67",
+      "bytes": 2936
+    },
+    "scripts/_context_tools.py": {
+      "sha256": "564fabd7301fd1fcf9b093a236d2e57f834195782d59d27ada5b9dfd8bed8e1f",
+      "bytes": 34219
+    },
+    "scripts/prepare_chat_context.py": {
+      "sha256": "9d300a5364792fa8be2923f3f333dc0a776a36883124ea7e84a9c7c1d0492fbf",
+      "bytes": 9463
+    },
+    "references/rag-filter.md": {
+      "sha256": "37b68ea938f4e17bce0260fc0489aceedc0b9bb5b754a9438efe76c3bc973f70",
+      "bytes": 3686
+    },
+    "references/output-contract.md": {
+      "sha256": "5c7a0efef88ba223f50b99276d8186ef55ed2540b47aea88b16ecb8e432f24f2",
+      "bytes": 4737
+    },
+    "references/sustainability-method.md": {
+      "sha256": "26feed1fa223cbadf7bcdce9dd08a82f0421ee733e213d78e506e220de78499c",
+      "bytes": 2825
+    },
+    "references/mcp-workflow.md": {
+      "sha256": "4ffda6c1b04113b53305178001abdd2db870456a5444ba3591a1e04f470f1496",
+      "bytes": 5561
+    },
+    "references/context-helpers.md": {
+      "sha256": "7e376db927c820d7c9ea877437e7861dc394411d020932113cc43d63d452b239",
+      "bytes": 3415
+    },
+    "references/workflow-reporting.md": {
+      "sha256": "88b36220ecc2421dc4e1d0f49fea50bfdeefc19f9b2c92f1a4db1e38c87dc9bc",
+      "bytes": 2211
+    },
+    "references/skill-improvement.md": {
+      "sha256": "d350fd4b03c89821e6ccfca061335292b94a9f57dbb7112ba0a5f67bfdb0a72e",
+      "bytes": 3997
+    },
+    "references/selective-workflow.md": {
+      "sha256": "8a408fe1f444451529225039fbd303f5cb241029ad4f6b501ba2e42f0f541280",
+      "bytes": 3527
+    },
+    "modules/coding/guide.md": {
+      "sha256": "0c6ef5f489646d5cdf3d04039dcdc37d6f3ed409e1d7eae2bc5c541fab8a1eea",
+      "bytes": 1756
+    },
+    "modules/research/guide.md": {
+      "sha256": "689e7fcc6ab456df8bf8f1c56c466544ce4a98f5754031fc32a89e1c434fa067",
+      "bytes": 2503
+    },
+    "modules/work/guide.md": {
+      "sha256": "f1e69f2b5a447cccf4ae683e8dae8166ed7bd9127ae3d90ca322ea11ed8fb74a",
+      "bytes": 3248
+    },
+    "modules/everyday/guide.md": {
+      "sha256": "dfebb98429a2e2cf77d942bc08c6a923bb6162ac73096a3323b99d5af60ae7b7",
+      "bytes": 1576
+    },
+    "references/custom-workflows.md": {
+      "sha256": "5a6ab7e3a488020b4c48977ebf2bf0d8d32359e03b318024cfe33524d7dc5610",
+      "bytes": 2230
+    },
+    "workflows/index.json": {
+      "sha256": "6321fd402c1dcbdcb8179e9f658b646db8c438d19b444ffa538202cfbc229ba8",
+      "bytes": 36
+    },
+    "references/chatgpt-fallback.md": {
+      "sha256": "d133e24acfd138ddf3eba4e6deb0996b9d0258a1f9612e2e7c4ea80b8c65f81c",
+      "bytes": 5574
+    },
+    "references/shared-memory.md": {
+      "sha256": "0a3e97d961e3c75627cfa66b2a9c097b83ed50e971d9510e405dbd48f4cbb70f",
+      "bytes": 2529
+    },
+    "references/estimate-report.md": {
+      "sha256": "5fa87747c58ff79f56533b2b2ba6d1ccf660f0ffec4406a3e7269a45ef859b4f",
+      "bytes": 6266
+    },
+    "references/lean-sources.md": {
+      "sha256": "b622791819029e8ab42427ec2187d1a39a6f566a6041d2988dd8a6d453dc9001",
+      "bytes": 3100
+    },
+    "references/project-map.md": {
+      "sha256": "5ded164b67316dcf3d999f7643b2bd2b79150c7974ec352e44d7f66420b84f1a",
+      "bytes": 4187
+    },
+    "references/project-map-template.md": {
+      "sha256": "50cbe359510b0d9135c014b60cd852e8ab3a0dce39d232a9d7afcd657df18bb7",
+      "bytes": 1823
+    }
+  },
+  "live_reporting_contract": false,
+  "note": "Installation and behavior require host validation. No savings claim."
+}

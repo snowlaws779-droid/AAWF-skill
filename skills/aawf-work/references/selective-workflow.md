@@ -1,0 +1,17 @@
+# Optional preparation
+
+Skill owns STOP/MODULE/MCP. Respan refines optional features only inside admitted MCP; required facts/actions/current workflow delivery and permissions remain deterministic. They cannot admit unrelated optional work. Visible facts need no recall. Never call only to obtain a route, schema, forecast or budget, nor delete already-processed history. Reuse sufficient results until a concrete input/freshness change.
+
+Before `aawf_prepare_task`, optional work needs already-available counts for future unprocessed work over the same boundary. `savings_gate` supplies `avoided_tokens_low`, `overhead_tokens_high`, `overhead_complete`, `future_use`, `basis=counted`. Require benefit ≥1.5× complete overhead AND ≥256 net tokens. Unknown/model-estimated/incomplete coverage, zero overhead or no future use skips; caller-declared provenance is no telemetry guarantee. Include loaded guidance, schemas, calls/results/replay, classification, estimation effort, failures and corrections once; exclude final recording. Never multiply totals again by turns.
+
+Account reduce_optional_enabled and supported task context_filter_enabled=false govern optional context and supplied RAG together; opt-out preserves originals without disabling independently required memory/workflows. Preserve exact goals, sources/citation aliases, code, numbers, negations, constraints and required detail. Keep input formats separate, filter once, no candidate means no scoring.
+
+Use one call with bounded factual task.description, kind, difficulty and available turn/dependency/missing-context hints; estimates grant no permissions. guide_needed records a concrete host-selected missing method, never scorer input. Returned routes do not authorize rereading guides. Supply exact main_prompt with chunks/rag to protect referenced evidence; send no whole chat.
+
+- memory: existing authorized project_id, focused missing-fact query; required=true preserves requested recall, and missing_project_context makes recall necessary. Read scope and saving consent still apply. Never invent IDs.
+- chunks: supplied optional background; preserve required/referenced text exactly.
+- rag: already-retrieved chunks with document IDs, scores and required groups; no search, embeddings or second filter. Selection preserves duplicate aliases and every source_chunk_id attribution while using text_chunk_id once per group. Required-budget overflow retains originals: narrow retrieval or raise the budget.
+- delivery: selection when originals remain; full only for an adapter replacing input.
+- allow_external_classification: false for private tasks. AI additionally requires account AI selection, consent, key and allowance; Standard cannot enable AI here. Only bounded description (first 1,000 characters) and permitted hints reach span-01-free, never memory/chunks/full history/keys. At most one attempt after deterministic preview. Failure, invalid results or exhausted allowance keeps Standard; no paid fallback/retry/direct classifier.
+
+Consume results directly. features_used reflects actual operations. skipped/bypassed preserves originals and incurred costs; unavailable is not proof that saved facts do not exist. Preserve incomplete search, omissions, conflicts and overflow; target only essential remaining gaps. Provisional negative-score thresholds are not calibrated quality guarantees. Unknown native framing/reasoning/cache/replay and net usage stay unknown. Preparation never automatically saves, records, learns or mutates a Skill.

@@ -35,23 +35,6 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(case["expected"]["model_name"], "gpt-5.6-terra")
         self.assertEqual(case["expected"]["reasoning"], "medium")
 
-    def test_plain_language_contract_and_model_selector_exist(self) -> None:
-        root = Path(__file__).parents[1]
-        contract = (root / "references" / "output-contract.md").read_text(encoding="utf-8")
-        selector = (root / "references" / "model-selector.md").read_text(encoding="utf-8")
-        playbooks = (root / "references" / "workflow-playbooks.md").read_text(encoding="utf-8")
-        for phrase in ("Quick answer", "Use this model", "Your setup", "Token impact", "Technical details"):
-            self.assertIn(phrase, contract)
-        self.assertIn("Compact run-mode record", contract)
-        self.assertIn("No water saving can be claimed", contract)
-        for phrase in ("Your execution recipe", "Done when", "Quality checks"):
-            self.assertIn(phrase, contract)
-        for platform in ("ChatGPT", "Codex", "Claude", "Gemini", "Ollama", "OpenRouter"):
-            self.assertIn(platform, selector)
-        self.assertIn("Which AI tool are you using", selector)
-        self.assertIn("Do not default to GPT", selector)
-        for mode in ("Website or UI build", "Coding change", "Debugging", "Research", "Writing", "Routine task"):
-            self.assertIn(mode, playbooks)
 
     def test_benchmark_covers_multiple_platforms_and_setup_gate(self) -> None:
         cases = MODULE.load_cases(BENCHMARK)
@@ -71,41 +54,6 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(free_case["expected"]["model_name"], "chat-fast")
         self.assertEqual(plus_case["expected"]["model_name"], "chat-balanced")
 
-    def test_core_rules_are_consistent_and_preserve_existing_features(self) -> None:
-        root = Path(__file__).parents[1]
-        skill = (root / "SKILL.md").read_text(encoding="utf-8")
-        rubric = (root / "references" / "decision-rubric.md").read_text(encoding="utf-8")
-        selector = (root / "references" / "model-selector.md").read_text(encoding="utf-8")
-        contract = (root / "references" / "output-contract.md").read_text(encoding="utf-8")
-        sustainability = (root / "references" / "sustainability-method.md").read_text(encoding="utf-8")
-        combined = "\n".join((skill, rubric, selector, contract)).lower()
-
-        self.assertNotIn("make a direct recommendation but label availability as unconfirmed", combined)
-        self.assertIn("do not name an unconfirmed model", combined)
-        self.assertIn("intent ledger", combined)
-        self.assertIn("counterfactual test", combined)
-        self.assertIn("independent outputs", combined)
-        self.assertIn("lean execution protocol", combined)
-        self.assertIn("no first-call savings", combined)
-        self.assertIn("water saving: not claimable", combined)
-        self.assertIn("0.26 ml", sustainability.lower())
-        self.assertIn("150 ml", sustainability.lower())
-        self.assertIn("not universal conversion factors", sustainability.lower())
-
-        for existing_heading in (
-            "Quick answer",
-            "Your execution recipe",
-            "Your setup",
-            "What I understood",
-            "Quality checks",
-            "Ready-to-use prompt",
-            "Context to use",
-            "Why this setup",
-            "Token impact",
-            "Sustainability impact",
-            "Technical details",
-        ):
-            self.assertIn(existing_heading, contract)
 
 
 if __name__ == "__main__":
