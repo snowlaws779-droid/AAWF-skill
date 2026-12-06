@@ -1,6 +1,6 @@
 interface:
-  display_name: "AAWF Main"
-  short_description: "Lean execution, useful revisions and authorized reuse"
-  default_prompt: "Use $aawf to complete this task efficiently. Preserve requirements, verify proportionately and deliver a usable result."
+  display_name: "AAWF"
+  short_description: "Do substantial tasks with less repeated work"
+  default_prompt: "Use $aawf to complete this task, keeping every requirement."
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

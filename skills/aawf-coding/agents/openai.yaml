@@ -1,6 +1,6 @@
 interface:
   display_name: "AAWF Coding"
   short_description: "Build, fix and review code with focused checks"
-  default_prompt: "Use $aawf-coding to complete this coding task, preserving my requirements."
+  default_prompt: "Use $aawf-coding to complete this coding task, keeping every requirement."
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

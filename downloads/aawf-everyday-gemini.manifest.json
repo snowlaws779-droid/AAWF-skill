@@ -1,92 +1,61 @@
 {
-  "schema_version": 1,
-  "skill_version": "0.7.0-preview.65",
-  "status": "evaluation",
-  "sha256": "f5fb60a8a829eb7d901154f715938c6f98b522fcc0769f149312fa4c737b655c",
+  "schema_version": 2,
+  "skill_version": "0.8.0",
+  "name": "aawf-everyday",
+  "assistant": "gemini",
+  "sha256": "411393e0dc764b15a29ec2e3d6e613e01c2e88512097d359a24a19fa71ac35cd",
   "files": {
     "LICENSE.txt": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
       "bytes": 11357
     },
+    "NOTICE.txt": {
+      "sha256": "e37b27840c00ebb6b6b1af9482efb4f85ce178bb93b3fcd624d990e328b64ff6",
+      "bytes": 1468
+    },
     "SKILL.md": {
-      "sha256": "7dca7d9521ff4a6f33132f6d4d9e31d41bfd5df1357c36863abbb5ff544f3869",
-      "bytes": 4521
+      "sha256": "4fd835c71502bf4c103cfff21d3a6db9ec7f7941c85e1f91a37b51b17a2e82a7",
+      "bytes": 3410
     },
-    "references-chatgpt-fallback.md": {
-      "sha256": "b581bb94a6dfeb419757d87310d6c2dcfd333bebddefdc1569b897c53e0c5d51",
-      "bytes": 5573
+    "references-aawf-md-template.md": {
+      "sha256": "1e1d2c95f3d3600bf7b0b4f4c733ba8d44c03a8540de474511d8aa60d373da4a",
+      "bytes": 1819
     },
-    "references-context-helpers.md": {
-      "sha256": "05942fa617bbdf73f26f298c864fd0837f31c3f3f510227549b07aff1940d2de",
-      "bytes": 3513
+    "references-aawf-md.md": {
+      "sha256": "dbec1b60de5025f9d42d115a57b0358ac54e2ace1a029a3a3b4eb1db10bb9469",
+      "bytes": 2596
     },
-    "references-custom-workflows.md": {
-      "sha256": "5dfcdc7e22708a3a86a6d42b323ce5e5e869e4a67c74259b0c7635af4aff4c21",
-      "bytes": 2252
-    },
-    "references-estimate-report.md": {
-      "sha256": "5fa87747c58ff79f56533b2b2ba6d1ccf660f0ffec4406a3e7269a45ef859b4f",
-      "bytes": 6266
+    "references-connected-tools.md": {
+      "sha256": "394d9731fca745540efba10b12642dcd5cc334b1e5a4db7a889dbe0fec2aff5f",
+      "bytes": 1210
     },
     "references-gemini.md": {
-      "sha256": "beb0eb5442839358ec8b69093a1e609da8f6da33f1ddc03a58ef118d588f1656",
-      "bytes": 3530
+      "sha256": "46f84ca51305cb282a854927b2a4d3069082cce13f919601e20d5e80b6e522b3",
+      "bytes": 1615
     },
-    "references-lean-sources.md": {
-      "sha256": "b622791819029e8ab42427ec2187d1a39a6f566a6041d2988dd8a6d453dc9001",
-      "bytes": 3100
+    "references-learning.md": {
+      "sha256": "14049d57f6b6d1e6d222d987d0c9d51857211d260ecf6b821869cce71ab3fa8b",
+      "bytes": 1854
     },
-    "references-mcp-workflow.md": {
-      "sha256": "9a760878a2bf3a89a1eb2c418159d43f81eea403d5a7e1088d13b72383978153",
-      "bytes": 5594
+    "references-memory.md": {
+      "sha256": "d499b350e3b3cb4592e2366d6e61f8609c55e1ae11f4bf4e00e3e029c9c57663",
+      "bytes": 3683
     },
-    "references-output-contract.md": {
-      "sha256": "5c7a0efef88ba223f50b99276d8186ef55ed2540b47aea88b16ecb8e432f24f2",
-      "bytes": 4737
+    "references-preparation.md": {
+      "sha256": "681797aa3e25258b24fa3be68278ceffdd3e0f3f5728837fc57e422d1fbfc07f",
+      "bytes": 1525
     },
-    "references-project-map-template.md": {
-      "sha256": "50cbe359510b0d9135c014b60cd852e8ab3a0dce39d232a9d7afcd657df18bb7",
-      "bytes": 1823
+    "references-reporting.md": {
+      "sha256": "3cb82ab84559aacf79a38b181f8c1896bf994085c28de5cbd48a84fdb45447b1",
+      "bytes": 2593
     },
-    "references-project-map.md": {
-      "sha256": "a5bed43aeeda77bcff12578d829edd19fd1378d069a4da8e081ae591ae88d513",
-      "bytes": 4198
-    },
-    "references-rag-filter.md": {
-      "sha256": "37b68ea938f4e17bce0260fc0489aceedc0b9bb5b754a9438efe76c3bc973f70",
-      "bytes": 3686
-    },
-    "references-selective-workflow.md": {
-      "sha256": "8a408fe1f444451529225039fbd303f5cb241029ad4f6b501ba2e42f0f541280",
-      "bytes": 3527
-    },
-    "references-shared-memory.md": {
-      "sha256": "cdef7a37ec86820008c0a51522ea377cb971f036bc418e6105d31a929073b9ce",
-      "bytes": 2540
-    },
-    "references-skill-improvement.md": {
-      "sha256": "d350fd4b03c89821e6ccfca061335292b94a9f57dbb7112ba0a5f67bfdb0a72e",
-      "bytes": 3997
-    },
-    "references-sustainability-method.md": {
-      "sha256": "26feed1fa223cbadf7bcdce9dd08a82f0421ee733e213d78e506e220de78499c",
-      "bytes": 2825
-    },
-    "references-workflow-reporting.md": {
-      "sha256": "776ca99aded98311972dcbd603b5d70182fb5d8864f88b8c8867b7b1b30c02ca",
-      "bytes": 2222
-    },
-    "scripts-prepare_chat_context.py": {
-      "sha256": "9d300a5364792fa8be2923f3f333dc0a776a36883124ea7e84a9c7c1d0492fbf",
-      "bytes": 9463
+    "references-workflows.md": {
+      "sha256": "574ad06b98813981aca0bb795a43f3b109d501d8a9f1d117f2bc9a4b8e0600ca",
+      "bytes": 1637
     },
     "workflows-index.txt": {
       "sha256": "6321fd402c1dcbdcb8179e9f658b646db8c438d19b444ffa538202cfbc229ba8",
       "bytes": 36
     }
-  },
-  "live_reporting_contract": false,
-  "note": "Selectable packaging; complete-task savings unverified.",
-  "assistant": "gemini",
-  "native_installation_verified": false
+  }
 }

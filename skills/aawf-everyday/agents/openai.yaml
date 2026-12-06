@@ -1,6 +1,6 @@
 interface:
   display_name: "AAWF Everyday"
-  short_description: "Handle everyday questions, messages and summaries"
-  default_prompt: "Use $aawf-everyday to answer this everyday request, preserving my requirements."
+  short_description: "Everyday questions, messages and summaries"
+  default_prompt: "Use $aawf-everyday to answer this everyday request, keeping every requirement."
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
