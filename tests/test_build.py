@@ -30,10 +30,48 @@ class BuildTests(unittest.TestCase):
                             resolved = posixpath.normpath(posixpath.join(posixpath.dirname(path), target))
                             self.assertIn(resolved, files, (name, path, target))
 
-    def test_every_skill_keeps_an_empty_routing_section_for_the_owner(self):
+    def test_every_skill_has_the_aawf_md_section_and_its_routing_section(self):
+        own_kind = {
+            "aawf-coding": "This Skill is for code: writing, fixing, reviewing or testing it, and setting up tools.",
+            "aawf-research": "This Skill is for finding, checking and comparing facts, sources and numbers, including summaries that need sources.",
+            "aawf-work": "This Skill is for documents, plans, reports, long rewrites and translations, and other multi-step work that isn't code.",
+            "aawf-everyday": "This Skill is for short answers, messages, short rewrites and translations, and summaries of text the user supplied.",
+        }
         for name in build.SKILLS:
-            text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
-            self.assertIn("## Routing\n\n<!-- Written by Vihaan, left empty on purpose:", text)
+            with self.subTest(skill=name):
+                text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+                self.assertIn("## AAWF.md\n\nAAWF.md is the project's map: a visible file at the project root that says where each part "
+                              "lives and where to start. Follow [the AAWF.md rules](references/aawf-md.md) exactly.", text)
+                self.assertIn("read `AAWF.md` at the project root first", text)
+                routing = text.split("## Routing", 1)[1].split("\n## ", 1)[0].split("<!-- aawf:shared", 1)[0].strip()
+                self.assertNotIn("<!--", routing)
+                self.assertIn("Route silently.", routing)
+                if name == "aawf":
+                    for method in ("Coding", "Research", "Work", "Everyday"):
+                        self.assertIn(f"| {method} |", routing)
+                        self.assertIn(f"[{method}](guides/{method.lower()}.md)", routing)
+                else:
+                    self.assertTrue(routing.startswith(own_kind[name]), routing[:120])
+
+    def test_skills_and_host_notes_ask_for_workflow_format_2(self):
+        sentence = "When you call `aawf_prepare_task`, pass `workflow_format_version: 2`."
+        rule = "Ordinary work needs no AAWF tool or report. AAWF.md follows its own rules."
+        skills = build.skill_files(ROOT)
+        for field in build.FIELDS:
+            self.assertIn(sentence, skills[f"aawf-{field}"]["SKILL.md"].decode(), field)
+        for name, files in skills.items():  # The main Skill reaches it through its workflow and preparation guides.
+            self.assertIn("`task.explicit_preparation=true` and `workflow_format_version: 2`.", files["references/workflows.md"].decode(), name)
+            self.assertIn("- `workflow_format_version: 2` on every call.", files["references/preparation.md"].decode(), name)
+        for asset in ("aawf-chatgpt-instructions.md", "aawf-gemini-instructions.md"):
+            with self.subTest(asset=asset):
+                text = (build.downloads_dir(ROOT) / asset).read_text(encoding="utf-8")
+                self.assertEqual(text.count(sentence), 1)
+                self.assertEqual(text.count(rule), 1)
+                self.assertEqual(text.count("\n## AAWF.md\n"), 1)
+                section = text.split("\n## AAWF.md\n", 1)[1].split("\n## ", 1)[0]
+                self.assertIn("give only the changed lines", section)
+                self.assertNotIn("offer", section)
+                self.assertNotIn("file hashes", text)
 
 
 if __name__ == "__main__":

@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "skill_version": "0.8.0",
+  "skill_version": "0.8.1",
   "name": "aawf-research",
   "assistant": "gemini",
-  "sha256": "306a8248deb43c41f4510a51632a1a8ac32f72a9e802ecfc81d11fc49f1f98b3",
+  "sha256": "7dd2904b7d638a288198d90df9a9a4ec4b8abf18d15562b53fb4c0c12e4e993e",
   "files": {
     "LICENSE.txt": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -14,16 +14,16 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "00d1399c29ae3e3366b899dcbae061f5fd49bd59d2c028f126233b03fcccb688",
-      "bytes": 4242
+      "sha256": "83b9ffe4192f4e63656c6f43f473a618080221cc2ab90a669de41787d76a48de",
+      "bytes": 5187
     },
     "references-aawf-md-template.md": {
-      "sha256": "1e1d2c95f3d3600bf7b0b4f4c733ba8d44c03a8540de474511d8aa60d373da4a",
-      "bytes": 1819
+      "sha256": "0f6d13ad57c72f8e2d3f9d7e4daa15b66420d5f8824a4615a97e88715ab46d54",
+      "bytes": 709
     },
     "references-aawf-md.md": {
-      "sha256": "dbec1b60de5025f9d42d115a57b0358ac54e2ace1a029a3a3b4eb1db10bb9469",
-      "bytes": 2596
+      "sha256": "b3970a361a37c7d46b6d32f17833a82e61979b3ca54dce25e8df51e31f1151e6",
+      "bytes": 4849
     },
     "references-connected-tools.md": {
       "sha256": "394d9731fca745540efba10b12642dcd5cc334b1e5a4db7a889dbe0fec2aff5f",
@@ -42,16 +42,16 @@
       "bytes": 3683
     },
     "references-preparation.md": {
-      "sha256": "681797aa3e25258b24fa3be68278ceffdd3e0f3f5728837fc57e422d1fbfc07f",
-      "bytes": 1525
+      "sha256": "279b8984eb15437ef5260b09769a86446171e5a5958076dac0da8c1456bf9e0e",
+      "bytes": 1583
     },
     "references-reporting.md": {
       "sha256": "3cb82ab84559aacf79a38b181f8c1896bf994085c28de5cbd48a84fdb45447b1",
       "bytes": 2593
     },
     "references-workflows.md": {
-      "sha256": "574ad06b98813981aca0bb795a43f3b109d501d8a9f1d117f2bc9a4b8e0600ca",
-      "bytes": 1637
+      "sha256": "417ce0adc08034af3061b9cacc2479478dbafadb32ea25371006e8a708684521",
+      "bytes": 1667
     },
     "workflows-index.txt": {
       "sha256": "6321fd402c1dcbdcb8179e9f658b646db8c438d19b444ffa538202cfbc229ba8",

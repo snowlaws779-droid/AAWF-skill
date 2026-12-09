@@ -24,7 +24,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.8.0"
+VERSION = "0.8.1"
 FIELDS = ("coding", "research", "work", "everyday")
 SKILLS = ("aawf", *(f"aawf-{field}" for field in FIELDS))
 SHARED = ("aawf-md.md", "aawf-md-template.md", "memory.md", "workflows.md",
@@ -38,7 +38,7 @@ def downloads_dir(root: Path) -> Path:
     return root / DOWNLOADS if (root / "website").is_dir() else root / "downloads"
 SHARED_BLOCK = re.compile(r"(<!-- aawf:shared:([a-z-]+) -->\n).*?(<!-- /aawf:shared:\2 -->)", re.S)
 METHOD_BLOCK = re.compile(r"<!-- aawf:method -->\n(.*?)\n<!-- /aawf:method -->", re.S)
-ZIP_TIME = (2026, 12, 6, 0, 0, 0)
+ZIP_TIME = (2026, 12, 7, 0, 0, 0)
 
 
 def read_source(path: Path) -> str:

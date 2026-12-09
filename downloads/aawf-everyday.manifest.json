@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "skill_version": "0.8.0",
+  "skill_version": "0.8.1",
   "name": "aawf-everyday",
-  "sha256": "cc71e05bbf097a94fcb0495430f519207b88b92210ef5b4f7f27c28d6cc30c6b",
+  "sha256": "b6f9e73fc0cd257190b302667b424f2873f3e9c6b1bf650c323a408ebbcf9890",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -13,20 +13,20 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "8b0677ab611f949a8f6ef743d0f56fd5680c8a5aca93ee62696b02605f1879f2",
-      "bytes": 3356
+      "sha256": "6d2ef7fed9215e21d1f8d5217d8fab0a1ae0a683ed9470c763c418fe61cfc63a",
+      "bytes": 4253
     },
     "agents/openai.yaml": {
       "sha256": "773900160e69bea1d4713be31e93a4ffe8c0622ac9a18d524e0e0e064a9b8766",
       "bytes": 250
     },
     "references/aawf-md-template.md": {
-      "sha256": "1e1d2c95f3d3600bf7b0b4f4c733ba8d44c03a8540de474511d8aa60d373da4a",
-      "bytes": 1819
+      "sha256": "0f6d13ad57c72f8e2d3f9d7e4daa15b66420d5f8824a4615a97e88715ab46d54",
+      "bytes": 709
     },
     "references/aawf-md.md": {
-      "sha256": "63a85baf5fee5d3c6d2dc0919b7bc01ddfc6a9b43c066e4d434d942a23277ac8",
-      "bytes": 2585
+      "sha256": "3c14f91720a2c88b8718f6b03856d1cb5a17c1fbf99e6ba8a6cefb5b44bea364",
+      "bytes": 4838
     },
     "references/connected-tools.md": {
       "sha256": "394d9731fca745540efba10b12642dcd5cc334b1e5a4db7a889dbe0fec2aff5f",
@@ -41,16 +41,16 @@
       "bytes": 3672
     },
     "references/preparation.md": {
-      "sha256": "7b0abf581222c8f4b4dac55e891bd12d648a3509ff6eb7d9312975632b806765",
-      "bytes": 1514
+      "sha256": "5c4ed6a0bbb6afda3182e837cd6a2155458e036d2c7de91c6512fd62487e77dd",
+      "bytes": 1572
     },
     "references/reporting.md": {
       "sha256": "3cb82ab84559aacf79a38b181f8c1896bf994085c28de5cbd48a84fdb45447b1",
       "bytes": 2593
     },
     "references/workflows.md": {
-      "sha256": "6b730a2c3c4797c042a307d20ada4fb346ef797f969afbf4d8d2244c0494aa58",
-      "bytes": 1627
+      "sha256": "303eb8d95d0bdded316d72f848e980aafddbf82d3ec5caaf3101858ea480ba4c",
+      "bytes": 1657
     },
     "workflows/index.json": {
       "sha256": "6321fd402c1dcbdcb8179e9f658b646db8c438d19b444ffa538202cfbc229ba8",

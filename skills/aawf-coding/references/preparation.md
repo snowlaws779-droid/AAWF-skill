@@ -1,4 +1,4 @@
-# Task preparation
+# AAWF preparation of the task
 
 Before a bigger task, AAWF can get the user's workflow and notes ready in one call: `aawf_prepare_task`. It delivers an approved workflow and recalls project notes the task is missing. It takes no pasted context and never sends the task text to another service.
 
@@ -16,6 +16,7 @@ Do not call it for facts already visible, for a self-contained task, or only bec
 - `task.description`: a short, factual description. Add `kind`, `difficulty` and any turn, dependency or missing-context hints you know.
 - `memory`: the existing authorized `project_id` and a focused query for the missing fact. Set `required=true` when the task cannot be done without it. Never invent IDs.
 - `workflow_id`: an ID from the approved workflow index, when the current workflow is needed.
+- `workflow_format_version: 2` on every call.
 
 ## Reading the result
 

@@ -2,8 +2,8 @@
 
 AAWF helps the AI assistant you already use do tasks with less repeated work. There are two ways to set it up.
 
-- **Through the website:** an account, the Skill and a connection. You get everything: workflows, memory, task preparation, learning and savings.
-- **Skill only, no account:** just the Skill. Your assistant follows AAWF's method and keeps an AAWF.md project map, but nothing is saved to an account.
+- **Through the website:** an account, the Skill and a connection. You get everything: workflows, memory, AAWF preparation of the task, learning and savings.
+- **Skill only, no account:** just the Skill. Your assistant follows AAWF's method and writes an AAWF.md map of your project, but nothing is saved to an account.
 
 ## The Skills
 
@@ -17,7 +17,7 @@ A Skill is a small folder of instructions your assistant reads when a task needs
 | `aawf-work` | Documents, plans and professional writing |
 | `aawf-everyday` | Short questions, messages and summaries |
 
-Every Skill explains AAWF.md: a short note about your project that your assistant reads first and updates at the end. It is a normal, visible file at the top of your project folder. Only the Skills themselves live in a hidden folder, managed by the app that installs them.
+Every Skill explains AAWF.md: a map of your project that your assistant writes, reads first and updates at the end. It is a normal, visible file at the top of your project folder. Only the Skills themselves live in a hidden folder, managed by the app that installs them.
 
 ## Route 1: through the website
 

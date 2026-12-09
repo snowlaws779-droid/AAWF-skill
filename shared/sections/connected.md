@@ -8,3 +8,5 @@ Read these only when the task needs them:
 - [Other AAWF tools](references/connected-tools.md), run through `aawf_use_tool`
 - [Reporting and savings, only when asked](references/reporting.md)
 - [Learning, only when improvement reports are on](references/learning.md)
+
+When you call `aawf_prepare_task`, pass `workflow_format_version: 2`.
