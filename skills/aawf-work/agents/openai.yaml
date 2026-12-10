@@ -1,6 +1,6 @@
 interface:
   display_name: "AAWF Work"
-  short_description: "Create documents, plans and professional writing"
-  default_prompt: "Use $aawf-work to complete this document or planning task, preserving my requirements."
+  short_description: "Documents, plans and professional writing"
+  default_prompt: "Use $aawf-work to complete this document or planning task, keeping every requirement."
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

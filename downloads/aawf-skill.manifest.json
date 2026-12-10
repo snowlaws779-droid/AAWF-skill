@@ -1,118 +1,76 @@
 {
-  "schema_version": 1,
-  "skill_version": "0.7.0-preview.65",
-  "status": "evaluation",
-  "sha256": "4d542a623c820fe907ff9085819885b4fd84a6ca60afb50745b574fd455003cd",
+  "schema_version": 2,
+  "skill_version": "0.8.1",
+  "name": "aawf",
+  "sha256": "6ca81f28c6c380ab090ee57cb63fa470fa8218619ce169e08d20fd8f0614ea3f",
   "files": {
-    "SKILL.md": {
-      "sha256": "d550861c3ecba98027f17016b26b43217886b70005bb157d827ed38f625ca212",
-      "bytes": 3052
-    },
-    "agents/openai.yaml": {
-      "sha256": "ce8a89b818480ba58ef3ec11c66181c1884045cb481fb2c31e1bcb5aa37eb9fb",
-      "bytes": 299
-    },
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
       "bytes": 11357
     },
-    "scripts/estimate_tokens.py": {
-      "sha256": "9c5cbd592eaa356db3eb17773105be54c754507c66ebc8a31d2ce69e648e44d9",
-      "bytes": 8456
+    "NOTICE": {
+      "sha256": "e37b27840c00ebb6b6b1af9482efb4f85ce178bb93b3fcd624d990e328b64ff6",
+      "bytes": 1468
     },
-    "scripts/prepare_aawf_context.py": {
-      "sha256": "f8d55d19763582dfb8cb7880c010917b3a38ccefe03b132ac43efb5e04f15d67",
-      "bytes": 2936
+    "SKILL.md": {
+      "sha256": "98a2ffea105f43a5b9783c403d1d1e112a0e4b07c5167a982251f4d4735c6174",
+      "bytes": 5518
     },
-    "scripts/_context_tools.py": {
-      "sha256": "564fabd7301fd1fcf9b093a236d2e57f834195782d59d27ada5b9dfd8bed8e1f",
-      "bytes": 34219
+    "agents/openai.yaml": {
+      "sha256": "bbb27350dcb50d38d09aec27918d524077352fa79174ef0a51933ae33bd0f68a",
+      "bytes": 224
     },
-    "scripts/prepare_chat_context.py": {
-      "sha256": "9d300a5364792fa8be2923f3f333dc0a776a36883124ea7e84a9c7c1d0492fbf",
-      "bytes": 9463
+    "guides/coding.md": {
+      "sha256": "60121dbc09252a3e8fd5762745a0b16f342acd7374257c30c72366c734718691",
+      "bytes": 1642
     },
-    "references/rag-filter.md": {
-      "sha256": "37b68ea938f4e17bce0260fc0489aceedc0b9bb5b754a9438efe76c3bc973f70",
-      "bytes": 3686
+    "guides/everyday.md": {
+      "sha256": "9129d2c47a10bf81f272434a7a0d42d6268d548b8bf96342ef5e9be8e4e10acf",
+      "bytes": 1140
     },
-    "references/output-contract.md": {
-      "sha256": "5c7a0efef88ba223f50b99276d8186ef55ed2540b47aea88b16ecb8e432f24f2",
-      "bytes": 4737
+    "guides/research.md": {
+      "sha256": "b5862bf20d625cf3cfacb70f69a409cbcb5d45d7e87815306d18580a26ad4d37",
+      "bytes": 1974
     },
-    "references/sustainability-method.md": {
-      "sha256": "26feed1fa223cbadf7bcdce9dd08a82f0421ee733e213d78e506e220de78499c",
-      "bytes": 2825
+    "guides/work.md": {
+      "sha256": "feda240413ccd36753d21d63202cd00faf0c39de6e4bf9854f2b3add47f9351d",
+      "bytes": 2559
     },
-    "references/mcp-workflow.md": {
-      "sha256": "4ffda6c1b04113b53305178001abdd2db870456a5444ba3591a1e04f470f1496",
-      "bytes": 5561
+    "references/aawf-md-template.md": {
+      "sha256": "0f6d13ad57c72f8e2d3f9d7e4daa15b66420d5f8824a4615a97e88715ab46d54",
+      "bytes": 709
     },
-    "references/context-helpers.md": {
-      "sha256": "7e376db927c820d7c9ea877437e7861dc394411d020932113cc43d63d452b239",
-      "bytes": 3415
+    "references/aawf-md.md": {
+      "sha256": "3c14f91720a2c88b8718f6b03856d1cb5a17c1fbf99e6ba8a6cefb5b44bea364",
+      "bytes": 4838
     },
-    "references/workflow-reporting.md": {
-      "sha256": "88b36220ecc2421dc4e1d0f49fea50bfdeefc19f9b2c92f1a4db1e38c87dc9bc",
-      "bytes": 2211
+    "references/connected-tools.md": {
+      "sha256": "394d9731fca745540efba10b12642dcd5cc334b1e5a4db7a889dbe0fec2aff5f",
+      "bytes": 1210
     },
-    "references/skill-improvement.md": {
-      "sha256": "d350fd4b03c89821e6ccfca061335292b94a9f57dbb7112ba0a5f67bfdb0a72e",
-      "bytes": 3997
+    "references/learning.md": {
+      "sha256": "14049d57f6b6d1e6d222d987d0c9d51857211d260ecf6b821869cce71ab3fa8b",
+      "bytes": 1854
     },
-    "references/selective-workflow.md": {
-      "sha256": "8a408fe1f444451529225039fbd303f5cb241029ad4f6b501ba2e42f0f541280",
-      "bytes": 3527
+    "references/memory.md": {
+      "sha256": "d2e5da686c974878910a1ed175ef9e28003fc8732abbfb51766f5e0f17ff84b1",
+      "bytes": 3672
     },
-    "modules/coding/guide.md": {
-      "sha256": "0c6ef5f489646d5cdf3d04039dcdc37d6f3ed409e1d7eae2bc5c541fab8a1eea",
-      "bytes": 1756
+    "references/preparation.md": {
+      "sha256": "5c4ed6a0bbb6afda3182e837cd6a2155458e036d2c7de91c6512fd62487e77dd",
+      "bytes": 1572
     },
-    "modules/research/guide.md": {
-      "sha256": "689e7fcc6ab456df8bf8f1c56c466544ce4a98f5754031fc32a89e1c434fa067",
-      "bytes": 2503
+    "references/reporting.md": {
+      "sha256": "3cb82ab84559aacf79a38b181f8c1896bf994085c28de5cbd48a84fdb45447b1",
+      "bytes": 2593
     },
-    "modules/work/guide.md": {
-      "sha256": "f1e69f2b5a447cccf4ae683e8dae8166ed7bd9127ae3d90ca322ea11ed8fb74a",
-      "bytes": 3248
-    },
-    "modules/everyday/guide.md": {
-      "sha256": "dfebb98429a2e2cf77d942bc08c6a923bb6162ac73096a3323b99d5af60ae7b7",
-      "bytes": 1576
-    },
-    "references/custom-workflows.md": {
-      "sha256": "5a6ab7e3a488020b4c48977ebf2bf0d8d32359e03b318024cfe33524d7dc5610",
-      "bytes": 2230
+    "references/workflows.md": {
+      "sha256": "303eb8d95d0bdded316d72f848e980aafddbf82d3ec5caaf3101858ea480ba4c",
+      "bytes": 1657
     },
     "workflows/index.json": {
       "sha256": "6321fd402c1dcbdcb8179e9f658b646db8c438d19b444ffa538202cfbc229ba8",
       "bytes": 36
-    },
-    "references/chatgpt-fallback.md": {
-      "sha256": "d133e24acfd138ddf3eba4e6deb0996b9d0258a1f9612e2e7c4ea80b8c65f81c",
-      "bytes": 5574
-    },
-    "references/shared-memory.md": {
-      "sha256": "0a3e97d961e3c75627cfa66b2a9c097b83ed50e971d9510e405dbd48f4cbb70f",
-      "bytes": 2529
-    },
-    "references/estimate-report.md": {
-      "sha256": "5fa87747c58ff79f56533b2b2ba6d1ccf660f0ffec4406a3e7269a45ef859b4f",
-      "bytes": 6266
-    },
-    "references/lean-sources.md": {
-      "sha256": "b622791819029e8ab42427ec2187d1a39a6f566a6041d2988dd8a6d453dc9001",
-      "bytes": 3100
-    },
-    "references/project-map.md": {
-      "sha256": "5ded164b67316dcf3d999f7643b2bd2b79150c7974ec352e44d7f66420b84f1a",
-      "bytes": 4187
-    },
-    "references/project-map-template.md": {
-      "sha256": "50cbe359510b0d9135c014b60cd852e8ab3a0dce39d232a9d7afcd657df18bb7",
-      "bytes": 1823
     }
-  },
-  "live_reporting_contract": false,
-  "note": "Installation and behavior require host validation. No savings claim."
+  }
 }

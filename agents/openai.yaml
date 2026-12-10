@@ -1,6 +1,0 @@
-interface:
-  display_name: "AAWF Main"
-  short_description: "Lean execution, useful revisions and authorized reuse"
-  default_prompt: "Use $aawf to complete this task efficiently. Preserve requirements, verify proportionately and deliver a usable result."
-policy:
-  allow_implicit_invocation: false

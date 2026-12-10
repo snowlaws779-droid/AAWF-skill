@@ -1,5 +1,11 @@
 # Contributing
 
-Keep Main and the individual field Skills usable as complete folders. The root Main files, selectable folders, host archives and manifests are generated from the AAWF project. Make instruction changes in the canonical sources and regenerate the affected distribution together. Keep Lite’s independent version and each host’s file layout.
+Edit only the sources, then rebuild:
 
-Run `python -m unittest discover -s tests -v` before submitting a distribution change. Include the affected packages and the checks performed. Keep credentials, private workflows and user data out of published files.
+- `skills/<name>/SKILL.md` and `skills/<name>/agents/openai.yaml`: each Skill's own text. Blocks between `<!-- aawf:shared:X -->` markers are filled from `shared/sections/X.md`, so edit those there.
+- `shared/*.md`: the one copy of the reference files every Skill carries.
+- `hosts/*.md`: notes for ChatGPT and Gemini.
+
+Run `python scripts/build.py` to copy the shared files into each Skill and rebuild `downloads/`. Then run `python -m unittest discover -s tests`. The tests fail if any copy differs from its source, a link points nowhere, or a generated file is left over.
+
+Keep keys, private workflows and user data out of published files.
