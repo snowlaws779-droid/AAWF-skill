@@ -14,7 +14,7 @@ If no approved workflow matches the task and no needed note is missing, don't ca
 ## What to send
 
 - `task.description`: a short, factual description. Add `kind`, `difficulty` and any turn, dependency or missing-context hints you know.
-- `memory`: the existing authorized `project_id` and a focused query for the missing fact. Set `required=true` when the task cannot be done without it. Never invent IDs.
+- `memory`: the `project_id` (or `project` with its name and keywords, see [memory](memory.md)) and a focused query for the missing fact. Set `required=true` when the task cannot be done without it. Never invent IDs.
 - `workflow_id`: an ID from the approved workflow index, when the current workflow is needed.
 - `workflow_format_version: 2` on every call. If the answer says v2 is not enabled (`compatibility_required`), retry once without it, and keep using v1 for the rest of the chat.
 
