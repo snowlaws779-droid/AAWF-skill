@@ -3,7 +3,7 @@
   "skill_version": "0.8.1",
   "name": "aawf-work",
   "assistant": "gemini",
-  "sha256": "d91504b56af560393b97f16aa053b48f9bf9f94f3c2cd9c353a29c0d4be42578",
+  "sha256": "b03f3dc6532050172f03e15dce946f87ad0e84232507c0e72f321ef21232c2ef",
   "files": {
     "LICENSE.txt": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -14,8 +14,8 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "82d5f00e101435a7cbf1e7c3b2af09e4f14ddfcebdfe6425ab1ab0993cc3b063",
-      "bytes": 6395
+      "sha256": "aa674fae9c06103c0a783deb2d856b487984cac835c3e0797ef79fa59550e428",
+      "bytes": 6497
     },
     "references-aawf-md-template.md": {
       "sha256": "7af303472022e8f4741382523c1b5c6704111ed036a17de7dd942cffaabb0b91",
@@ -38,8 +38,8 @@
       "bytes": 1854
     },
     "references-memory.md": {
-      "sha256": "7daacc78df479f1703e1ecc3225536ab174260df8e8780aac7129481886c9aee",
-      "bytes": 4690
+      "sha256": "5668e89f940e39e8d94b3687a4285e3cdbc4ff3d5a28addc18e3a8190144e930",
+      "bytes": 4792
     },
     "references-preparation.md": {
       "sha256": "44fde5271cc6275eeba37a56cdd7811ebc101425c51917b43fc5ee27e6821f5c",
