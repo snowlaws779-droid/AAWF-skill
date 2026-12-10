@@ -61,7 +61,7 @@ Don't create AAWF.md, commit or push anything, or ask for or use a password or k
 
 These apps have a built-in skill creator that can add the main Skill from a chat.
 
-1. Check that the app can make Skills. In Claude, code execution must be on (it is by default on Free, Pro and Max). ChatGPT Skills need a Business, Enterprise, Healthcare or Edu plan. Gemini Skills need a personal Google Account aged 18 or over.
+1. Check that the app can make Skills. In Claude, code execution must be on (it is by default on Free, Pro and Max). ChatGPT Skills need a Business, Enterprise, Healthcare or Edu plan; on other plans, paste the AAWF instructions into a project instead, as [ChatGPT](#chatgpt) below shows. Gemini Skills need a personal Google Account aged 18 or over.
 2. Start a new chat and give it this prompt:
 
    ```text
