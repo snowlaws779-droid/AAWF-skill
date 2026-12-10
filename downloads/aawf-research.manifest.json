@@ -2,7 +2,7 @@
   "schema_version": 2,
   "skill_version": "0.8.1",
   "name": "aawf-research",
-  "sha256": "b4179ad2be6a0909fcd964884491ca87f4398d2c7af499fde3b352294ac0ee40",
+  "sha256": "72f9d20050b0d11cbec32523602185a36b47d8c9fedeee73f1b3e912a4f7a0b3",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -13,20 +13,20 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "2227c83e73efd4020bfb54da362053fa0cb5791892b158ad9a389f7f2344c45d",
-      "bytes": 5133
+      "sha256": "e454b99a2baf60dff26bf6bed48bfa43c44d80ecd2b543cd053ab8c02a268e2e",
+      "bytes": 5787
     },
     "agents/openai.yaml": {
       "sha256": "646f1cf3d20c667cf586ebcfa5b705ab20b47a7d3c03f21a55898d7741404270",
       "bytes": 254
     },
     "references/aawf-md-template.md": {
-      "sha256": "0f6d13ad57c72f8e2d3f9d7e4daa15b66420d5f8824a4615a97e88715ab46d54",
-      "bytes": 709
+      "sha256": "7af303472022e8f4741382523c1b5c6704111ed036a17de7dd942cffaabb0b91",
+      "bytes": 779
     },
     "references/aawf-md.md": {
-      "sha256": "3c14f91720a2c88b8718f6b03856d1cb5a17c1fbf99e6ba8a6cefb5b44bea364",
-      "bytes": 4838
+      "sha256": "66b075779a37f898e40713af3e3d6875b3c18cb6bd65781a995c3e67037c6810",
+      "bytes": 5080
     },
     "references/connected-tools.md": {
       "sha256": "394d9731fca745540efba10b12642dcd5cc334b1e5a4db7a889dbe0fec2aff5f",
@@ -37,20 +37,20 @@
       "bytes": 1854
     },
     "references/memory.md": {
-      "sha256": "d2e5da686c974878910a1ed175ef9e28003fc8732abbfb51766f5e0f17ff84b1",
-      "bytes": 3672
+      "sha256": "91901bdb1eea9d65f501eb79ba5baa9e21462fae21add9633d9ff0514ac62306",
+      "bytes": 4770
     },
     "references/preparation.md": {
-      "sha256": "5c4ed6a0bbb6afda3182e837cd6a2155458e036d2c7de91c6512fd62487e77dd",
-      "bytes": 1572
+      "sha256": "34b4ef965c6803aef249db8795fceeca20b37bf37c75aed2f466cdbf19853428",
+      "bytes": 1791
     },
     "references/reporting.md": {
       "sha256": "3cb82ab84559aacf79a38b181f8c1896bf994085c28de5cbd48a84fdb45447b1",
       "bytes": 2593
     },
     "references/workflows.md": {
-      "sha256": "303eb8d95d0bdded316d72f848e980aafddbf82d3ec5caaf3101858ea480ba4c",
-      "bytes": 1657
+      "sha256": "96c9558efcac767ac52cca252ee58afb27dd29435106761821f230a741db0686",
+      "bytes": 1768
     },
     "workflows/index.json": {
       "sha256": "6321fd402c1dcbdcb8179e9f658b646db8c438d19b444ffa538202cfbc229ba8",

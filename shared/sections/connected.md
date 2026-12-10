@@ -9,4 +9,4 @@ Read these only when the task needs them:
 - [Reporting and savings, only when asked](references/reporting.md)
 - [Learning, only when improvement reports are on](references/learning.md)
 
-When you call `aawf_prepare_task`, pass `workflow_format_version: 2`.
+When you call `aawf_prepare_task`, pass `workflow_format_version: 2`. If the answer says v2 is not enabled (`compatibility_required`), retry once without it.

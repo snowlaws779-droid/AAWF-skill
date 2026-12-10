@@ -6,6 +6,6 @@ Before adding a feature, wrapper or option, name the requirement it meets. Choos
 
 Fix shared causes and every affected caller. Edit the accepted files; otherwise supply a patch that applies, or the complete files needed. Keep validation, security, protection against data loss and accessibility. Comments explain reasons that aren't obvious. No placeholders, code golf or speculative flexibility.
 
-Keep a focused regression check for changed logic that is risky: parsers, money, security. Trivial edits need none. Reuse passing checks while their inputs are unchanged. Check required UI actions, sizes, keyboard access and overflow. Repeat a check only after a change, a failure or an open risk. State the checks you actually ran and their limits once, then stop.
+Check with the project's own test and lint commands; never install packages or tools only to verify. Keep a focused regression check for changed logic that is risky: parsers, money, security. Trivial edits need none. Reuse passing checks while their inputs are unchanged. Check required UI actions, sizes, keyboard access and overflow. Repeat a check only after a change, a failure or an open risk. State the checks you actually ran and their limits once, then stop.
 
 Use local sources and checks directly. AAWF tools are for a remote fact or an authorized action that isn't available locally; the size of the task alone is not a reason.

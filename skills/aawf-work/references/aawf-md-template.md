@@ -4,6 +4,8 @@ Map of this project. Read this first, then start from the files a task needs.
 
 Last updated: [YYYY-MM-DD] · [commit, if any]
 
+AAWF memory project: [project ID, only when notes are saved to AAWF]
+
 ## The project
 
 - What it is: [one or two lines]

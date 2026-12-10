@@ -16,7 +16,7 @@ These rules apply when a task changes or needs several files in a project folder
 
 ## Rule 2: create it only when it is needed
 
-Create AAWF.md before starting the task only when all of these hold:
+Create AAWF.md before your first file change, even when earlier turns were only chat, when all of these hold:
 - it is missing;
 - the task changes files;
 - the folder is a real project: it has a git folder or a package or build file, or the user calls it a project. Never the Downloads, Desktop or home folder itself; a project folder inside one counts;
@@ -38,7 +38,7 @@ Read-only questions never create it. Tell the user in one line that you created 
 - "Where to change things" maps common tasks to the exact file or folder.
 - "Checked" is `unverified` or the date you opened the files (YYYY-MM-DD).
 - Keep the whole file under 150 lines. Link to longer documents instead of repeating them. Never trim the user's own decisions to meet the limit; shorten map rows instead.
-- Never write passwords, keys, tokens, people's names, email addresses, account IDs or other private data. Don't open `.env` or key files to describe them; list their path only.
+- Never write passwords, keys, tokens, people's names, email addresses, account IDs or other private data. The one allowed ID is the `AAWF memory project:` line: it only names where this project's notes are kept and gives no access by itself. Don't open `.env` or key files to describe them; list their path only.
 
 ## Rule 4: update it at the end of a task
 
@@ -50,7 +50,7 @@ These rules apply only if AAWF.md exists or Rule 2 created it.
 4. Update the checkpoint only when the task leaves work open or closes an open item.
 5. If no row and no checkpoint line changed, don't touch the file.
 6. "Last updated" is the date, and the commit if there is one, that the map was checked against.
-7. Never remove the user's own decisions. If one conflicts with the files, keep it and ask.
+7. Keep the `AAWF memory project:` line unless the user changes it. Never remove the user's own decisions. If one conflicts with the files, keep it and ask.
 8. If an existing AAWF.md uses a different layout, add to it in its own layout; never reformat it.
 9. Don't commit AAWF.md or add it to `.gitignore` unless the user asks.
 
