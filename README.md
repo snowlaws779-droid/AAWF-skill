@@ -18,7 +18,13 @@ The quickest way is to let your agent do it. This works with agents that work wi
 
 The agent copies the five Skills into its own Skills folder and tells you where. You can read the steps it follows first, in [Steps for the agent](SKILL_SETUP.md#steps-for-the-agent).
 
-The Claude, ChatGPT and Gemini apps can't install a Skill on their own, so you upload it there yourself, as [the setup guide](SKILL_SETUP.md#upload-the-skill-yourself) shows. For saved workflows, memory and savings, connect an AAWF account on the AAWF website: see [Through the website](SKILL_SETUP.md#through-the-website).
+In the Claude, ChatGPT or Gemini app, start a new chat and give it this prompt instead. The app's skill creator builds the main Skill, and you save it when it asks:
+
+```text
+Add the AAWF Skill to my Skills with your skill creator. Its files are in the folder skills/aawf of https://github.com/snowlaws779-droid/AAWF-skill. Keep every file in that folder, each one word for word: don't rewrite, shorten or merge anything. Name the Skill aawf, then let me save it. If you can't open GitHub, tell me, and I'll upload the Skill myself.
+```
+
+What each app needs first is in [Set up in the Claude, ChatGPT or Gemini app](SKILL_SETUP.md#set-up-in-the-claude-chatgpt-or-gemini-app). You can also [upload the Skill yourself](SKILL_SETUP.md#upload-the-skill-yourself). For saved workflows, memory and savings, connect an AAWF account on the AAWF website: see [Through the website](SKILL_SETUP.md#through-the-website).
 
 ## The Skills
 

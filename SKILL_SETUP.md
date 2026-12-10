@@ -4,7 +4,7 @@ AAWF helps the AI assistant you already use do tasks with less repeated work. Th
 
 - **Let your agent do it:** copy this repository and ask your agent to set up AAWF. It installs the Skills itself. This works with agents that work with files on your computer, such as Claude Code, Codex and Antigravity.
 - **Through the website:** an account, the Skill and a connection. You get everything: workflows, memory, AAWF preparation of the task, learning and savings.
-- **Upload the Skill yourself, no account:** for the Claude, ChatGPT and Gemini apps, which can't install a Skill on their own.
+- **Ask the Claude, ChatGPT or Gemini app:** give it a prompt and its skill creator adds the main Skill for you to save. You can also upload the Skill yourself.
 
 Without an account, your assistant follows AAWF's method and writes an AAWF.md map of your project, but nothing is saved to an account. You can connect an account later.
 
@@ -56,6 +56,21 @@ Follow these steps exactly. Change nothing outside the Skills folder chosen in s
 6. Tell the user, in a few lines: the folder you installed to, the five Skills, any backup you made, and that a new session loads them. Connecting an AAWF account, for saved workflows, memory and savings, is optional and done on the AAWF website under **Workflows**, then **Use AAWF in your assistant**.
 
 Don't create AAWF.md, commit or push anything, or ask for or use a password or key during setup.
+
+## Set up in the Claude, ChatGPT or Gemini app
+
+These apps have a built-in skill creator that can add the main Skill from a chat.
+
+1. Check that the app can make Skills. In Claude, code execution must be on (it is by default on Free, Pro and Max). ChatGPT Skills need a Business, Enterprise, Healthcare or Edu plan. Gemini Skills need a personal Google Account aged 18 or over.
+2. Start a new chat and give it this prompt:
+
+   ```text
+   Add the AAWF Skill to my Skills with your skill creator. Its files are in the folder skills/aawf of https://github.com/snowlaws779-droid/AAWF-skill. Keep every file in that folder, each one word for word: don't rewrite, shorten or merge anything. Name the Skill aawf, then let me save it. If you can't open GitHub, tell me, and I'll upload the Skill myself.
+   ```
+
+3. Save the Skill when the app offers it, make sure it's switched on, and start a new chat.
+
+If the app can't reach GitHub or changes the files, use [Upload the Skill yourself](#upload-the-skill-yourself) instead.
 
 ## Through the website
 

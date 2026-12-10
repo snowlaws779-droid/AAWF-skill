@@ -77,10 +77,12 @@ class BuildTests(unittest.TestCase):
     def test_readme_gives_the_setup_prompt_and_its_links_resolve(self):
         setup = (ROOT / "SKILL_SETUP.md").read_text(encoding="utf-8")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        prompt = setup.split("```text\n", 1)[1].split("\n", 1)[0].strip()
-        self.assertIn('follow "Steps for the agent" in its SKILL_SETUP.md', prompt)
+        agent, chat = (block.split("\n", 1)[0].strip() for block in setup.split("```text\n")[1:3])
+        self.assertIn('follow "Steps for the agent" in its SKILL_SETUP.md', agent)
         self.assertIn("\n### Steps for the agent\n", setup)
-        self.assertIn(f"   {prompt}\n", readme, "README.md and SKILL_SETUP.md give different setup prompts")
+        self.assertIn("skills/aawf", chat)
+        self.assertIn(f"   {agent}\n", readme, "README.md and SKILL_SETUP.md give different agent prompts")
+        self.assertIn(f"\n{chat}\n", readme, "README.md and SKILL_SETUP.md give different chat-app prompts")
         headings = {re.sub(r"[^a-z0-9 -]", "", line.lstrip("#").strip().lower()).replace(" ", "-")
                     for line in setup.splitlines() if line.startswith("#")}
         for text, name in ((readme, "README.md"), ((ROOT / "AGENTS.md").read_text(encoding="utf-8"), "AGENTS.md")):
