@@ -1,28 +1,49 @@
 # AAWF Skill
 
-AAWF helps your existing assistant reuse approved work, preserve requirements and verify the result. The current release is **0.7.0-preview.65** for Main, Coding, Research, Work and Everyday. Lite is a separate compatibility option at **0.7.0-preview.22**.
+AAWF helps the AI assistant you already use do tasks with less repeated work. This repository holds its five Skills, version 0.8.1.
 
-## Install
+## Set up
 
-For Codex, copy one complete folder from [skills/](skills/) into your project’s `.agents/skills/` directory, then select it in a fresh chat. For example, copy `skills/aawf-coding` and ask “Use $aawf-coding to fix this bug and verify the result.” Main is also available at the repository root for existing integrations that read `SKILL.md` there.
+The quickest way is to let your agent do it. This works with agents that work with files on your computer, such as Claude Code, Codex and Antigravity.
 
-| Choose one | Folder | Standard archive | Gemini archive |
-| --- | --- | --- | --- |
-| Main | [aawf](skills/aawf/) | [ZIP](downloads/aawf-skill.zip) | [ZIP](downloads/aawf-gemini.zip) |
-| Coding | [aawf-coding](skills/aawf-coding/) | [ZIP](downloads/aawf-coding.zip) | [ZIP](downloads/aawf-coding-gemini.zip) |
-| Research | [aawf-research](skills/aawf-research/) | [ZIP](downloads/aawf-research.zip) | [ZIP](downloads/aawf-research-gemini.zip) |
-| Work | [aawf-work](skills/aawf-work/) | [ZIP](downloads/aawf-work.zip) | [ZIP](downloads/aawf-work-gemini.zip) |
-| Everyday | [aawf-everyday](skills/aawf-everyday/) | [ZIP](downloads/aawf-everyday.zip) | [ZIP](downloads/aawf-everyday-gemini.zip) |
-| Lite | [aawf-lite](skills/aawf-lite/) | [ZIP](downloads/aawf-lite.zip) | [ZIP](downloads/aawf-lite-gemini.zip) |
+1. Copy this repository: clone it, or choose **Code**, then **Download ZIP**, and extract it.
+2. Open your agent and give it this prompt:
 
-Claude supports the individual upload archive. For Gemini, extract the Gemini archive and import its files together. A text-only host can use the [ChatGPT instructions](downloads/aawf-chatgpt-instructions.md). For host-specific steps and optional connections, read the [setup guide](SKILL_SETUP.md). The [five-Skill bundle](downloads/aawf-github-ready.zip) includes the complete selectable folders and setup guide.
+   ```text
+   Set up AAWF for me. If this folder is not a copy of the AAWF-skill repository, clone https://github.com/snowlaws779-droid/AAWF-skill first. Then follow "Steps for the agent" in its SKILL_SETUP.md, and tell me what you installed and where.
+   ```
+
+3. Your agent asks before it writes to its Skills folder. Allow it, because that's where the Skills go.
+4. When it's done, start a new session so the agent loads the Skills.
+
+The agent copies the five Skills into its own Skills folder and tells you where. You can read the steps it follows first, in [Steps for the agent](SKILL_SETUP.md#steps-for-the-agent).
+
+The Claude, ChatGPT and Gemini apps can't install a Skill on their own, so you upload it there yourself, as [the setup guide](SKILL_SETUP.md#upload-the-skill-yourself) shows. For saved workflows, memory and savings, connect an AAWF account on the AAWF website: see [Through the website](SKILL_SETUP.md#through-the-website).
+
+## The Skills
+
+Each Skill works alone. Installing all five is fine.
+
+| Skill | Use it for | Folder | ZIP | Gemini ZIP |
+| --- | --- | --- | --- | --- |
+| `aawf` | Any task. Also holds the four field methods as guides. | [aawf](skills/aawf/) | [ZIP](downloads/aawf-skill.zip) | [ZIP](downloads/aawf-gemini.zip) |
+| `aawf-coding` | Building, fixing and reviewing code | [aawf-coding](skills/aawf-coding/) | [ZIP](downloads/aawf-coding.zip) | [ZIP](downloads/aawf-coding-gemini.zip) |
+| `aawf-research` | Research, sources and comparisons | [aawf-research](skills/aawf-research/) | [ZIP](downloads/aawf-research.zip) | [ZIP](downloads/aawf-research-gemini.zip) |
+| `aawf-work` | Documents, plans and professional writing | [aawf-work](skills/aawf-work/) | [ZIP](downloads/aawf-work.zip) | [ZIP](downloads/aawf-work-gemini.zip) |
+| `aawf-everyday` | Short questions, messages and summaries | [aawf-everyday](skills/aawf-everyday/) | [ZIP](downloads/aawf-everyday.zip) | [ZIP](downloads/aawf-everyday-gemini.zip) |
+
+A text-only assistant can use the [ChatGPT instructions](downloads/aawf-chatgpt-instructions.md) or the [Gemini instructions](downloads/aawf-gemini-instructions.md) instead.
 
 ## What it does
 
 - **Task and workflow selection.** Main handles ordinary tasks directly and can use a field guide or an approved workflow when the task calls for it.
 - **Context filtering.** An optional helper can prepare supplied material when counted future benefit covers the work. Required text and source associations are preserved.
-- **Execution and verification.** The assistant reuses suitable work and checks the affected requirements. For ongoing projects it can maintain a single [project map](skills/aawf/references/project-map-template.md).
+- **Execution and verification.** The assistant reuses suitable work and checks the affected requirements. For ongoing projects it keeps [AAWF.md](skills/aawf/references/aawf-md-template.md), a visible map at the top of the project folder that it reads first and updates at the end.
 - **Shared task memory.** With an authorized connection, an assistant can save or recall a project checkpoint across participating hosts.
 - **Usage measurement.** Requested reporting records the available evidence and its limits. A shorter response alone cannot establish savings.
 
-Basic use works offline. Connected workflows, memory and reporting require the corresponding service and permissions. The host assistant writes the answer. See [validation](VALIDATION.md) for package checks and the limits of the evidence.
+Basic use works offline. Connected workflows, memory and reporting require the corresponding service and permissions. The host assistant writes the answer.
+
+## Change the Skills
+
+Edit the sources, then rebuild and test, as [CONTRIBUTING.md](CONTRIBUTING.md) explains.

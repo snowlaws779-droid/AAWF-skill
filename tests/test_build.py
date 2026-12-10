@@ -74,5 +74,25 @@ class BuildTests(unittest.TestCase):
                 self.assertNotIn("file hashes", text)
 
 
+    def test_readme_gives_the_setup_prompt_and_its_links_resolve(self):
+        setup = (ROOT / "SKILL_SETUP.md").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        prompt = setup.split("```text\n", 1)[1].split("\n", 1)[0].strip()
+        self.assertIn('follow "Steps for the agent" in its SKILL_SETUP.md', prompt)
+        self.assertIn("\n### Steps for the agent\n", setup)
+        self.assertIn(f"   {prompt}\n", readme, "README.md and SKILL_SETUP.md give different setup prompts")
+        headings = {re.sub(r"[^a-z0-9 -]", "", line.lstrip("#").strip().lower()).replace(" ", "-")
+                    for line in setup.splitlines() if line.startswith("#")}
+        for text, name in ((readme, "README.md"), ((ROOT / "AGENTS.md").read_text(encoding="utf-8"), "AGENTS.md")):
+            for link in re.findall(r"\]\(([^)]+)\)", text):
+                if "://" in link:
+                    continue
+                target, _, anchor = link.partition("#")
+                with self.subTest(file=name, link=link):
+                    self.assertTrue((ROOT / target).exists())
+                    if anchor:
+                        self.assertEqual(target, "SKILL_SETUP.md")
+                        self.assertIn(anchor, headings)
+
 if __name__ == "__main__":
     unittest.main()
