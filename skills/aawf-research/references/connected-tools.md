@@ -1,6 +1,6 @@
 # Connected tools
 
-Some AAWF tools are not listed directly. Run one with `aawf_use_tool(name, arguments)`, only when the task needs it. If unsure of the inputs, send the name alone and the exact inputs come back. Bad inputs also return them. IDs are UUIDs, versions are 32 hex characters, and `?` marks an optional input.
+Some AAWF tools are not listed directly. Run one with `aawf_use_tool(name, arguments)`, only when the task needs it. If unsure of the inputs, send the name alone and the exact inputs come back. Bad inputs also return them. IDs are UUIDs (use the `project_id` a save or recall result returned; never guess one), versions are 32 hex characters, and `?` marks an optional input.
 
 - `aawf_get_context_bundle(project_id, documents:[{document_id, known_version_id|null}] 1-4)`: several notes at once
 - `aawf_document_history(project_id, document_id)`: a note's versions
@@ -12,3 +12,11 @@ Some AAWF tools are not listed directly. Run one with `aawf_use_tool(name, argum
 - `aawf_report_task`: older reporting call; use `aawf_finish_task` instead
 
 Find only the tool you need (limit=1 where the host supports it) and reuse its definition.
+
+## Advanced memory
+
+- **Options when offered:** `aawf_get_saved_context` takes `materialize=true` for the full checked text and `include_checkpoint_warnings=true`; `aawf_recall_context` takes `max_content_bytes=8192` and `response_format="compact"`. `aawf_get_context_bundle` fetches several known notes, only those the task needs.
+- **Checkpoints:** a good one holds the goal, the accepted state, exact constraints and numbers, decisions with their sources, the open issue and the next step. Keep sources and uncertainty in the text; put at most four `evidence_refs` in metadata. Give a bounded `ttl_seconds` only when a note should expire sooner than the default.
+- **Archive and history:** `aawf_manage_memory` hides a note from normal recall or brings it back; `aawf_document_history` lists versions; `aawf_restore_document` makes an old version current. Deleted or expired notes can't be recovered. Don't renew a note only to keep it longer.
+- **Exact changes since a version:** only with the exact earlier text in hand and a receiver that checks the result. Otherwise ask for the full note.
+- **Other assistants:** a different assistant on the same account needs its own connection and permissions. Chat histories, attachments and caches don't move between assistants.

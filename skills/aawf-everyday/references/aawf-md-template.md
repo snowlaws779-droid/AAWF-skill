@@ -1,28 +1,27 @@
 # AAWF.md
 
-Map of this project. Read this first, then start from the files a task needs.
+Map of this project. Read this first, then go straight to the files a task needs.
 
 Last updated: [YYYY-MM-DD] · [commit, if any]
 
-AAWF memory project: [project ID, only when notes are saved to AAWF]
-
 ## The project
 
-- What it is: [one or two lines]
-- How to run it: [command]
-- How to check it: [test or check command]
+- What it is: [one line]
+- Check everything: [exact command, quiet form]
+- Check one part: [command pattern, such as the test runner with one file]
+- The project's own rules: [where its guidance lives, such as CONTRIBUTING.md]
 
 ## Map
 
-| Part | Path | What it does | Start here | Checked |
-| --- | --- | --- | --- | --- |
-| [part] | [folder/] | [one line] | [folder/main-file] | unverified |
+| Part | File | What it does | Key names | Its tests | Checked |
+| --- | --- | --- | --- | --- | --- |
+| [part] | [path] | [one line] | [functions or classes to search for] | [test path] | unverified |
 
 ## Where to change things
 
 | To change | Go to |
 | --- | --- |
-| [a common task] | [exact file or folder] |
+| [a common task] | [file → name] |
 
 ## Decisions made
 
