@@ -23,6 +23,7 @@ Create AAWF.md before your first file change, even when earlier turns were only 
 
 - One map row per part: its name, file, what it does in one line, key names, its tests, and when it was checked.
 - Key names are functions, classes or components to search for, never line numbers, which go stale.
+- "Where to change things" lists, for each common change, every file it touches, tests and docs pages included. Never record a step as automatic or not needed; the request decides what gets updated.
 - "The project" gives the exact command that checks everything, in its quiet form, and how to check one part.
 - Paths are relative to the project root and must exist. Describe, don't copy: no code and no long text from the files.
 - "Checked" is `unverified` or the date you opened the files (YYYY-MM-DD).

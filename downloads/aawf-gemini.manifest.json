@@ -3,7 +3,7 @@
   "skill_version": "0.8.1",
   "name": "aawf",
   "assistant": "gemini",
-  "sha256": "741889fccb85d56a0472471dabcc16ee6d5c7438ddb92116c0a0235367e48594",
+  "sha256": "eed93a1867c7384a3c93370322fb965a8fd7ecc9357154fb6f48233d61ab9075",
   "files": {
     "LICENSE.txt": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -14,12 +14,12 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "c604300f3395119cf02a4d836f8b9c1e1bba5911afefa7d7b12b11cf02ba1f71",
-      "bytes": 8999
+      "sha256": "7dd346d67492691010779afd8db7d7fb6d1f9602cd9e64ec8ac27e8f495c8c17",
+      "bytes": 9128
     },
     "guides-coding.md": {
-      "sha256": "cb233bcae65941db8cf72e4e7f7ad1f7926825ee34bebb57e88cd018d4e3e234",
-      "bytes": 2688
+      "sha256": "ded163036e8d673c3c33c42eb452c7f2c8f1aec120948c08208baff39158ec4e",
+      "bytes": 3036
     },
     "guides-everyday.md": {
       "sha256": "9129d2c47a10bf81f272434a7a0d42d6268d548b8bf96342ef5e9be8e4e10acf",
@@ -34,12 +34,12 @@
       "bytes": 2615
     },
     "references-aawf-md-template.md": {
-      "sha256": "82d990d512f22fef1586e7e86f9353539e77394c7310e24be312c34d2f9a38a0",
-      "bytes": 876
+      "sha256": "0a0a7cb123a9bac3d2befc69a074ef49c48f2a1c0e4a4c07a51c7b0f7a54b22b",
+      "bytes": 918
     },
     "references-aawf-md.md": {
-      "sha256": "8ac878bab0088405c30339669ed750c7ab06975294ecd319029d8dc783ca1da1",
-      "bytes": 4773
+      "sha256": "296b3063aafebaa275864f7a7892e9430bdd291f157f3ee40abc1cd35acd3413",
+      "bytes": 4972
     },
     "references-connected-tools.md": {
       "sha256": "3a39b593abb28eaf6b5b4b1eda171b284183ed4ff454698b52502e4a36363764",
@@ -54,7 +54,7 @@
       "bytes": 1854
     },
     "references-memory.md": {
-      "sha256": "158b3f625b0127d190bbc6413a635f83b9d10780031abb6cd818c83e4bf84d3c",
+      "sha256": "f37a58738e40b3a703d36169984d2ea6d6550d621652831ff5e9d68a55f88f3b",
       "bytes": 4118
     },
     "references-preparation.md": {

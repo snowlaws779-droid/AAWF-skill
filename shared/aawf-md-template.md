@@ -21,7 +21,7 @@ Last updated: [YYYY-MM-DD] · [commit, if any]
 
 | To change | Go to |
 | --- | --- |
-| [a common task] | [file → name] |
+| [a common task] | [every file it touches → name, tests and docs included] |
 
 ## Decisions made
 
