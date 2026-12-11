@@ -2,7 +2,7 @@
   "schema_version": 2,
   "skill_version": "0.8.1",
   "name": "aawf-everyday",
-  "sha256": "9c7e7771ac92d5fa93aece044eaa763fa167639382b987c419a06fa70b9b0195",
+  "sha256": "3221afaa0a478bcf11ec2f8cbb471af34f97a12e605c348e9cb1cacadda9e19a",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -13,8 +13,8 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "1d96ad1606c9a0572c30a4efa0e0a5064aaa9edbf31ab3e8c8a36b075c54c1a2",
-      "bytes": 6729
+      "sha256": "7ac61f4a3fcbd56c6072c2dc7ec965715e044704798612bc4e4fdfcbc761bdde",
+      "bytes": 6767
     },
     "agents/openai.yaml": {
       "sha256": "773900160e69bea1d4713be31e93a4ffe8c0622ac9a18d524e0e0e064a9b8766",

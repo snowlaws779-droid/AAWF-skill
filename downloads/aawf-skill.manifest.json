@@ -2,7 +2,7 @@
   "schema_version": 2,
   "skill_version": "0.8.1",
   "name": "aawf",
-  "sha256": "febfe947c33bde5d873b6e4e0d37bc7c96830980263f7efa023d933300b01ba1",
+  "sha256": "56e22e38a5975bcaeb69b663d278ea42f8a5d0d5721c870d1bc7b61f99a0eaac",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -13,8 +13,8 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "34b840adceac6a3e58d35628594d8867ce4b48b9d35ab6e668729263cc6e39c8",
-      "bytes": 8680
+      "sha256": "f7ea375a1f1caeaa44fee4ec40f812182c047e2cf8adff764addf48aee51a5a5",
+      "bytes": 8718
     },
     "agents/openai.yaml": {
       "sha256": "bbb27350dcb50d38d09aec27918d524077352fa79174ef0a51933ae33bd0f68a",
