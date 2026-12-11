@@ -41,7 +41,8 @@ class BuildTests(unittest.TestCase):
             with self.subTest(skill=name):
                 text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
                 self.assertIn("## AAWF.md\n\nAAWF.md is the project's map: a visible file at the project root that says where each part "
-                              "lives and where to start. Follow [the AAWF.md rules](references/aawf-md.md) exactly.", text)
+                              "lives and where to start. These rules cover the usual case; [the full AAWF.md rules]"
+                              "(references/aawf-md.md) cover the rest.", text)
                 self.assertIn("read `AAWF.md` at the project root first", text)
                 routing = text.split("## Routing", 1)[1].split("\n## ", 1)[0].split("<!-- aawf:shared", 1)[0].strip()
                 self.assertNotIn("<!--", routing)
@@ -53,25 +54,34 @@ class BuildTests(unittest.TestCase):
                 else:
                     self.assertTrue(routing.startswith(own_kind[name]), routing[:120])
 
-    def test_skills_and_host_notes_ask_for_workflow_format_2(self):
-        sentence = "When you call `aawf_prepare_task`, pass `workflow_format_version: 2`."
+    def test_skills_open_with_one_prepare_call_by_project_name(self):
         rule = "Ordinary work needs no AAWF tool or report. AAWF.md follows its own rules."
         skills = build.skill_files(ROOT)
-        for field in build.FIELDS:
-            self.assertIn(sentence, skills[f"aawf-{field}"]["SKILL.md"].decode(), field)
-        for name, files in skills.items():  # The main Skill reaches it through its workflow and preparation guides.
-            self.assertIn("`task.explicit_preparation=true` and `workflow_format_version: 2`.", files["references/workflows.md"].decode(), name)
-            self.assertIn("- `workflow_format_version: 2` on every call.", files["references/preparation.md"].decode(), name)
+        for name, files in skills.items():
+            with self.subTest(skill=name):
+                skill = files["SKILL.md"].decode()
+                self.assertIn("call `aawf_prepare_task` once", skill)
+                self.assertIn("`project: {name, keywords}`", skill)
+                self.assertIn("one `aawf_recall_context` call", skill)
+                self.assertIn("load all the AAWF tools you need in one search", skill)
+                self.assertIn("no subagents", skill)
+                for path, value in files.items():
+                    if path.endswith(".md"):
+                        self.assertNotIn("workflow_format_version", value.decode(), path)
+                        self.assertNotIn("AAWF memory project:", value.decode(), path)
         for asset in ("aawf-chatgpt-instructions.md", "aawf-gemini-instructions.md"):
             with self.subTest(asset=asset):
                 text = (build.downloads_dir(ROOT) / asset).read_text(encoding="utf-8")
-                self.assertEqual(text.count(sentence), 1)
                 self.assertEqual(text.count(rule), 1)
                 self.assertEqual(text.count("\n## AAWF.md\n"), 1)
                 section = text.split("\n## AAWF.md\n", 1)[1].split("\n## ", 1)[0]
                 self.assertIn("give only the changed lines", section)
                 self.assertNotIn("offer", section)
                 self.assertNotIn("file hashes", text)
+
+    def test_coding_skill_stays_small(self):
+        size = len(build.skill_files(ROOT)["aawf-coding"]["SKILL.md"])
+        self.assertLessEqual(size, 9000, "trim repetition before adding text")
 
 
     def test_readme_gives_the_setup_prompt_and_its_links_resolve(self):

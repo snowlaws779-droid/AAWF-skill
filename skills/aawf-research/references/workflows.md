@@ -4,9 +4,9 @@ A workflow is the user's saved way of doing one kind of task. The user writes an
 
 ## Use a workflow
 
-1. If a matching approved workflow is already visible in the chat or in this Skill's `workflows/index.json`, use it. Read the index only to find a match, then load just that workflow.
-2. Fetch the current version only when the task needs it: the user asks for the latest version, or there is a concrete reason to think the copy is out of date. Never on every message.
-3. To fetch it, call `aawf_prepare_task` once with a short `task.description`, the matching `workflow_id`, `task.explicit_preparation=true` and `workflow_format_version: 2`. If the answer says v2 is not enabled (`compatibility_required`), retry once without `workflow_format_version`. Keep the returned version visible and reuse it.
+1. When the user refers to their usual way, checklist or workflow, that is a saved workflow. If a matching approved workflow is already visible in the chat or in this Skill's `workflows/index.json`, use it. Read the index only to find a match, then load just that workflow.
+2. Fetch the current version only when the task needs it: no matching copy is visible, the user asks for the latest version, or there is a concrete reason to think the copy is out of date. Never on every message.
+3. To fetch it, call `aawf_prepare_task` once with a short `task.description`, the matching `workflow_id` if the index has one, and `task.explicit_preparation=true`, adding the project's `memory` as [preparation](preparation.md) says. Keep the returned version visible and reuse it.
 
 ## Limits
 

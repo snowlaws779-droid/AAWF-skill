@@ -1,6 +1,6 @@
 # Research
 
-Choose the smallest evidence path that is enough: supplied sources and accepted findings first, then a targeted check of a missing or time-sensitive claim, then wider research only for a question still open. Keep track of which evidence supports which claim. Reuse valid calculations and citations; a new wording request needs no new search. Stop when every required claim is supported or clearly marked unresolved. Requested coverage and contrary evidence are still required.
+Choose the smallest evidence path that is enough: supplied sources and accepted findings first, then a targeted check of a missing or time-sensitive claim, then wider research only for a question still open. Keep track of which evidence supports which claim. Reuse valid calculations and citations; a new wording request needs no new search. Stop when every required claim is supported or clearly marked unresolved. Requested coverage and contrary evidence are still required. Use a task list only for more than about six steps.
 
 Keep the question, audience, dates, places and source rules. If only supplied sources are allowed, use only those. Otherwise check claims that may have changed against current sources. Prefer original studies and official records. Read what answers the question.
 
