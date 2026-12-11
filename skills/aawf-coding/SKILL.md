@@ -40,7 +40,7 @@ AAWF.md is the project's map: a visible file at the project root that says where
 
 ## Routing
 
-A request that is mainly not code goes to that kind's AAWF Skill if available (Research, Work, Everyday), else the main AAWF Skill, else stays here; switch at most once, silently. Mixed requests whose deliverable is code stay here.
+A request that is mainly not code goes to that kind's AAWF Skill if available (Research, Work, Everyday), else the main AAWF Skill, else stays here; switch at most once. Mixed requests whose deliverable is code stay here. Route silently.
 
 <!-- aawf:shared:connected -->
 ## When AAWF is connected
