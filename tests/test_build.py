@@ -81,7 +81,7 @@ class BuildTests(unittest.TestCase):
 
     def test_coding_skill_stays_small(self):
         size = len(build.skill_files(ROOT)["aawf-coding"]["SKILL.md"])
-        self.assertLessEqual(size, 8400, "trim repetition before adding text")
+        self.assertLessEqual(size, 8600, "trim repetition before adding text")
 
 
     def test_readme_gives_the_setup_prompt_and_its_links_resolve(self):

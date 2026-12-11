@@ -10,7 +10,7 @@ Name the requirement behind any added feature, wrapper or option. Choose the fir
 
 Fix shared causes and every affected caller. Edit files rather than rewrite them; where you can't, give a patch that applies or the complete files. Comments explain reasons that aren't obvious. No placeholders, code golf or speculative flexibility.
 
-While working, run the narrowest test or lint check that covers the change, in quiet mode, keeping only the end of its output. Add a focused regression test for risky logic (parsers, money, security); trivial edits need none. Check required UI actions, sizes, keyboard access and overflow. Run the project's full check once at the end; repeat a check only after a change, a failure or an open risk.
+While working, run the narrowest test or lint check that covers the change, in quiet mode, keeping only the end of its output. Add a focused regression test for risky logic (parsers, money, security); trivial edits need none. Check required UI actions, sizes, keyboard access and overflow. Run the project's full check once at the end; repeat a check only after a change, a failure or an open risk. Run only checks the project or user names; don't write tools or scripts to verify something its own checks don't cover; say it wasn't checked.
 
 For a fact the code depends on, use the project's files first, otherwise one search and at most one page per fact; record it with its source where the task asks.
 

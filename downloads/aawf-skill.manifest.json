@@ -2,7 +2,7 @@
   "schema_version": 2,
   "skill_version": "0.8.1",
   "name": "aawf",
-  "sha256": "9ef02d740bd1401f56977bf9f8af21f7ae7476e6c4111d4286721db123a6f601",
+  "sha256": "f5d5621593af83dc22e0b22b7d656e49019b0af9912def8787ef2e31b45b54e7",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -21,8 +21,8 @@
       "bytes": 224
     },
     "guides/coding.md": {
-      "sha256": "618e92f0b54c2dad051b38dc683dcbbe20380403a74ea511a881526c2225e038",
-      "bytes": 2545
+      "sha256": "cb233bcae65941db8cf72e4e7f7ad1f7926825ee34bebb57e88cd018d4e3e234",
+      "bytes": 2688
     },
     "guides/everyday.md": {
       "sha256": "9129d2c47a10bf81f272434a7a0d42d6268d548b8bf96342ef5e9be8e4e10acf",
