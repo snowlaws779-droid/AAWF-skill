@@ -2,7 +2,7 @@
   "schema_version": 2,
   "skill_version": "0.8.1",
   "name": "aawf-research",
-  "sha256": "a36b4a7d1ae1252833534bc31ec21954316269b019b66a7e78d3baa5e54e0dbe",
+  "sha256": "4c2d6bfc064db083e153fb6df4753f7d0fac1c75bedf4032aaa62bdbc26e092a",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -29,8 +29,8 @@
       "bytes": 4961
     },
     "references/connected-tools.md": {
-      "sha256": "3a39b593abb28eaf6b5b4b1eda171b284183ed4ff454698b52502e4a36363764",
-      "bytes": 2559
+      "sha256": "f45a585fd2bc79762c640d791f26b1ac8b36e68eb0a04a5cf06626c5a419e3ab",
+      "bytes": 2651
     },
     "references/learning.md": {
       "sha256": "14049d57f6b6d1e6d222d987d0c9d51857211d260ecf6b821869cce71ab3fa8b",

@@ -3,7 +3,7 @@
   "skill_version": "0.8.1",
   "name": "aawf-everyday",
   "assistant": "gemini",
-  "sha256": "f7fed291d9d2eb76378c9baf77d752183cffc7febcdc84ec05d24efab7e39dd0",
+  "sha256": "ed774fd6fe3a919bce7cce100ae22fa1f4ebd93549be426a7e71ffa970a03393",
   "files": {
     "LICENSE.txt": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -26,8 +26,8 @@
       "bytes": 4972
     },
     "references-connected-tools.md": {
-      "sha256": "3a39b593abb28eaf6b5b4b1eda171b284183ed4ff454698b52502e4a36363764",
-      "bytes": 2559
+      "sha256": "f45a585fd2bc79762c640d791f26b1ac8b36e68eb0a04a5cf06626c5a419e3ab",
+      "bytes": 2651
     },
     "references-gemini.md": {
       "sha256": "46f84ca51305cb282a854927b2a4d3069082cce13f919601e20d5e80b6e522b3",

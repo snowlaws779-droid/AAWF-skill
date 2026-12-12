@@ -2,7 +2,7 @@
   "schema_version": 2,
   "skill_version": "0.8.1",
   "name": "aawf-everyday",
-  "sha256": "143d7969f24751d94330cdcdcf95acbf01c2cee5cd98652248baff790c453bd7",
+  "sha256": "04ce37d8b06edba9efbd8ee182e476ca6e6c21526775a51749f16dadda3060cf",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -29,8 +29,8 @@
       "bytes": 4961
     },
     "references/connected-tools.md": {
-      "sha256": "3a39b593abb28eaf6b5b4b1eda171b284183ed4ff454698b52502e4a36363764",
-      "bytes": 2559
+      "sha256": "f45a585fd2bc79762c640d791f26b1ac8b36e68eb0a04a5cf06626c5a419e3ab",
+      "bytes": 2651
     },
     "references/learning.md": {
       "sha256": "14049d57f6b6d1e6d222d987d0c9d51857211d260ecf6b821869cce71ab3fa8b",
