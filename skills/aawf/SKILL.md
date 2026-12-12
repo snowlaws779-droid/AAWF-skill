@@ -1,6 +1,6 @@
 ---
 name: aawf
-description: "Multi-step tasks in a project or across chats (code, research, documents, plans) when no more specific AAWF Skill fits. Keeps every requirement and checks only what changed. Not for one-line questions."
+description: "Multi-step tasks in a project or across chats (code, research, documents, plans) when no specific AAWF Skill fits. Keeps every requirement and checks only what changed. Not for one-line questions."
 ---
 
 # AAWF
