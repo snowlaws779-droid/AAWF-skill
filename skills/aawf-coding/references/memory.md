@@ -11,7 +11,7 @@ Memory saves notes about a project and brings them back in a later chat or anoth
 
 ## Which project
 
-Name the project, never an ID: `project: {name, keywords}`. The name is the project's own name (its package name or root folder name); keywords are 3 to 6 words about what it is. Use the same name every time. If the user gave a project ID, you may pass it as `project_id` instead. If the answer lists several close projects, pick the one that clearly matches or ask the user once. Never invent an ID.
+ID first: if AAWF.md has an `AAWF memory project: <id>` line, or the user gave a project ID, pass it as `project_id`. Otherwise name the project, never a guessed ID: `project: {name, keywords}`. The name is the project's own name (its package name or root folder name); keywords are 3 to 6 words about what it is. Use the same name every time. After a save by name in a project that has AAWF.md, add the receipt's `project.project_id` to it as `AAWF memory project: <id>` in your one AAWF.md update. If the answer lists several close projects, pick the one that clearly matches or ask the user once. Never invent an ID.
 
 Other projects: notes are kept per project but belong to one account, so they can be used anywhere. Outside a project folder (no AAWF.md), or when the user refers to another of their projects, name that project the same way and its notes come back. Use them only for what the user asked about.
 

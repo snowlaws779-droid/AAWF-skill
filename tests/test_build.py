@@ -62,13 +62,14 @@ class BuildTests(unittest.TestCase):
                 skill = files["SKILL.md"].decode()
                 self.assertIn("call `aawf_prepare_task` once", skill)
                 self.assertIn("`project: {name, keywords}`", skill)
+                # Vihaan, 12 Dec: the AAWF.md ID line comes first; the name is the fallback.
+                self.assertIn("`AAWF memory project:` ID", skill)
                 self.assertIn("one `aawf_recall_context` call", skill)
                 self.assertIn("load all the AAWF tools you need in one search", skill)
                 self.assertIn("no subagents", skill)
                 for path, value in files.items():
                     if path.endswith(".md"):
                         self.assertNotIn("workflow_format_version", value.decode(), path)
-                        self.assertNotIn("AAWF memory project:", value.decode(), path)
         for asset in ("aawf-chatgpt-instructions.md", "aawf-gemini-instructions.md"):
             with self.subTest(asset=asset):
                 text = (build.downloads_dir(ROOT) / asset).read_text(encoding="utf-8")
