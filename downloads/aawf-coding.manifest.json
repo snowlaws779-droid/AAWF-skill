@@ -2,7 +2,7 @@
   "schema_version": 2,
   "skill_version": "0.8.1",
   "name": "aawf-coding",
-  "sha256": "bc6a905eb1f55dddb2ff22a56d87d7ea367b0da8d71f4dc37a228548dfe00095",
+  "sha256": "c927fd53a96219a523c0989e72f6bba31c49b32eb88df5e550ba8c348e9ff2fb",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -29,16 +29,16 @@
       "bytes": 5018
     },
     "references/connected-tools.md": {
-      "sha256": "f45a585fd2bc79762c640d791f26b1ac8b36e68eb0a04a5cf06626c5a419e3ab",
-      "bytes": 2651
+      "sha256": "103e4888f2313ccf8d8a307d753be55632a51b32daf9911ea63fd9eddfafccee",
+      "bytes": 2713
     },
     "references/learning.md": {
       "sha256": "14049d57f6b6d1e6d222d987d0c9d51857211d260ecf6b821869cce71ab3fa8b",
       "bytes": 1854
     },
     "references/memory.md": {
-      "sha256": "b84c4ce3a2a85e71db197eb411ab60a13f5a8cef7dc10b42c5253f2b51cb46cc",
-      "bytes": 4812
+      "sha256": "da86cc166cd7776971e5abb453237104803065963e4ad80a7e67d7d97c1f59d3",
+      "bytes": 4996
     },
     "references/preparation.md": {
       "sha256": "e25899cff64c57bdcf82ca7d0d268c51995d875302f75ba3952033d232d7468f",

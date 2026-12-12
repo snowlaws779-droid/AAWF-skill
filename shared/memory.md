@@ -1,6 +1,6 @@
 # Memory: saving and recalling notes
 
-Memory saves notes about a project and brings them back in a later chat or another assistant. It needs a connected AAWF account and the right permissions on this connection. Saving follows the choice the user made once in their AAWF settings: when it is on, save without asking in chat; when it is off, the save tool isn't offered and nothing is saved. Without them, work from what is visible and say what is missing. The Skill's "When AAWF is connected" section covers the usual case; this file adds the detail.
+Memory saves notes about a project and brings them back in a later chat or in any assistant connected to the same AAWF account. Rules, decisions and preferences stay in normal recall; other notes drop out after 14 days unused, and every note expires 30 days after it was saved. It needs a connected AAWF account and the right permissions on this connection. Saving follows the choice the user made once in their AAWF settings: when it is on, save without asking in chat; when it is off, the save tool isn't offered and nothing is saved. Without them, work from what is visible and say what is missing. The Skill's "When AAWF is connected" section covers the usual case; this file adds the detail.
 
 ## When to use it
 
