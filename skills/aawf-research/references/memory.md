@@ -1,6 +1,6 @@
 # Memory: saving and recalling notes
 
-Memory saves notes about a project and brings them back in a later chat or another assistant. It needs a connected AAWF account, the right permissions on this connection, and saving switched on in the account. Without them, work from what is visible and say what is missing. The Skill's "When AAWF is connected" section covers the usual case; this file adds the detail.
+Memory saves notes about a project and brings them back in a later chat or another assistant. It needs a connected AAWF account and the right permissions on this connection. Saving follows the choice the user made once in their AAWF settings: when it is on, save without asking in chat; when it is off, the save tool isn't offered and nothing is saved. Without them, work from what is visible and say what is missing. The Skill's "When AAWF is connected" section covers the usual case; this file adds the detail.
 
 ## When to use it
 
@@ -12,6 +12,8 @@ Memory saves notes about a project and brings them back in a later chat or anoth
 ## Which project
 
 Name the project, never an ID: `project: {name, keywords}`. The name is the project's own name (its package name or root folder name); keywords are 3 to 6 words about what it is. Use the same name every time. If the user gave a project ID, you may pass it as `project_id` instead. If the answer lists several close projects, pick the one that clearly matches or ask the user once. Never invent an ID.
+
+Other projects: notes are kept per project but belong to one account, so they can be used anywhere. Outside a project folder (no AAWF.md), or when the user refers to another of their projects, name that project the same way and its notes come back. Use them only for what the user asked about.
 
 ## Recall
 
@@ -39,4 +41,4 @@ Open: [what is left, or "nothing"].
 
 Nothing new learned means no save. Rules the user asks you to keep are saved as their own note with a house-rule purpose, not mixed into a handoff. Never save secrets or private data.
 
-Reuse an `event_id` only to retry the identical save. A version conflict means read the current note and merge before saving again. After an unclear write, check the note before retrying. Never retry blindly. Reads need the read permission; saves need the write permission and saving consent. A workflow ID is not a note address. Archive, history and restore are [other tools](connected-tools.md).
+Reuse an `event_id` only to retry the identical save. A version conflict means read the current note and merge before saving again. After an unclear write, check the note before retrying. Never retry blindly. Reads need the read permission; saves need the write permission and saving switched on in AAWF settings (never ask for it in chat). A workflow ID is not a note address. Archive, history and restore are [other tools](connected-tools.md).
