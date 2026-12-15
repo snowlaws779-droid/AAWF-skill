@@ -11,7 +11,7 @@ Memory saves notes about a project and brings them back in a later chat or in an
 
 ## Which project
 
-ID first: if AAWF.md has an `AAWF memory project: <id>` line, or the user gave a project ID, pass it as `project_id`. Otherwise name the project, never a guessed ID: `project: {name, keywords}`. The name is the project's own name (its package name or root folder name); keywords are 3 to 6 words about what it is. Use the same name every time. After a save by name in a project that has AAWF.md, add the receipt's `project.project_id` to it as `AAWF memory project: <id>` in your one AAWF.md update. If the answer lists several close projects, pick the one that clearly matches or ask the user once. Never invent an ID.
+ID first: if AAWF.md has an `AAWF memory project: <id>` line, or the user gave a project ID, pass it as `project_id`. Otherwise name the project, never a guessed ID: `project: {name, keywords}`. The name is the project's own name (its package name or root folder name); keywords are 3 to 6 words about what it is. Use the same name every time. Write the `project_id` that `aawf_prepare_task` returns into AAWF.md as `AAWF memory project: <id>`, in the same write or edit as the rest of the file, never in a message of its own. If the ID only arrives with the save's receipt, the next task's AAWF.md edit adds it. If the answer lists several close projects, pick the one that clearly matches or ask the user once. Never invent an ID.
 
 Other projects: notes are kept per project but belong to one account, so they can be used anywhere. Outside a project folder (no AAWF.md), or when the user refers to another of their projects, name that project the same way and its notes come back. Use them only for what the user asked about.
 
@@ -28,7 +28,7 @@ The user's current request and project guidance come first. Notes the user asked
 
 Save once per real change, at the end of a task, never on a timer, never unchanged text and never a whole transcript. Use `aawf_save_material` with only what it needs: `project`, a new `document_id` (a random UUID) for a new note, a new `event_id`, `text`, `purpose` and `sensitive`. To update a note, give its `document_id` and the latest `expected_version_id`.
 
-A handoff note, about 100 to 200 words, holds what the next session can't get from the project files or AAWF.md:
+A handoff note, at most 120 words, holds only what the next session can't get from the project files or AAWF.md:
 
 ```
 Handoff, [date]. Task: [one line].
