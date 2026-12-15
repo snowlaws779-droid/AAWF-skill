@@ -27,7 +27,7 @@ Create AAWF.md before your first file change, even when earlier turns were only 
 - "The project" gives the exact command that checks everything, in its quiet form, and how to check one part.
 - Paths are relative to the project root and must exist. Describe, don't copy: no code and no long text from the files.
 - "Checked" is `unverified` or the date you opened the files (YYYY-MM-DD).
-- Keep the file under 150 lines; link to longer documents instead of repeating them. Never trim the user's own decisions to meet the limit; shorten rows instead.
+- Keep the file under 150 lines, and under 40 in a small project; link to longer documents instead of repeating them. Never trim the user's own decisions to meet the limit; shorten rows instead.
 - Never write passwords, keys, tokens, people's names, email addresses, account IDs or other private data (the `AAWF memory project:` line is the one ID it keeps). Don't open `.env` or key files to describe them; list their path only.
 
 ## Rule 4: update it once, at the end

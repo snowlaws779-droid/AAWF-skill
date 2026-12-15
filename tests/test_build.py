@@ -84,6 +84,12 @@ class BuildTests(unittest.TestCase):
         size = len(build.skill_files(ROOT)["aawf-coding"]["SKILL.md"])
         self.assertLessEqual(size, 9000, "trim repetition before adding text")
 
+    def test_every_description_fits_the_claude_ai_limit(self):
+        for name, files in build.skill_files(ROOT).items():
+            with self.subTest(skill=name):
+                found = re.findall(r'^description: "(.*)"$', files["SKILL.md"].decode(), re.M)
+                self.assertEqual(len(found), 1)
+                self.assertLessEqual(len(found[0]), 200, "claude.ai rejects a longer description")
 
     def test_readme_gives_the_setup_prompt_and_its_links_resolve(self):
         setup = (ROOT / "SKILL_SETUP.md").read_text(encoding="utf-8")

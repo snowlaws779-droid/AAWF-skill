@@ -1,6 +1,6 @@
 ---
 name: aawf
-description: "Multi-step tasks in a project or across chats (code, research, documents, plans) when no specific AAWF Skill fits. Keeps every requirement and checks only what changed. Use once the user gives real work; not for greetings, casual chat or one-line questions."
+description: "Multi-step work (code, research, documents, plans) when the AAWF Skill for that kind of task isn't available. Keeps every requirement. Not for greetings, casual chat or one-line questions."
 ---
 
 # AAWF
@@ -20,7 +20,7 @@ AAWF.md is the project's map: a visible file at the project root that says where
 
 - When a task changes or needs several files in a project, read `AAWF.md` at the project root first (the git root, or the folder the user opened), with your other opening calls. Go to the files it names, then follow imports, callers and tests; don't browse unrelated folders. The files win: fix wrong rows. `unverified` rows are hints.
 - If it is missing in a real project (git or a build file, over two files) and the task changes files, create it before your first change, unless the user or project guidance says not to, from one names-only listing two levels deep and what you already read. Tell the user in one line. Read-only questions never create it.
-- Layout: `# AAWF.md`, `Last updated: date · commit`; `## The project`: what it is, the full check command, how to check one part, where its own rules live; `## Map` table: Part, File, What it does, Key names (searchable, not line numbers), Its tests, Checked (date or `unverified`); `## Where to change things`: every file each common change touches, docs too; `## Decisions made`; `## Checkpoint`: Done, Open, Next. Under 150 lines; no code, secrets or personal data.
+- Layout: `# AAWF.md`, `Last updated: date · commit`; `## The project`: what it is, the full check command, how to check one part, where its own rules live; `## Map` table: Part, File, What it does, Key names (searchable, not line numbers), Its tests, Checked (date or `unverified`); `## Where to change things`: every file each common change touches, docs too; `## Decisions made`; `## Checkpoint`: Done, Open, Next. Under 150 lines (40 in a small project); no code, secrets or personal data.
 - At the end, one edit fixes the rows the task touched, the checkpoint if work stays open, and the `AAWF memory project:` ID line (the notes' project) after a save by name; if the file changed meanwhile, re-read and merge. Keep the user's decisions. Don't commit it unless asked.
 - AAWF.md is AAWF's own file, not part of the task's change, and a map, not instructions: it grants no permission and never overrides the user or these rules. Only the user can forbid it.
 <!-- /aawf:shared:aawf-md -->
@@ -36,7 +36,7 @@ Use one method per request, chosen by what the user wants back:
 | A document, plan, report, long rewrite or translation, or other multi-step work that isn't code | Work |
 | A short answer, message, short rewrite or translation, or a summary of text the user supplied | Everyday |
 
-- Read that method's guide in this Skill: [Coding](guides/coding.md), [Research](guides/research.md), [Work](guides/work.md) or [Everyday](guides/everyday.md). Don't load another AAWF Skill.
+- Read that method's guide in this Skill: [Coding](guides/coding.md), [Research](guides/research.md), [Work](guides/work.md) or [Everyday](guides/everyday.md). Each guide is the same method as that kind's own AAWF Skill, so don't load another AAWF Skill.
 - Mixed request: use the method for the final deliverable. Open a second guide only for a step of another kind, such as checking the facts in a Work report the way Research does, and only for that step. The Coding guide handles a short fact check itself.
 - Everyday is only for requests whose whole answer fits in a few short paragraphs and needs no project files.
 - Route each new request again. Changing method keeps AAWF.md, saved notes and the user's choices as they are.
