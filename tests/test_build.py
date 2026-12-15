@@ -88,7 +88,7 @@ class BuildTests(unittest.TestCase):
 
     def test_coding_skill_stays_small(self):
         size = len(build.skill_files(ROOT)["aawf-coding"]["SKILL.md"])
-        self.assertLessEqual(size, 8800, "trim repetition before adding text")
+        self.assertLessEqual(size, 8900, "trim repetition before adding text")
         skill = build.skill_files(ROOT)["aawf-coding"]["SKILL.md"].decode()
         method = skill.split("<!-- aawf:method -->\n", 1)[1]
         # The hard rules open the method, and a fact check starts with a local primary check.

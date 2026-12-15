@@ -47,7 +47,8 @@ AAWF.md is the project's map, a visible file at the project root. [The full AAWF
 
 This Skill is for code: writing, fixing, reviewing or testing it, and setting up tools.
 
-- A request that is mainly another kind goes to that kind's AAWF Skill if it is available here, else to the main AAWF Skill, else stays here. Switch at most once. Stay here when the final deliverable is code.
+- A request that is mainly another kind goes to that kind's AAWF Skill if it is available here (Research, Work or Everyday), else to the main AAWF Skill, else stays here under the ground rules. Switch at most once per request.
+- Mixed request: stay here when the final deliverable is code, and check the facts it depends on as the method says.
 - Route silently.
 
 <!-- aawf:shared:connected -->
