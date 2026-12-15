@@ -3,7 +3,7 @@
   "skill_version": "0.8.1",
   "name": "aawf-research",
   "assistant": "gemini",
-  "sha256": "7e539cc48b14c5fb208ee5d1bdf680984dd697b979af4c1ea5987923c4715bb2",
+  "sha256": "bcc970db5a7053e85567daab2116ceaa8709545319788f5a3e40ddbe925d6d4b",
   "files": {
     "LICENSE.txt": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -14,8 +14,8 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "87d60efb4109232adb6844f26c4dc467abf598ff18b39a79045c6f5a654c6d5a",
-      "bytes": 7794
+      "sha256": "4e369c4f1da19cc4441dc37be3ee2b71e9b5919fb901ded45e978d6393623cd6",
+      "bytes": 7825
     },
     "references-aawf-md-template.md": {
       "sha256": "f3192dad097fc40bd2efc6511cdb44fecff520e89269013dcc2dd31115a1aadc",

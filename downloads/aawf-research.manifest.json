@@ -2,7 +2,7 @@
   "schema_version": 2,
   "skill_version": "0.8.1",
   "name": "aawf-research",
-  "sha256": "473ccce90f8f7d2c6b3f5e585fc435fe4208acaf184e1c07fbdc0596aa07cd4c",
+  "sha256": "c5782d1d3f68ca78929ab6814bf7a0075a437554b2d7cdb6546a7c9e9fae2f7d",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -13,8 +13,8 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "5e7baac0388f64a663e71573e04e2074dce4a038f15c0c8f164282ba99407cb3",
-      "bytes": 7740
+      "sha256": "8ff5f97a3b223858d0ce91743d3745edae08cb468c42cad1301c077936cfe57d",
+      "bytes": 7771
     },
     "agents/openai.yaml": {
       "sha256": "646f1cf3d20c667cf586ebcfa5b705ab20b47a7d3c03f21a55898d7741404270",

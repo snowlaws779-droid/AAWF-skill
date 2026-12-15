@@ -3,7 +3,7 @@
   "skill_version": "0.8.1",
   "name": "aawf-coding",
   "assistant": "gemini",
-  "sha256": "90310f54e8a52966f22c72740d8501caf3f64e609a8a45aa3f4bfde1f11ca20a",
+  "sha256": "901a30fc457df75fcf8bf07297119411d6ac2c76941fed4776e6f4e5624ab0fb",
   "files": {
     "LICENSE.txt": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -14,8 +14,8 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "1929791412ba1c3e2e62f7f0cb4e2085017f16c2c7ce7b6558170a747724cd85",
-      "bytes": 8782
+      "sha256": "8d30c8952577cde4c1f036e142c336e2ab49ce64d56da941537c723840e4e121",
+      "bytes": 8813
     },
     "references-aawf-md-template.md": {
       "sha256": "f3192dad097fc40bd2efc6511cdb44fecff520e89269013dcc2dd31115a1aadc",
