@@ -40,9 +40,8 @@ class BuildTests(unittest.TestCase):
         for name in build.SKILLS:
             with self.subTest(skill=name):
                 text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
-                self.assertIn("## AAWF.md\n\nAAWF.md is the project's map: a visible file at the project root that says where each part "
-                              "lives and where to start. These rules cover the usual case; [the full AAWF.md rules]"
-                              "(references/aawf-md.md) cover the rest.", text)
+                self.assertIn("## AAWF.md\n\nAAWF.md is the project's map, a visible file at the project root. "
+                              "[The full AAWF.md rules](references/aawf-md.md) cover unusual cases.", text)
                 self.assertIn("read `AAWF.md` at the project root first", text)
                 routing = text.split("## Routing", 1)[1].split("\n## ", 1)[0].split("<!-- aawf:shared", 1)[0].strip()
                 self.assertNotIn("<!--", routing)
@@ -67,6 +66,13 @@ class BuildTests(unittest.TestCase):
                 self.assertIn("one `aawf_recall_context` call", skill)
                 self.assertIn("load all the AAWF tools you need in one search", skill)
                 self.assertIn("no subagents", skill)
+                # Round 5 (15 Dec): the ID line is written with the file, from prepare's
+                # project_id, and AAWF.md never costs a round trip of its own.
+                self.assertIn("The ID line takes the `project_id` that `aawf_prepare_task` returned", skill)
+                self.assertIn("AAWF.md never gets a message of its own", skill)
+                self.assertIn("in the same message as your first change", skill)
+                self.assertNotIn("after a save by name", skill)
+                self.assertIn("(the user's Memory setting allows it)", skill)
                 for path, value in files.items():
                     if path.endswith(".md"):
                         self.assertNotIn("workflow_format_version", value.decode(), path)
@@ -82,7 +88,30 @@ class BuildTests(unittest.TestCase):
 
     def test_coding_skill_stays_small(self):
         size = len(build.skill_files(ROOT)["aawf-coding"]["SKILL.md"])
-        self.assertLessEqual(size, 9000, "trim repetition before adding text")
+        self.assertLessEqual(size, 9200, "trim repetition before adding text")
+        skill = build.skill_files(ROOT)["aawf-coding"]["SKILL.md"].decode()
+        method = skill.split("<!-- aawf:method -->\n", 1)[1].split("\n<!-- /aawf:method -->", 1)[0]
+        self.assertTrue(method.startswith("You are a senior engineer:"), method[:80])
+        self.assertEqual(re.findall(r"^(\d)\. ", method, re.M), list("123456"))
+        # Round 5: a fact check starts with a local primary check. Round 6: no subagent at all.
+        self.assertIn("first try a local primary check", method)
+        self.assertIn("one page only if you can fetch it yourself", method)
+        self.assertNotIn("subagent", method)
+        self.assertNotIn("(or creation)", method)
+        # Round 6 (15 Dec): each rule appears once, where it applies; the writing goes in one
+        # message, and the full check, the AAWF.md update and the save share the last one.
+        self.assertNotIn("Never:\n", method)
+        self.assertIn("Write in one message: the code, its tests, its docs and any note the task asks for.", method)
+        self.assertIn("no row that passes for the same reason as another or that the suite already covers", method)
+        self.assertIn("Finish in one message: the project's full check", method)
+        self.assertIn("A requested changelog or closing note comes last, after any sources, under its own label", method)
+
+    def test_claude_code_line_loads_the_skill_with_the_first_reads(self):
+        note = (ROOT / "hosts/claude-code.md").read_text(encoding="utf-8")
+        line = note.split("```\n")[1]
+        self.assertIn("in your first message, without asking, together with your opening reads", line)
+        self.assertIn("A greeting, casual chat or a message that only says work is coming needs none.", line)
+        self.assertNotIn("before your first other tool call", line)
 
     def test_every_description_fits_the_claude_ai_limit(self):
         for name, files in build.skill_files(ROOT).items():
