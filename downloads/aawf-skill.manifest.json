@@ -2,7 +2,7 @@
   "schema_version": 2,
   "skill_version": "0.8.1",
   "name": "aawf",
-  "sha256": "bea8f8ad4c7815c32815e18b5b6637b6fcd1516cd69cddfe6ff7b5ccc9b267cd",
+  "sha256": "109b0a800855bd5d6801e4781c1b56644f87f67dc194c4389a8d2c5a87593268",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -13,16 +13,16 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "d63a1109cda01b0b61fdd7192c5a7164c0efc3da6b3378c7b7f582dab6c1d157",
-      "bytes": 8865
+      "sha256": "c5bda1b00b558c535e3f572b2b9900884d742f9f63ba6144efa00817e20adff0",
+      "bytes": 8863
     },
     "agents/openai.yaml": {
       "sha256": "bbb27350dcb50d38d09aec27918d524077352fa79174ef0a51933ae33bd0f68a",
       "bytes": 224
     },
     "guides/coding.md": {
-      "sha256": "6fd4bd018dbd25254acebecbb9be52e0dc33662f2d5fce2fea4ef73e94ef2828",
-      "bytes": 3635
+      "sha256": "16d1bef7a694d8d3743cc8f182afc61d573990cd3fad5761f634ab128d0676ef",
+      "bytes": 3535
     },
     "guides/everyday.md": {
       "sha256": "9129d2c47a10bf81f272434a7a0d42d6268d548b8bf96342ef5e9be8e4e10acf",
@@ -41,8 +41,8 @@
       "bytes": 1011
     },
     "references/aawf-md.md": {
-      "sha256": "bb0e6aaa364a9797314b7183947cf7f485a85cba7a1d4b79848289d32815cd89",
-      "bytes": 5927
+      "sha256": "109602ed4c3b8ff3d0db8860e249396387541f34ad5ca6b527e0edc475f164b9",
+      "bytes": 5920
     },
     "references/connected-tools.md": {
       "sha256": "103e4888f2313ccf8d8a307d753be55632a51b32daf9911ea63fd9eddfafccee",

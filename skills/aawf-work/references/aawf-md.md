@@ -35,7 +35,7 @@ Create AAWF.md in the same message as your first file change (never in a message
 
 These rules apply only if AAWF.md exists or Rule 2 created it.
 
-1. Make one edit, from what the session already knows, in the same message as the handoff save and the final status check: add or fix the rows whose path, purpose, key names, tests or check command the task changed, set their "Checked" date, and remove rows for paths that no longer exist. Don't touch other rows just to refresh dates.
+1. Make one edit, from what the session already knows, in the same message as the final check and the handoff save: add or fix the rows whose path, purpose, key names, tests or check command the task changed, set their "Checked" date, and remove rows for paths that no longer exist. Don't touch other rows just to refresh dates.
 2. Update the checkpoint only when the task leaves work open or closes an open item. If nothing changed, don't touch the file.
 3. If the file has no `AAWF memory project:` line and you now have the project's ID (from `aawf_prepare_task`, or an earlier save's receipt), add it in this same edit. Never edit AAWF.md in a message of its own just for the ID; when the ID only arrives with this task's save, the next task adds it, and until then the project name finds the notes.
 4. Edit in place. If the editor refuses because the file changed since you read it, re-read it and merge, keeping edits made meanwhile, including the user's own.

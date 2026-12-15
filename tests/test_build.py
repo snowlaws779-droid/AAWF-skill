@@ -88,16 +88,23 @@ class BuildTests(unittest.TestCase):
 
     def test_coding_skill_stays_small(self):
         size = len(build.skill_files(ROOT)["aawf-coding"]["SKILL.md"])
-        # PR 9's ordered method plus round 5's additions; round 6 brings this back down.
-        self.assertLessEqual(size, 9300, "trim repetition before adding text")
+        self.assertLessEqual(size, 9200, "trim repetition before adding text")
         skill = build.skill_files(ROOT)["aawf-coding"]["SKILL.md"].decode()
-        method = skill.split("<!-- aawf:method -->\n", 1)[1]
-        # The hard rules sit together before the ordered steps, and a fact check starts with a local primary check.
+        method = skill.split("<!-- aawf:method -->\n", 1)[1].split("\n<!-- /aawf:method -->", 1)[0]
         self.assertTrue(method.startswith("You are a senior engineer:"), method[:80])
-        self.assertLess(method.index("Never:\n\n- start a subagent"), method.index("\n1. Read:"))
+        self.assertEqual(re.findall(r"^(\d)\. ", method, re.M), list("123456"))
+        # Round 5: a fact check starts with a local primary check. Round 6: no subagent at all.
         self.assertIn("first try a local primary check", method)
-        self.assertIn("send one subagent, once, for all facts together", method)
+        self.assertIn("one page only if you can fetch it yourself", method)
+        self.assertNotIn("subagent", method)
         self.assertNotIn("(or creation)", method)
+        # Round 6 (15 Dec): each rule appears once, where it applies; the writing goes in one
+        # message, and the full check, the AAWF.md update and the save share the last one.
+        self.assertNotIn("Never:\n", method)
+        self.assertIn("Write in one message: the code, its tests, its docs and any note the task asks for.", method)
+        self.assertIn("no row that passes for the same reason as another or that the suite already covers", method)
+        self.assertIn("Finish in one message: the project's full check", method)
+        self.assertIn("A requested changelog or closing note comes last, after any sources, under its own label", method)
 
     def test_claude_code_line_loads_the_skill_with_the_first_reads(self):
         note = (ROOT / "hosts/claude-code.md").read_text(encoding="utf-8")
