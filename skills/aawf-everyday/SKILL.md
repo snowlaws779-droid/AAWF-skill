@@ -1,6 +1,6 @@
 ---
 name: aawf-everyday
-description: "Rewrite, translate, summarize or reply to a message or text the user supplies, and other short everyday requests, answered directly. Not for project files, code or new research."
+description: "Rewrite, translate, summarize or reply to a message or text the user supplies, and other short everyday requests, answered directly. Not for greetings or casual chat, project files, code or new research."
 ---
 
 # AAWF Everyday

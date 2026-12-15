@@ -1,6 +1,6 @@
 ---
 name: aawf-coding
-description: "Write, change, fix, review or test code in any language and set up tools, including a short fact check or note the code needs. Use for every coding request, small or large."
+description: "Write, change, fix, review or test code in any language and set up tools, including a short fact check or note the code needs. Use for every coding request, small or large; not for greetings or casual chat."
 ---
 
 # AAWF Coding
@@ -41,7 +41,7 @@ AAWF.md is the project's map: a visible file at the project root that says where
 
 This Skill is for code: writing, fixing, reviewing or testing it, and setting up tools.
 
-- A request that is mainly another kind goes to that kind's AAWF Skill if it is available here (Research, Work or Everyday), else to the main AAWF Skill, else stays here under the ground rules. Switch at most once per request.
+- A request that is mainly another kind goes to that kind's AAWF Skill if available (Research, Work or Everyday), else to the main AAWF Skill, else stays here. Switch at most once per request.
 - Mixed request: stay here when the final deliverable is code, and check the facts it depends on as the method says.
 - Route silently.
 

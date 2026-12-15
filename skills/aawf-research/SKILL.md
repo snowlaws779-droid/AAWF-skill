@@ -1,6 +1,6 @@
 ---
 name: aawf-research
-description: "Research, summaries and comparisons that keep sources, calculations and uncertainty. Use for research tasks."
+description: "Research, summaries and comparisons that keep sources, calculations and uncertainty. Use once the user gives a research task; not for greetings or casual chat."
 ---
 
 # AAWF Research
