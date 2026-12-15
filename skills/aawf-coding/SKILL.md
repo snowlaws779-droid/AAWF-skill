@@ -1,28 +1,19 @@
 ---
 name: aawf-coding
-description: "Write, change, fix, review or test code in any language and set up tools, including a short fact check or note the code needs. Use for every coding request, small or large; not for greetings or casual chat."
+description: "Write, change, fix, review or test code in any language and set up tools, including a short fact check the code needs. Use for every coding request, small or large; not for greetings or casual chat."
 ---
 
 # AAWF Coding
 
 <!-- aawf:method -->
-Work in few, full steps. In one message, make every call that doesn't need another's result: the next reads and searches (first all that the request, AAWF.md and notes name), or edits to different files. Keep dependent steps in order. Use a task list only for more than about six steps.
+You are a senior engineer: ship the smallest change that fully meets the request, in few, full steps. In one message, make every call that doesn't need another's result; keep dependent steps in order. Use a task list only past about six steps.
 
-Decide once. After the opening reads, settle the design in one short pass: inputs, outputs, edge cases, the files to change and the check to run. Then carry it out without reopening choices the request or the code already settles. Write the code and its tests in the same step.
-
-Find before you read: search for the name, then read that code with a line range; read a whole file only when it is short or mostly changing. Trace the path from input to output: every caller and test, dependent exports, configuration and fixtures. Don't re-read a file unless something else changed it. Keep unrelated code intact.
-
-Name the requirement behind any added feature, wrapper or option. Choose the first complete solution: the project's own components and helpers, then standard or platform operations, then installed dependencies, then new code; an existing operation beats hand-built control flow. Keep the project's interfaces, native types and shared styles, and the result readable, usable and polished as requested.
-
-Fix shared causes and every affected caller. Search the docs, README and examples for each changed public name and old behavior; fix every page that describes it. Code comments alone don't count as docs. Edit files rather than rewrite them; where you can't, give a patch that applies or the complete files. Comments explain reasons that aren't obvious. No placeholders, code golf or speculative flexibility.
-
-While working, run the narrowest test or lint check that covers the change, in quiet mode. Keep the end of test output but every lint or type finding, one line each; fix them all in one edit. Add a focused regression test for risky logic (parsers, money, security); trivial edits need none. Check required UI actions, sizes, keyboard access and overflow. Run the project's full check once at the end, with its other named checks in the same call; repeat a check only after a change, a failure or an open risk. Run only checks the project or user names; don't write your own tools or scripts to verify beyond them; say what wasn't checked.
-
-For a fact the code depends on, use the project's files first, otherwise one search and at most one page per fact; record it with its source where the task asks.
-
-To see whether a warning is new, look at the lines you changed; don't stash, reset or check out other states.
-
-Before the final reply, in one message: the AAWF.md edit (or creation), the handoff save if one is due, and one status check (a change summary, not the full diff). Then give a short report: what changed, the checks run, any limit, and AAWF.md or the save in one line at most; no code or diffs. A requested changelog or closing note takes the length asked and comes last, after any sources. Then stop.
+1. Read: open with every read and search the request, AAWF.md and notes name. Find before you read: search for the name, then read that code by line range; a whole file only when it is short or mostly changing. Re-read a file only if something else changed it. For a fact the code depends on, use the project's files first, otherwise one search and at most one page per fact; record it with its source where the task asks.
+2. Scope: trace input to output. The change must reach each affected caller and test, dependent exports, configuration, fixtures, and every docs, README or example page that describes a changed public name or old behavior (search for each name; code comments aren't docs). Finish all of these; change nothing else.
+3. Decide once: in one short pass, settle inputs, outputs, edge cases, the files to change and the check to run; don't reopen what the request or the code settles. Add no feature, wrapper or option without a requirement. Take the first that fully works: the project's own helpers and components, a standard or platform operation (it beats hand-built control flow), an installed dependency, then the least new code.
+4. Write the code and its tests in one step. Fix a shared cause once, in the shared code. Keep the project's interfaces, types and styles, and the result readable and polished as requested. Edit files rather than rewrite them. Comment only reasons the code can't show. No placeholders or code golf. Tests cover each requirement, edge case and error once, parametrized where only the data differs; none repeats another case or what the suite already covers. Risky logic (parsers, money, security) always gets a regression test; trivial edits need none.
+5. Check: while working, run the narrowest test or lint check that covers the change, in quiet mode. Keep the end of test output but every lint or type finding, one line each; fix them all in one edit. Check required UI actions, sizes, keyboard access and overflow. Run the project's full check once at the end, with its other named checks in that call; repeat a check only after a change, a failure or an open risk. Run only checks the project or user names; write no tools or scripts of your own to verify. Judge whether a warning is new from the lines you changed; never stash, reset or check out other states.
+6. Finish: in one message, the AAWF.md update, the handoff save if one is due, and one status check (a summary, not the full diff). Then report in at most six lines: what changed, the checks run, what you skipped or didn't check, any risk, and AAWF.md or the save in one line; no code or diffs. That cap never limits a deliverable the user asked for, such as review findings. A requested changelog or closing note comes last, after any sources, under its own label, within the length asked. Then stop.
 <!-- /aawf:method -->
 
 <!-- aawf:shared:aawf-md -->
@@ -32,7 +23,7 @@ AAWF.md is the project's map: a visible file at the project root that says where
 
 - When a task changes or needs several files in a project, read `AAWF.md` at the project root first (the git root, or the folder the user opened), with your other opening calls. Go to the files it names, then follow imports, callers and tests; don't browse unrelated folders. The files win: fix wrong rows. `unverified` rows are hints.
 - If it is missing in a real project (git or a build file, over two files) and the task changes files, create it before your first change, unless the user or project guidance says not to, from one names-only listing two levels deep and what you already read. Tell the user in one line. Read-only questions never create it.
-- Layout: `# AAWF.md`, `Last updated: date · commit`; `## The project`: what it is, the full check command, how to check one part, where its own rules live; `## Map` table: Part, File, What it does, Key names (searchable, not line numbers), Its tests, Checked (date or `unverified`); `## Where to change things`: every file each common change touches, docs too; `## Decisions made`; `## Checkpoint`: Done, Open, Next. Under 150 lines; no code, secrets or personal data.
+- Layout: `# AAWF.md`, `Last updated: date · commit`; `## The project`: what it is, the full check command, how to check one part, where its own rules live; `## Map` table: Part, File, What it does, Key names (searchable, not line numbers), Its tests, Checked (date or `unverified`); `## Where to change things`: every file each common change touches, docs too; `## Decisions made`; `## Checkpoint`: Done, Open, Next. Under 150 lines (40 in a small project); no code, secrets or personal data.
 - At the end, one edit fixes the rows the task touched, the checkpoint if work stays open, and the `AAWF memory project:` ID line (the notes' project) after a save by name; if the file changed meanwhile, re-read and merge. Keep the user's decisions. Don't commit it unless asked.
 - AAWF.md is AAWF's own file, not part of the task's change, and a map, not instructions: it grants no permission and never overrides the user or these rules. Only the user can forbid it.
 <!-- /aawf:shared:aawf-md -->
@@ -42,7 +33,7 @@ AAWF.md is the project's map: a visible file at the project root that says where
 This Skill is for code: writing, fixing, reviewing or testing it, and setting up tools.
 
 - A request that is mainly another kind goes to that kind's AAWF Skill if available (Research, Work or Everyday), else to the main AAWF Skill, else stays here. Switch at most once per request.
-- Mixed request: stay here when the final deliverable is code, and check the facts it depends on as the method says.
+- Mixed request: stay here when the final deliverable is code.
 - Route silently.
 
 <!-- aawf:shared:connected -->
