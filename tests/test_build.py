@@ -73,11 +73,13 @@ class BuildTests(unittest.TestCase):
                 self.assertIn("in the same message as your first change", skill)
                 self.assertNotIn("after a save by name", skill)
                 self.assertIn("(the user's Memory setting allows it)", skill)
-                # Round 7: with AAWF.md the handoff lives there, so no note repeats it; the
-                # map is updated in the message that writes the change.
-                self.assertIn("with an AAWF.md, facts, decisions, traps and working commands go there "
-                              "and no handoff note is saved", skill)
-                self.assertIn("alongside your last other call", skill)
+                # Round 7: the handoff note is always saved when the tool is listed (Memory is
+                # shared across apps), but it rides with the write, never alone, and is short:
+                # in round 6 it repeated AAWF.md and the design note (about 450 tokens a time).
+                self.assertIn("save one handoff note without asking, in the message that writes the result, "
+                              "never one of its own", skill)
+                self.assertIn("At most 60 words, only what AAWF.md and the files you changed don't say", skill)
+                self.assertNotIn("no handoff note is saved", skill)
                 self.assertIn("Update the file in the message that writes the change", skill)
                 self.assertNotIn("At the end, one edit", skill)
                 for path, value in files.items():

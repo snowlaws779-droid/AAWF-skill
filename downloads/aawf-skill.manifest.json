@@ -2,7 +2,7 @@
   "schema_version": 2,
   "skill_version": "0.8.1",
   "name": "aawf",
-  "sha256": "93d3e1c1069e9000629db1b296a7c501b6f547b45917407d126442b798ac1937",
+  "sha256": "611a1416830b1c6c16eccbb589778a0551321ba0cfc23769be19b2ab68a8ab1c",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -13,8 +13,8 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "a06c8f45e69b01b8c58a35a1ef1102e9276aa48977f4664b672a1b0dbb58feb4",
-      "bytes": 8844
+      "sha256": "4d43e13c1571bd2e56eabdea96d686c9161b38877658b517fe1323b2c41aaf21",
+      "bytes": 8798
     },
     "agents/openai.yaml": {
       "sha256": "bbb27350dcb50d38d09aec27918d524077352fa79174ef0a51933ae33bd0f68a",
@@ -41,8 +41,8 @@
       "bytes": 1021
     },
     "references/aawf-md.md": {
-      "sha256": "c5b1ae9d9b8dfde5ef572c219c17f50ceadd3345f25444a1c97375cc69c8b393",
-      "bytes": 6149
+      "sha256": "298b8c373cb848af1c0cbd94651408edbfcc0218fe2d06af415a42a40476c17a",
+      "bytes": 6132
     },
     "references/connected-tools.md": {
       "sha256": "103e4888f2313ccf8d8a307d753be55632a51b32daf9911ea63fd9eddfafccee",
@@ -53,8 +53,8 @@
       "bytes": 1854
     },
     "references/memory.md": {
-      "sha256": "e8230d894b4ec30a8c1de5138b2bbebba4dad53e113718a2497e555d3c94c601",
-      "bytes": 5200
+      "sha256": "c15d57f6520f249be3575ce211dedb2dd6ab83d5e5d84ed91df4e09efcda3822",
+      "bytes": 5210
     },
     "references/preparation.md": {
       "sha256": "e25899cff64c57bdcf82ca7d0d268c51995d875302f75ba3952033d232d7468f",
