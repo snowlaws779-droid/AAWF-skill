@@ -2,7 +2,7 @@
   "schema_version": 2,
   "skill_version": "0.8.1",
   "name": "aawf-work",
-  "sha256": "bd9814a0b40fce77f08dcd4658a4c5150e6de4bc150a3332fe8927b07fa8a780",
+  "sha256": "fce4bb912cdaa3de8efb34a3b9bf80eadedcdf54a460a17fe24d60a028f21d6f",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -13,8 +13,8 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "740de22efeae7dc16c012575746906c01df659b1e4c2112c7e0791f9818e5709",
-      "bytes": 8485
+      "sha256": "1a6531b95a39e678436fc2bfcd599e488442a43afe5dbb75798701f488d7c99a",
+      "bytes": 8502
     },
     "agents/openai.yaml": {
       "sha256": "f3d1fb7e3383cb6ea8905b3a5fae920142be634ac0ddd2cdc26c240a2f2ca3c1",
