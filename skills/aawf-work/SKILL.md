@@ -1,6 +1,6 @@
 ---
 name: aawf-work
-description: "Documents, plans, professional writing and other multi-step work that isn't code. Use for work tasks."
+description: "Documents, plans, professional writing and other multi-step work that isn't code. Use once the user gives such work (an email to draft, a paper or plan to improve); not for greetings or casual chat."
 ---
 
 # AAWF Work
