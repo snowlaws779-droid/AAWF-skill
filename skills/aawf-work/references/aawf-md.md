@@ -13,17 +13,18 @@ These rules apply when a task changes or needs several files in a project folder
 
 ## Rule 2: create it only when needed, and cheaply
 
-Create AAWF.md before your first file change, even when earlier turns were only chat, when all of these hold: it is missing; the task changes files; the folder is a real project (a git folder, a package or build file, or the user calls it a project; never the Downloads, Desktop or home folder itself, though a project inside one counts); it has more than two files; and neither the user nor the project's guidance (such as AGENTS.md or CLAUDE.md) says not to. Read-only questions never create it. Tell the user in one line.
+Create AAWF.md in the same message as your first file change (never in a message of its own, and never left to the end), even when earlier turns were only chat, when all of these hold: it is missing; the task changes files; the folder is a real project (a git folder, a package or build file, or the user calls it a project; never the Downloads, Desktop or home folder itself, though a project inside one counts); it has more than two files; and neither the user nor the project's guidance (such as AGENTS.md or CLAUDE.md) says not to. Read-only questions never create it. Tell the user in one line.
 
 1. Run one names-only listing, at most two levels deep, skipping ignored and vendored folders such as `.git`, `node_modules` and `dist`.
-2. Write the map from that listing and the files you have already read. Don't open files only for the map.
+2. Write the map from that listing and the files the task made you read. Never open a file only for the map: not config, release notes or tooling files the task doesn't need.
 3. Use the [template](aawf-md-template.md)'s layout and no sections of your own. Fill rows only for files you opened; give other parts just a path and purpose, marked `unverified`, or leave them out.
+4. Write the `AAWF memory project:` line in the same write, from the `project_id` that `aawf_prepare_task` returned. If you have no ID yet, leave the line out.
 
 ## Rule 3: how to write each entry
 
 - One map row per part: its name, file, what it does in one line, key names, its tests, and when it was checked.
 - Key names are functions, classes or components to search for, never line numbers, which go stale.
-- "Where to change things" lists, for each common change, every file it touches, tests and docs pages included. Never record a step as automatic or not needed; the request decides what gets updated.
+- "Where to change things" lists, for each common change, every file it must touch under the project's own rules or the user's checklist, tests and docs pages included. Don't list a file only because you chose to touch it, such as a changelog nobody asked you to edit. Never record a step as automatic or not needed; the request decides what gets updated.
 - "The project" gives the exact command that checks everything, in its quiet form, and how to check one part.
 - Paths are relative to the project root and must exist. Describe, don't copy: no code and no long text from the files.
 - "Checked" is `unverified` or the date you opened the files (YYYY-MM-DD).
@@ -34,13 +35,14 @@ Create AAWF.md before your first file change, even when earlier turns were only 
 
 These rules apply only if AAWF.md exists or Rule 2 created it.
 
-1. Make one edit, from what the session already knows: add or fix the rows whose path, purpose, key names, tests or check command the task changed, set their "Checked" date, and remove rows for paths that no longer exist. Don't touch other rows just to refresh dates.
+1. Make one edit, from what the session already knows, in the same message as the handoff save and the final status check: add or fix the rows whose path, purpose, key names, tests or check command the task changed, set their "Checked" date, and remove rows for paths that no longer exist. Don't touch other rows just to refresh dates.
 2. Update the checkpoint only when the task leaves work open or closes an open item. If nothing changed, don't touch the file.
-3. Edit in place. If the editor refuses because the file changed since you read it, re-read it and merge, keeping edits made meanwhile, including the user's own.
-4. "Last updated" is the date, and the commit if there is one, that the map was checked against.
-5. Never remove the user's own decisions. If one conflicts with the files, keep it and ask.
-6. If an existing AAWF.md uses a different layout, add to it in its own layout; never reformat it.
-7. Don't commit AAWF.md or add it to `.gitignore` unless the user asks.
+3. If the file has no `AAWF memory project:` line and you now have the project's ID (from `aawf_prepare_task`, or an earlier save's receipt), add it in this same edit. Never edit AAWF.md in a message of its own just for the ID; when the ID only arrives with this task's save, the next task adds it, and until then the project name finds the notes.
+4. Edit in place. If the editor refuses because the file changed since you read it, re-read it and merge, keeping edits made meanwhile, including the user's own.
+5. "Last updated" is the date, and the commit if there is one, that the map was checked against.
+6. Never remove the user's own decisions. If one conflicts with the files, keep it and ask.
+7. If an existing AAWF.md uses a different layout, add to it in its own layout; never reformat it.
+8. Don't commit AAWF.md or add it to `.gitignore` unless the user asks.
 
 ## Rule 5: when you can't write files
 
