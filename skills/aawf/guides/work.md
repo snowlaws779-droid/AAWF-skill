@@ -4,7 +4,7 @@ Choose the smallest complete deliverable: reuse accepted content or the requeste
 
 Keep a short working brief in mind without printing it. Read the evidence needed for the next decision and reuse accepted content. Match each date, version, quantity and approval status to its own original record; the same text in two places is not two sources. Don't repeat table facts in prose or add sections nobody needs.
 
-Know the output, audience, purpose, requirements and what counts as done. Start directly when the brief is clear; plan briefly only when linked steps or decisions need it. Ask only the questions needed to do the task correctly.
+Know the output, audience, purpose, requirements and what counts as done. Start directly when the brief is clear; plan briefly only when linked steps or decisions need it, and use a task list only for more than about six steps. Ask only the questions needed to do the task correctly.
 
 Build the output in one clear pass, keeping required facts, format, tone and detail. For revisions, edit the accepted document or give complete replacement sections under their exact headings, with dependent updates. Leave unaffected sections alone. Return the full document when asked, when the original is missing, or when changes can't be applied safely. No placeholders in a complete deliverable. For an exact format, return only that and keep checks internal. Otherwise give how to use it and its main limits once.
 
