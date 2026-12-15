@@ -73,6 +73,15 @@ class BuildTests(unittest.TestCase):
                 self.assertIn("in the same message as your first change", skill)
                 self.assertNotIn("after a save by name", skill)
                 self.assertIn("(the user's Memory setting allows it)", skill)
+                # Round 7: the handoff note is always saved when the tool is listed (Memory is
+                # shared across apps), but it rides with the write, never alone, and is short:
+                # in round 6 it repeated AAWF.md and the design note (about 450 tokens a time).
+                self.assertIn("save one handoff note without asking, in the message that writes the result, "
+                              "never one of its own", skill)
+                self.assertIn("At most 60 words, only what AAWF.md and the files you changed don't say", skill)
+                self.assertNotIn("no handoff note is saved", skill)
+                self.assertIn("Update the file in the message that writes the change", skill)
+                self.assertNotIn("At the end, one edit", skill)
                 for path, value in files.items():
                     if path.endswith(".md"):
                         self.assertNotIn("workflow_format_version", value.decode(), path)
@@ -88,7 +97,7 @@ class BuildTests(unittest.TestCase):
 
     def test_coding_skill_stays_small(self):
         size = len(build.skill_files(ROOT)["aawf-coding"]["SKILL.md"])
-        self.assertLessEqual(size, 9200, "trim repetition before adding text")
+        self.assertLessEqual(size, 9500, "trim repetition before adding text")
         skill = build.skill_files(ROOT)["aawf-coding"]["SKILL.md"].decode()
         method = skill.split("<!-- aawf:method -->\n", 1)[1].split("\n<!-- /aawf:method -->", 1)[0]
         self.assertTrue(method.startswith("You are a senior engineer:"), method[:80])
@@ -101,10 +110,29 @@ class BuildTests(unittest.TestCase):
         # Round 6 (15 Dec): each rule appears once, where it applies; the writing goes in one
         # message, and the full check, the AAWF.md update and the save share the last one.
         self.assertNotIn("Never:\n", method)
-        self.assertIn("Write in one message: the code, its tests, its docs and any note the task asks for.", method)
         self.assertIn("no row that passes for the same reason as another or that the suite already covers", method)
-        self.assertIn("Finish in one message: the project's full check", method)
-        self.assertIn("A requested changelog or closing note comes last, after any sources, under its own label", method)
+        # Round 7 (15 Dec): measured on the round-6 runs, AAWF bookkeeping took a round trip of
+        # its own in every session, reads took 2 to 6 rounds and checks 1 to 4. So: two read
+        # rounds, the AAWF.md update in the write message with the check as its last call, one
+        # check call, and a 100-word report.
+        self.assertIn("Read in two rounds where you can", method)
+        self.assertIn("Check in one quiet call", method)
+        self.assertIn("rerun only what failed", method)
+        self.assertIn("at most 100 words", method)
+        # Round 8 (15 Dec): round 7 wrote code, tests, docs and notes in one message. On the
+        # larger test project that doubled the thinking in the first session (about 12.6k tokens
+        # against 6.9k), and notes written before the check lost accuracy points. So:
+        # a short decision with no drafting, code and tests first, docs and notes after the check.
+        self.assertIn("Decide once, after the last read, in a few lines", method)
+        self.assertIn("don't draft code, tests or wording before you write them", method)
+        self.assertIn("Write the code, its tests and the AAWF.md update in one message, ending with the check; "
+                      "docs and notes wait for step 6.", method)
+        self.assertIn("write them in one message, with the handoff save", method)
+        self.assertIn("claim nothing your reads and checks didn't show", method)
+        self.assertIn("With neither, the save goes in the step 4 message.", method)
+        self.assertIn("Then report, with no call in between", method)
+        self.assertIn("a requested changelog or closing note, in full. It comes last, after any sources, "
+                      "under its own label", method)
 
     def test_claude_code_line_loads_the_skill_with_the_first_reads(self):
         note = (ROOT / "hosts/claude-code.md").read_text(encoding="utf-8")

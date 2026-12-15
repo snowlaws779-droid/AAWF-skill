@@ -27,7 +27,7 @@ AAWF memory project: [the project_id AAWF returned; leave this line out until yo
 
 ## Decisions made
 
-- [a choice the user made, and where it came from]
+- [a choice the user or a task made, and where it came from]
 
 ## Checkpoint
 
