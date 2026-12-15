@@ -26,9 +26,9 @@ The user's current request and project guidance come first. Notes the user asked
 
 ## Save
 
-Save once per real change, at the end of a task, never on a timer, never unchanged text and never a whole transcript. Use `aawf_save_material` with only what it needs: `project`, a new `document_id` (a random UUID) for a new note, a new `event_id`, `text`, `purpose` and `sensitive`. To update a note, give its `document_id` and the latest `expected_version_id`.
+Save once per real change, alongside the task's last other call, never on a timer, never unchanged text and never a whole transcript. Use `aawf_save_material` with only what it needs: `project`, a new `document_id` (a random UUID) for a new note, a new `event_id`, `text`, `purpose` and `sensitive`. To update a note, give its `document_id` and the latest `expected_version_id`.
 
-A handoff note, at most 120 words, holds only what the next session can't get from the project files or AAWF.md:
+In a project with AAWF.md, the handoff goes in AAWF.md and no note is saved for it. Elsewhere a handoff note, at most 120 words, holds only what the next session can't get from the files:
 
 ```
 Handoff, [date]. Task: [one line].

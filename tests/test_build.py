@@ -73,6 +73,13 @@ class BuildTests(unittest.TestCase):
                 self.assertIn("in the same message as your first change", skill)
                 self.assertNotIn("after a save by name", skill)
                 self.assertIn("(the user's Memory setting allows it)", skill)
+                # Round 7: with AAWF.md the handoff lives there, so no note repeats it; the
+                # map is updated in the message that writes the change.
+                self.assertIn("with an AAWF.md, facts, decisions, traps and working commands go there "
+                              "and no handoff note is saved", skill)
+                self.assertIn("alongside your last other call", skill)
+                self.assertIn("Update the file in the message that writes the change", skill)
+                self.assertNotIn("At the end, one edit", skill)
                 for path, value in files.items():
                     if path.endswith(".md"):
                         self.assertNotIn("workflow_format_version", value.decode(), path)
@@ -101,9 +108,19 @@ class BuildTests(unittest.TestCase):
         # Round 6 (15 Dec): each rule appears once, where it applies; the writing goes in one
         # message, and the full check, the AAWF.md update and the save share the last one.
         self.assertNotIn("Never:\n", method)
-        self.assertIn("Write in one message: the code, its tests, its docs and any note the task asks for.", method)
         self.assertIn("no row that passes for the same reason as another or that the suite already covers", method)
-        self.assertIn("Finish in one message: the project's full check", method)
+        # Round 7 (15 Dec): measured on the round-6 runs, AAWF bookkeeping took a round trip of
+        # its own in every session, reads took 2 to 6 rounds and checks 1 to 4. So: two read
+        # rounds, the AAWF.md update in the write message with the check as its last call, one
+        # check call, and a 100-word report with no call after the checks.
+        self.assertIn("Read in two rounds where you can", method)
+        self.assertIn("Decide once, after the last read", method)
+        self.assertIn("Write in one message, ending with the check: the code, its tests, its docs, "
+                      "any note the task asks for and the AAWF.md update.", method)
+        self.assertIn("Check in one quiet call", method)
+        self.assertIn("rerun only what failed", method)
+        self.assertIn("Report when the checks pass, with no call in between: at most 100 words", method)
+        self.assertNotIn("Finish in one message", method)
         self.assertIn("A requested changelog or closing note comes last, after any sources, under its own label", method)
 
     def test_claude_code_line_loads_the_skill_with_the_first_reads(self):
