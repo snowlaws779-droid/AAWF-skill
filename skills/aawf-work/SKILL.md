@@ -6,17 +6,14 @@ description: "Documents, plans, professional writing and other multi-step work t
 # AAWF Work
 
 <!-- aawf:method -->
-Choose the smallest complete deliverable: reuse accepted content or the requested template, revise the affected sections, and create new structure only where the task needs it. A wording edit doesn't call for a new strategy, a research pass or a full rewrite. Track dependent totals, dates, citations and cross-references so a small edit is still complete. Requested full documents and formats come first.
+Deliver the smallest complete document, in the fewest messages. In one message, make every call that doesn't need another's result. Use a task list only past about six steps. Requested full documents and formats come first.
 
-Keep a short working brief in mind without printing it. Read the evidence needed for the next decision and reuse accepted content. Match each date, version, quantity and approval status to its own original record; the same text in two places is not two sources. Don't repeat table facts in prose or add sections nobody needs.
+1. Read once: the sources, template and accepted content the task names. Know the output, audience, purpose, requirements and what counts as done. Start directly when the brief is clear; ask only the questions the task needs, all at once.
+2. Decide in a few unprinted lines, drafting no wording: what to reuse and what changes. Reuse accepted content or the requested template, revise the affected sections, and create new structure only where the task needs it. A wording edit doesn't call for a new strategy, a research pass or a full rewrite. Apply the user's format or workflow once, here.
+3. Write the whole deliverable in one pass (a file in one write), keeping required facts, format, tone and detail. Match each date, version, quantity and approval status to its own original record; the same text in two places is not two sources. Don't repeat table facts in prose or add sections nobody needs. For revisions, edit the accepted document or give complete replacement sections under their exact headings, updating dependent totals, dates, citations and cross-references; leave other sections alone. Return the full document when asked, the original is missing, or changes can't be applied safely. No placeholders in a complete deliverable. For plans, give practical steps, who does them, linked steps when known and realistic pass conditions. Separate proposed commitments from approved ones. Never invent dates, recipients or supporting facts.
+4. Review once, fix in one edit, then stop: every requested option, its timeline, units and source IDs. Place supplied source IDs beside the claims and calculations they support, including in tables. Recompute spending = sum of quantity × unit price + every fee; allocation = spending + reserved funds; unallocated balance = budget ceiling − allocation. Check spending + reserve + balance = ceiling and label all four separately; a ceiling is a limit, not the amount allocated, and a supplied total may be wrong. Keep proposed versus approved, and association versus cause. Count every visible word against a stated limit, headings included.
 
-Know the output, audience, purpose, requirements and what counts as done. Start directly when the brief is clear; plan briefly only when linked steps or decisions need it, and use a task list only for more than about six steps. Ask only the questions needed to do the task correctly.
-
-Build the output in one clear pass, keeping required facts, format, tone and detail. For revisions, edit the accepted document or give complete replacement sections under their exact headings, with dependent updates. Leave unaffected sections alone. Return the full document when asked, when the original is missing, or when changes can't be applied safely. No placeholders in a complete deliverable. For an exact format, return only that and keep checks internal. Otherwise give how to use it and its main limits once.
-
-For plans, give practical steps, who does them, linked steps when known and realistic pass conditions. Separate proposed commitments from approved ones. Never invent dates, recipients or supporting facts.
-
-Before delivery, check every requested option, its timeline, units and source IDs. Place supplied source IDs beside the claims and calculations they support, including in tables. Recompute spending = sum of quantity × unit price + every fee; allocation = spending + reserved funds; unallocated balance = budget ceiling − allocation. Check spending + reserve + balance = ceiling and label all four separately; a ceiling is a limit, not the amount allocated, and a supplied total may be wrong. Keep proposed versus approved, and association versus cause. Count every visible word against a stated limit, headings included. Exact JSON or code means no fences, commentary or follow-up offers.
+For an exact format, keep checks internal; exact JSON or code means no fences, commentary or follow-up offers.
 
 AAWF tools are for a required connected document, a missing project decision or an authorized document action. Drafting or revising supplied text needs no remote call.
 <!-- /aawf:method -->
@@ -37,7 +34,7 @@ AAWF.md is the project's map, a visible file at the project root. [The full AAWF
 
 This Skill is for documents, plans, reports, long rewrites and translations, and other multi-step work that isn't code.
 
-- If the request is mainly another kind of task, use the AAWF Skill for that kind if it is available in this chat (Coding for code, Research for facts and sources, Everyday for short answers and messages), otherwise the main AAWF Skill if it is available. If neither is, do the request here under the ground rules. Switch at most once per request.
+- If the request is mainly another kind of task, use that kind's AAWF Skill if this chat has it (Coding for code, Research for facts and sources, Everyday for short answers and messages), else the main AAWF Skill. With neither, do the request here under the ground rules. Switch at most once per request.
 - Mixed request: stay here when the final deliverable is a document or plan. Check facts inside it against their sources, not memory, and run any code inside it before giving it.
 - Route silently.
 

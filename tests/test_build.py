@@ -134,6 +134,49 @@ class BuildTests(unittest.TestCase):
         self.assertIn("a requested changelog or closing note, in full. It comes last, after any sources, "
                       "under its own label", method)
 
+    def test_research_work_and_everyday_finish_in_few_round_trips(self):
+        # Round 11: the round-trip rules that won for Coding, adapted. Each Skill stays no
+        # larger than before the round, and keeps its quality rules.
+        skills = build.skill_files(ROOT)
+        method = {}
+        for field, limit in (("research", 7796), ("work", 8502), ("everyday", 6833)):
+            skill = skills[f"aawf-{field}"]["SKILL.md"].decode()
+            self.assertLessEqual(len(skill.encode()), limit, f"{field}: trim repetition before adding text")
+            method[field] = skill.split("<!-- aawf:method -->\n", 1)[1].split("\n<!-- /aawf:method -->", 1)[0]
+            self.assertNotIn("subagent", method[field])
+            self.assertEqual(skills["aawf"][f"guides/{field}.md"].decode(),
+                             f"# {field.title()}\n\n{method[field]}\n")
+        for field in ("research", "work"):
+            self.assertIn("in the fewest messages", method[field])
+            self.assertEqual(re.findall(r"^(\d)\. ", method[field], re.M), list("1234"))
+            self.assertIn("Use a task list only past about six steps.", method[field])
+        research, work, everyday = method["research"], method["work"], method["everyday"]
+        self.assertIn("Search once: in one message, every search and read", research)
+        self.assertIn("a second round only for open claims", research)
+        self.assertIn("no page twice", research)
+        self.assertIn("Stop when every required claim has a source or is marked unresolved", research)
+        self.assertIn("Write once, undrafted, citing as you write", research)
+        self.assertIn("Check once:", research)
+        for kept in ("contrary evidence stay required", "Never invent citations",
+                     "Never remove citations or caveats to save tokens", "If only supplied sources are allowed"):
+            self.assertIn(kept, research)
+        self.assertIn("In one message, make every call that doesn't need another's result.", work)
+        self.assertIn("Decide in a few unprinted lines, drafting no wording", work)
+        self.assertIn("Apply the user's format or workflow once", work)
+        self.assertIn("Write the whole deliverable in one pass (a file in one write)", work)
+        self.assertIn("Review once, fix in one edit, then stop", work)
+        for kept in ("the same text in two places is not two sources", "No placeholders in a complete deliverable",
+                     "Check spending + reserve + balance = ceiling", "Count every visible word against a stated limit"):
+            self.assertIn(kept, work)
+        self.assertTrue(everyday.startswith("Answer now, in one message, from what is supplied"), everyday[:80])
+        self.assertIn("no plan, preamble, AAWF.md or tool call unless the request can't be met without it", everyday)
+        self.assertIn("A short rewrite, translation or summary of supplied text needs none.", everyday)
+        self.assertIn('words like "not"', everyday)
+        for name, files in skills.items():
+            for path, value in files.items():
+                if path.endswith(".md"):
+                    self.assertIsNone(re.search(r"teacher|school", value.decode(), re.I), (name, path))
+
     def test_claude_code_line_loads_the_skill_with_the_first_reads(self):
         note = (ROOT / "hosts/claude-code.md").read_text(encoding="utf-8")
         line = note.split("```\n")[1]
