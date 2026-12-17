@@ -184,6 +184,36 @@ class BuildTests(unittest.TestCase):
         self.assertIn("A greeting, casual chat or a message that only says work is coming needs none.", line)
         self.assertNotIn("before your first other tool call", line)
 
+    def test_round_12_short_requests_load_no_skill_and_usual_way_is_quoted(self):
+        # Round 12 (17 Dec), measured on series K1 and K2: on short everyday requests the Skill
+        # load, the tool schemas and one AAWF round trip added 48 to 66% to the cost in 4 of 4
+        # pairs, with no reliable gain. And "my usual format" was never found in 4 of 4 runs:
+        # the description was a paraphrase, the kind was "work" for an everyday workflow and
+        # difficulty "small" skipped the lookup. Each Skill stays no larger than before.
+        note = (ROOT / "hosts/claude-code.md").read_text(encoding="utf-8")
+        line = note.split("```\n")[1]
+        self.assertNotIn("aawf-everyday", line)
+        self.assertIn("Answer a short request (a quick answer, message, rewrite, translation or summary) directly, "
+                      "with no Skill and no AAWF.md", line)
+        self.assertIn("aawf_prepare_task with their sentence as task.description, kind everyday, "
+                      "explicit_preparation true", line)
+        self.assertIn("or asks you to remember something (aawf_save_material)", line)
+        skills = build.skill_files(ROOT)
+        for name, limit in (("aawf", 8815), ("aawf-coding", 9499), ("aawf-research", 7751),
+                            ("aawf-work", 8455), ("aawf-everyday", 6681)):
+            with self.subTest(skill=name):
+                skill = skills[name]["SKILL.md"]
+                self.assertLessEqual(len(skill), limit, "trim repetition before adding text")
+                self.assertIn("For their usual way, `description` quotes the user's sentence, `kind` is what they "
+                              "get back (`everyday` for a short answer), with `explicit_preparation: true`.",
+                              skill.decode())
+                self.assertIn("quote their own sentence in `description`",
+                              skills[name]["references/preparation.md"].decode())
+        everyday = skills["aawf-everyday"]["SKILL.md"].decode()
+        self.assertIn("Use an AAWF tool only if the request names the user's usual way or earlier work "
+                      "(`aawf_prepare_task`) or asks you to remember (`aawf_save_material`), nothing else.",
+                      everyday)
+
     def test_every_description_fits_the_claude_ai_limit(self):
         for name, files in build.skill_files(ROOT).items():
             with self.subTest(skill=name):

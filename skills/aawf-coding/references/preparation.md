@@ -14,6 +14,7 @@ Don't call it for facts already visible, for a self-contained task, or only beca
 ## What to send
 
 - `task`: a short, factual `description`, its `kind` and `difficulty`, and any turn, dependency or missing-context hints you know.
+- When the user names their usual way, format, checklist or process: quote their own sentence in `description` (a workflow is matched on its name and trigger words, and a paraphrase can drop them), set `kind` to what they get back (`everyday` for a short answer or summary, `research` for checked facts or a review, `work` for a document or plan, `coding` for code) and set `explicit_preparation: true`. Without it a `small` task gets no workflow lookup at all. If the reply lists the workflow but didn't match it, call once more with its `workflow_id`.
 - `memory`: `project: {name, keywords}` (see [memory](memory.md)) and a focused `query`. Set `required=true` when the task can't be done without the notes. Never invent IDs.
 - `workflow_id`: only an ID from the approved workflow index, when the user named that workflow.
 

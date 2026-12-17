@@ -2,7 +2,7 @@
   "schema_version": 2,
   "skill_version": "0.8.1",
   "name": "aawf-coding",
-  "sha256": "388e25b1d975d8ba142b55cf1846fa3e6cae972b0bf3282f72035ed029856bfb",
+  "sha256": "3cdd06f1d0238177cc73b3fb086fd80ac95956254398ae4a7d9d5e72e308c042",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -13,8 +13,8 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "6601d8b2f9801beb248ea27c522b5a18303614169f5a2938009f2c742299a5d7",
-      "bytes": 9499
+      "sha256": "823195ca3d88c4d38690020b6d501c78f80d4f0ccb7ba34fa08f98762f6b3307",
+      "bytes": 9495
     },
     "agents/openai.yaml": {
       "sha256": "318ab4d09274529b639f835960bcafcc1cf59ae4f546414fd86b099d4f327131",
@@ -41,8 +41,8 @@
       "bytes": 5210
     },
     "references/preparation.md": {
-      "sha256": "e25899cff64c57bdcf82ca7d0d268c51995d875302f75ba3952033d232d7468f",
-      "bytes": 1812
+      "sha256": "6f24679fd54e47d0540d8aeb81e63c1d98daba0046325e0f2911f4d9b86d7a19",
+      "bytes": 2366
     },
     "references/reporting.md": {
       "sha256": "3cb82ab84559aacf79a38b181f8c1896bf994085c28de5cbd48a84fdb45447b1",
