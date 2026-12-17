@@ -9,4 +9,4 @@ Deliver the smallest complete document, in the fewest messages. In one message, 
 
 For an exact format, keep checks internal; exact JSON or code means no fences, commentary or follow-up offers.
 
-AAWF tools are for a required connected document, a missing project decision or an authorized document action. Drafting or revising supplied text needs no remote call.
+After the opening call, AAWF tools are only for a required connected document, a missing project decision or an authorized document action. Revising text already in the chat needs no remote call.

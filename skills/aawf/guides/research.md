@@ -9,4 +9,4 @@ Use the smallest sufficient evidence path, in the fewest messages. Use a task li
 
 On follow-ups and wording requests, give what changed from the evidence already visible; search again only for a changed question or stale evidence.
 
-AAWF tools are for a needed connected source that isn't in the supplied evidence or ordinary browsing. Research alone isn't a reason to recall saved notes.
+After the opening call, AAWF tools are only for a needed connected source that isn't in the supplied evidence or ordinary browsing.

@@ -6,7 +6,7 @@ Memory saves notes about a project and brings them back in a later chat or in an
 
 - Facts already visible, or a task that stands on its own: no memory call. A new turn or a long chat is not a reason to call.
 - A visible checkpoint: continue from its next unfinished step. Don't rebuild the project history or repeat checks whose inputs didn't change.
-- At the start of a task in a project with saved notes, get them once, through the opening `aawf_prepare_task` call, before the first change.
+- In a fresh chat, get the saved rules and notes once, through the opening `aawf_prepare_task` call made with the first reads, unless the request is a self-contained short ask or the AAWF server instructions already show the user's saved rules. The user doesn't have to say "usual" for a saved preference to apply.
 - A needed fact that isn't visible: recall it once. A real change worth keeping: save it once, at the end.
 
 ## Which project

@@ -23,7 +23,7 @@ Include an `estimate` in the same `aawf_finish_task` call only when real counts 
 - Use `count_basis=tokenizer`, `model_estimate` or `mixed`.
 - If anything is missing, set `overhead_complete=false` and the server shows no estimate.
 
-An estimate is not measured usage and not a saving on anyone's subscription. Savings figures are always net of AAWF's own cost. Don't turn token differences into energy claims.
+Unknown usage stays unknown. A shorter answer doesn't prove a saving. An estimate is not measured usage and not a saving on anyone's subscription. Savings figures are always net of AAWF's own cost. Don't turn token differences into energy claims.
 
 ## When asked how a result was produced
 
