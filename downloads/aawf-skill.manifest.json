@@ -2,7 +2,7 @@
   "schema_version": 2,
   "skill_version": "0.8.1",
   "name": "aawf",
-  "sha256": "ed3cf9014da5fe5cc5c294f9fef3a2ad3467a5deb71c577cf21d0e30321884ac",
+  "sha256": "33edc29a034f1e0702b8d70211953253776458693deec00d1d33cb7ec7554fff",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -13,28 +13,28 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "918eb58d8b070f959d641363a11ef25b2ca10735c43dddac2f7cbdf5708e4c9d",
-      "bytes": 6458
+      "sha256": "38ed59969679e14d73e060188f757524ab3f8517c1d9413488a80ecc6379b8ee",
+      "bytes": 6487
     },
     "agents/openai.yaml": {
       "sha256": "bbb27350dcb50d38d09aec27918d524077352fa79174ef0a51933ae33bd0f68a",
       "bytes": 224
     },
     "guides/coding.md": {
-      "sha256": "200f8a35adebc946fb14091876e94cc50614a78a3a41df627454e1b04aa7ce4d",
-      "bytes": 4219
+      "sha256": "fa3cf1cf86e2c49c3f911e7dcbdde8473b9f792118d5766ab0f32b300e7173e4",
+      "bytes": 4185
     },
     "guides/everyday.md": {
-      "sha256": "3681012fe02601d515c0cac8ddc9c60e3f52e76067cfd18ddbae9a5b150517fc",
-      "bytes": 1506
+      "sha256": "8a2d265927014ed72fa7437621423e0c4628c50f9c8b033b3aa9cd8ab828fb29",
+      "bytes": 1570
     },
     "guides/research.md": {
-      "sha256": "20179ec9641daa311d71da46c63b13576c604e68cfeff89f57886d6357e4004e",
-      "bytes": 2295
+      "sha256": "c27144c642e5c8ed0098cb0f2f730d6f9fd434c0ac058bc507b963182de742ff",
+      "bytes": 2312
     },
     "guides/work.md": {
-      "sha256": "80ecc5736361fca5f04aa91629f393dc877b9b24af7037f4f33fe5e7a59bd03c",
-      "bytes": 2923
+      "sha256": "b01bab8e75e067b81c54a98f5c81db1f589f2561656e7735b1f7054a7e2ea1cc",
+      "bytes": 2940
     },
     "references/aawf-md-template.md": {
       "sha256": "da67dfd4c6b34c9a47f4cef32d8f53f13099cc33c4998e82ddcf6792dcc766f6",
@@ -45,8 +45,8 @@
       "bytes": 6405
     },
     "references/connected-tools.md": {
-      "sha256": "8e782935a865afe49136649eec38b90416bed773ca99a2e9676c5b9d538feaa1",
-      "bytes": 3701
+      "sha256": "0f8d1c49154ed01bf47c8fcc2b56f2273488e225ca31802ea91c8993937a7a1d",
+      "bytes": 3729
     },
     "references/features.md": {
       "sha256": "75dda1162f20091f08797d1ce5636b2f95763faa2b19192fa84bd9d1aec3c1c7",

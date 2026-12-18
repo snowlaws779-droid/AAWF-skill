@@ -166,7 +166,8 @@ class BuildTests(unittest.TestCase):
                       "docs and notes wait for step 6.", method)
         self.assertIn("write them in one message, with the handoff save", method)
         self.assertIn("claim nothing your reads and checks didn't show", method)
-        self.assertIn("With neither, the save goes in the step 4 message.", method)
+        # Round 15b: the connected block already puts the save in the message that writes the result.
+        self.assertNotIn("the save goes in the step 4 message", method)
         self.assertIn("Then report, with no call in between", method)
         self.assertIn("a requested changelog or closing note, in full. It comes last, after any sources, "
                       "under its own label", method)
@@ -226,9 +227,11 @@ class BuildTests(unittest.TestCase):
         # code change that named a saved checklist still loaded aawf-coding, wrote a new AAWF.md
         # and saved a handoff note in each session: about half more than plain. So the model
         # decides from the description alone, in every app; each body starts with an exit for a
-        # small or self-contained task; and the Claude Code line is short and optional.
+        # small or self-contained task. Round 15b removed the Claude Code line altogether.
         skills = build.skill_files(ROOT)
-        before = {"aawf": 188, "aawf-coding": 173, "aawf-research": 159, "aawf-work": 198, "aawf-everyday": 197}
+        # Round 15b: descriptions are capped per Skill; Everyday's is the trigger and holds the
+        # user's own kind of words, so it gets the room.
+        cap = {"aawf": 175, "aawf-coding": 170, "aawf-research": 140, "aawf-work": 160, "aawf-everyday": 197}
         exits = {"aawf": "Small task: do it directly and read no further.",
                  "aawf-coding": "Small change (the request says what to change, in one place in the code, with the "
                                 "test or changelog it names; never a bug hunt, review or multi-part feature): read "
@@ -243,8 +246,7 @@ class BuildTests(unittest.TestCase):
                 skill = files["SKILL.md"].decode()
                 front, body = skill.split("---\n", 2)[1:]
                 description = re.findall(r'^description: "(.*)"$', front, re.M)[0]
-                self.assertLess(len(description), before[name])
-                self.assertLessEqual(len(description), 170)
+                self.assertLessEqual(len(description.encode()), cap[name])
                 # The user can always invoke a Skill by name, and so can the model.
                 self.assertEqual(re.findall(r"^([a-z-]+):", front, re.M), ["name", "description"])
                 for key in ("disable-model-invocation", "user-invocable"):
@@ -255,10 +257,9 @@ class BuildTests(unittest.TestCase):
                 if name == "aawf":
                     self.assertTrue(description.startswith("Only if no AAWF Skill for the kind of task is "
                                                            "installed:"), description)
-                if name != "aawf-everyday":
+                if name not in ("aawf", "aawf-everyday"):
                     self.assertRegex(description, r"several (sources or )?steps")
                     self.assertRegex(description, r"continues? earlier")
-                self.assertRegex(description, r"the user's saved (way|format)")
                 # The exit is the first text after the title.
                 lines = [line for line in body.splitlines() if line and not line.startswith(("#", "<!--"))]
                 self.assertTrue(lines[0].startswith(exits[name]), lines[0][:120])
@@ -267,21 +268,12 @@ class BuildTests(unittest.TestCase):
                     self.assertTrue(lines[0].endswith(
                         "with your opening reads, only for saved work or a usual way the request names; "
                         "a save only when asked to remember."), lines[0][-160:])
-                    self.assertIn("No AAWF.md; one `aawf_prepare_task`", lines[0])
-                self.assertLessEqual(len(lines[0].encode()), 490)
+                    self.assertIn("No AAWF.md, no handoff note; one `aawf_prepare_task`", lines[0])
+                self.assertLessEqual(len(lines[0].encode()), 510)
         main = skills["aawf"]["SKILL.md"].decode()
         # The main Skill is the only one most app users have, so it defines small for code too.
         self.assertIn("or a code change the request spells out, in one place in the code, with the test or "
                       "changelog it names; never a bug hunt, review or multi-part feature. No guide.", main)
-        note = (ROOT / "hosts/claude-code.md").read_text(encoding="utf-8")
-        line = note.split("```\n")[1]
-        self.assertLess(len(line.split()), 60)
-        self.assertEqual(line.count("\n"), 1)
-        self.assertIn("even as a short follow-up", line)
-        self.assertIn("load none and call no AAWF tool, unless I name saved work or my usual way", line)
-        self.assertNotIn("aawf_", line)
-        self.assertIn("The Skills work without anything on this page.", note)
-        self.assertIn("This optional line", note)
         # Pasted instructions are always on, so they carry the exit in one sentence.
         for asset in ("aawf-chatgpt-instructions.md", "aawf-gemini-instructions.md"):
             text = (build.downloads_dir(ROOT) / asset).read_text(encoding="utf-8")
@@ -290,6 +282,75 @@ class BuildTests(unittest.TestCase):
                           "way, or asks you to remember something.", text)
         for page in ("README.md", "SKILL_SETUP.md"):
             self.assertIn("You can still ask for a Skill by name.", (ROOT / page).read_text(encoding="utf-8"))
+
+    def test_round_15b_no_claude_md_line_and_a_small_task_saves_no_handoff_note(self):
+        # Round 15b (18 Dec), measured on Claude Code with Opus 5.5 high, one set per family.
+        # Quick asks cost +28%, +20% with the long CLAUDE.md line, +11%, +6% with none and +19%,
+        # +11% with the short one, so there is no line at all: the Skills work by description
+        # alone, as in the apps. A small change that named "my usual release checklist" still
+        # loaded aawf-coding in every arm (its description said "uses the user's saved way") and
+        # saved a handoff note nobody asked for ("without asking" beat the early exit): 10 to 14
+        # tool calls against about 6 for plain. And with no matching Skill, "rewrite this with my
+        # usual sign-off" fell back on the server alone: one session made six recall calls.
+        skills = build.skill_files(ROOT)
+        described = {}
+        for name, files in skills.items():
+            skill = files["SKILL.md"].decode()
+            described[name] = re.findall(r'^description: "(.*)"$', skill, re.M)[0]
+        self.assertEqual(len(set(described.values())), len(described))
+        # Coding: a spelled-out small change stays out even when it names a saved checklist.
+        self.assertTrue(described["aawf-coding"].endswith(
+            "Not for a small change the request spells out, even one naming a saved checklist or usual way."))
+        self.assertNotIn("uses the user's saved way", described["aawf-coding"])
+        # Everyday is the trigger for short requests that lean on saved preferences, in the
+        # user's own kind of words, and still leaves self-contained asks alone.
+        everyday = described["aawf-everyday"]
+        for words in ("message", "rewrite", "summary", "calculation", "'my usual'", "'same as last time'",
+                      "saved preferences", "earlier chats", "manager", "client"):
+            self.assertIn(words, everyday)
+        self.assertTrue(everyday.endswith("Not for self-contained asks."), everyday)
+        # The main Skill stays the fallback, and covers both when it is the only one installed.
+        self.assertTrue(described["aawf"].startswith("Only if no AAWF Skill for the kind of task is installed: "
+                                                     "multi-step work, or a task that refers to the user's "
+                                                     "usual way or earlier chats."), described["aawf"])
+        for name in ("aawf", "aawf-coding", "aawf-research", "aawf-work"):
+            with self.subTest(skill=name):
+                skill = skills[name]["SKILL.md"].decode()
+                block = skill.split("## When AAWF is connected\n", 1)[1].split("\n<!--", 1)[0]
+                bullets = [line for line in block.splitlines() if line.startswith("- ")]
+                # The small-task rule comes before the start and end rules it limits.
+                self.assertEqual(bullets[0], "- Small task: no handoff note or AAWF.md; `aawf_prepare_task` only "
+                                             "if the request names saved work or a usual way.")
+                self.assertTrue(bullets[-1].startswith("- End, multi-step work only: if `aawf_save_material` is "
+                                                       "offered"), bullets[-1][:80])
+                self.assertEqual(skill.count("handoff note without asking"), 1)
+                # A search for tools no longer names the save tool for every task.
+                self.assertNotIn("`aawf_prepare_task` and `aawf_save_material`", skill)
+                # What left the body is in the reference its pointer leads to.
+                self.assertNotIn("listed as omitted", skill)
+                self.assertIn("a note by address or left out)", skill)
+                self.assertIn("Fetch a needed note that was left out by its ID",
+                              skills[name]["references/memory.md"].decode())
+        # Everyday: one prepare call is the one way to saved preferences, in the Skill and the guide.
+        body = skills["aawf-everyday"]["SKILL.md"].decode()
+        for text in (body, skills["aawf"]["guides/everyday.md"].decode()):
+            self.assertIn("It is the only way to get them: never a series of recall calls.", text)
+        self.assertIn("- The one call: `task.description` quotes the user's sentence, with `kind: everyday`, "
+                      "`explicit_preparation: true`, and `memory`: a focused `query`, `required: true` and "
+                      "`project: {name, keywords}`", body)
+        # No CLAUDE.md line, optional or not; the note says to delete the old ones, with the numbers.
+        note = (ROOT / "hosts/claude-code.md").read_text(encoding="utf-8")
+        self.assertNotIn("```", note)
+        self.assertNotIn("can add it", note)
+        self.assertIn("AAWF adds no line to `CLAUDE.md`, and setup must not write one.", note)
+        self.assertIn("Delete either one.", note)
+        for number in ("about 550 tokens", "+28%, +20%", "+11%, +6%", "+19%, +11%"):
+            self.assertIn(number, note)
+        for page in ("README.md", "SKILL_SETUP.md"):
+            text = (ROOT / page).read_text(encoding="utf-8")
+            self.assertNotIn("optional line", text)
+        self.assertIn("If an older setup added an AAWF line there, delete it",
+                      (ROOT / "SKILL_SETUP.md").read_text(encoding="utf-8"))
 
     def test_round_12_short_requests_load_no_skill_and_usual_way_is_quoted(self):
         # Round 12 (17 Dec), measured on series K1 and K2: on short everyday requests the Skill
@@ -398,13 +459,13 @@ class BuildTests(unittest.TestCase):
                                          "with the test or changelog it names; never a bug hunt, review or "
                                          "multi-part feature):"), small[:120])
         self.assertIn("read the place, edit, run the nearest tests, report", small)
-        self.assertIn("No AAWF.md;", small)
+        self.assertIn("No AAWF.md, no handoff note;", small)
         self.assertIn("one `aawf_prepare_task` (kind `coding`), with your opening reads, only for saved work or a "
                       "usual way the request names", small)
         self.assertIn("a save only when asked to remember", small)
-        self.assertLessEqual(len(small.encode()), 400)
+        self.assertLessEqual(len(small.encode()), 420)
         self.assertNotIn("small or large", coding)
-        self.assertIn("Not for a small edit the request fully spells out", coding.split("---")[1])
+        self.assertIn("Not for a small change the request spells out", coding.split("---")[1])
         self.assertEqual(skills["aawf"]["guides/coding.md"].decode(), f"# Coding\n\n{method}\n")
         self.assertIn("neither does a small change (one place in the code, spelled out by the request)",
                       skills["aawf-coding"]["references/aawf-md.md"].decode())
@@ -428,7 +489,7 @@ class BuildTests(unittest.TestCase):
         # the saved format nor the manager rule came back: 3 of 9 checks. The rule now reads the
         # same in every place a session can start from, with the same two exceptions.
         skills = build.skill_files(ROOT)
-        # Round 15: the Claude Code line is optional and no longer a place a session starts from.
+        # Round 15b: there is no Claude Code line, so it is not a place a session starts from.
         everyday = skills["aawf-everyday"]["SKILL.md"].decode()
         starts = {"aawf-everyday": everyday,
                   "Everyday guide": skills["aawf"]["guides/everyday.md"].decode()}

@@ -12,7 +12,7 @@ Without an account, your assistant follows AAWF's method and writes an AAWF.md m
 
 A Skill is a small folder of instructions your assistant reads when a task needs it. AAWF has five. Each one works alone.
 
-You don't have to call a Skill. Your assistant loads one by itself, from its short description, when a task spans several steps or files, continues earlier work or uses your saved way of doing things. It answers greetings, quick asks and small edits you spell out directly, without AAWF. You can still ask for a Skill by name.
+You don't have to call a Skill. Your assistant loads one by itself, from its short description, when a task spans several steps or files, continues earlier work or refers to your usual way of doing things. It answers greetings, self-contained quick asks and small edits you spell out directly, without AAWF. You can still ask for a Skill by name.
 
 | Skill | Use it for |
 | --- | --- |
@@ -20,7 +20,7 @@ You don't have to call a Skill. Your assistant loads one by itself, from its sho
 | `aawf-coding` | Building, fixing and reviewing code |
 | `aawf-research` | Research, sources and comparisons |
 | `aawf-work` | Documents, plans and professional writing |
-| `aawf-everyday` | Short messages, summaries and notes in your saved format |
+| `aawf-everyday` | Short messages, rewrites, summaries and sums done your usual way or "same as last time" |
 
 Every Skill explains AAWF.md: a map of your project that your assistant writes, reads first and keeps up to date. It is a normal, visible file at the top of your project folder. Only the Skills themselves live in a hidden folder, managed by the app that installs them.
 
@@ -100,7 +100,7 @@ The easiest way is [Set up with your agent](#set-up-with-your-agent). To do it b
 gh skill install snowlaws779-droid/AAWF-skill --all --agent claude-code --scope user
 ```
 
-Start a new Claude Code session afterwards. Claude Code loads a Skill by itself when a task calls for it; you can also ask for one by name, for example `/aawf-coding`. Nothing needs adding to `CLAUDE.md`: [hosts/claude-code.md](hosts/claude-code.md) has one optional line and says when it helps.
+Start a new Claude Code session afterwards. Claude Code loads a Skill by itself when a task calls for it; you can also ask for one by name, for example `/aawf-coding`. AAWF adds nothing to `CLAUDE.md`. If an older setup added an AAWF line there, delete it: [hosts/claude-code.md](hosts/claude-code.md) says why.
 
 ### ChatGPT
 

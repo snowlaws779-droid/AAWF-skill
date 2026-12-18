@@ -30,7 +30,7 @@ What each app needs first is in [Set up in the Claude, ChatGPT or Gemini app](SK
 
 Each Skill works alone. Installing all five is fine.
 
-You don't have to call a Skill. Your assistant reads each Skill's short description and loads one by itself when a task spans several steps or files, continues earlier work or uses your saved way of doing things. It answers greetings, quick asks and small edits you spell out directly, without AAWF. You can still ask for a Skill by name. Nothing here depends on one app: it uses only the description and the Skill's own first lines, which every app that supports Skills reads.
+You don't have to call a Skill. Your assistant reads each Skill's short description and loads one by itself when a task spans several steps or files, continues earlier work or refers to your usual way of doing things. It answers greetings, self-contained quick asks and small edits you spell out directly, without AAWF. You can still ask for a Skill by name. Nothing here depends on one app: it uses only the description and the Skill's own first lines, which every app that supports Skills reads.
 
 | Skill | Use it for | Folder | ZIP | Gemini ZIP |
 | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ You don't have to call a Skill. Your assistant reads each Skill's short descript
 | `aawf-coding` | Building, fixing and reviewing code | [aawf-coding](skills/aawf-coding/) | [ZIP](downloads/aawf-coding.zip) | [ZIP](downloads/aawf-coding-gemini.zip) |
 | `aawf-research` | Research, sources and comparisons | [aawf-research](skills/aawf-research/) | [ZIP](downloads/aawf-research.zip) | [ZIP](downloads/aawf-research-gemini.zip) |
 | `aawf-work` | Documents, plans and professional writing | [aawf-work](skills/aawf-work/) | [ZIP](downloads/aawf-work.zip) | [ZIP](downloads/aawf-work-gemini.zip) |
-| `aawf-everyday` | Short messages, summaries and notes in your saved format | [aawf-everyday](skills/aawf-everyday/) | [ZIP](downloads/aawf-everyday.zip) | [ZIP](downloads/aawf-everyday-gemini.zip) |
+| `aawf-everyday` | Short messages, rewrites, summaries and sums done your usual way or "same as last time" | [aawf-everyday](skills/aawf-everyday/) | [ZIP](downloads/aawf-everyday.zip) | [ZIP](downloads/aawf-everyday-gemini.zip) |
 
 A text-only assistant can use the [ChatGPT instructions](downloads/aawf-chatgpt-instructions.md) or the [Gemini instructions](downloads/aawf-gemini-instructions.md) instead. Pasted instructions are always on, so they carry the same rule: a small or self-contained request is done directly.
 
