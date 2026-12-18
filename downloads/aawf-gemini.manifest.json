@@ -3,7 +3,7 @@
   "skill_version": "0.8.1",
   "name": "aawf",
   "assistant": "gemini",
-  "sha256": "1153fe2c7889e77d353e80b2244b9870c9da8c704783688bf9e8bf6067c6ffb5",
+  "sha256": "ab93127c727ce033e6bfd6d907de9201937786986675d2c74fffed17629d0123",
   "files": {
     "LICENSE.txt": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -14,32 +14,32 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "1934a7c037e23a26cdaa909c35e83cc90f60202f3848d36ee4ed3d7adc3ead03",
-      "bytes": 6533
+      "sha256": "ed08b704c4356743a80314a5441b0ab249d4b1853e83a2e9f16ae2d8ae5806d1",
+      "bytes": 6512
     },
     "guides-coding.md": {
-      "sha256": "9b197185f376ab759bc545d0245edc9fb3923a33cca9fdac7f2e2264d440163e",
-      "bytes": 4118
+      "sha256": "200f8a35adebc946fb14091876e94cc50614a78a3a41df627454e1b04aa7ce4d",
+      "bytes": 4219
     },
     "guides-everyday.md": {
-      "sha256": "d996384f51006cf223c89282f669287e11ade08823d53f01f220e075aaa35186",
-      "bytes": 1423
+      "sha256": "3681012fe02601d515c0cac8ddc9c60e3f52e76067cfd18ddbae9a5b150517fc",
+      "bytes": 1506
     },
     "guides-research.md": {
-      "sha256": "8ebebef89752032fc30fa4de0c87202a91e5055627b2ad8cf3f776f2c65070f4",
-      "bytes": 2000
+      "sha256": "20179ec9641daa311d71da46c63b13576c604e68cfeff89f57886d6357e4004e",
+      "bytes": 2295
     },
     "guides-work.md": {
-      "sha256": "17cb760b55f84ded3d91b978f815c0de420a7a8d61010aec498b4f39f30f0c1c",
-      "bytes": 2639
+      "sha256": "80ecc5736361fca5f04aa91629f393dc877b9b24af7037f4f33fe5e7a59bd03c",
+      "bytes": 2923
     },
     "references-aawf-md-template.md": {
       "sha256": "da67dfd4c6b34c9a47f4cef32d8f53f13099cc33c4998e82ddcf6792dcc766f6",
       "bytes": 1021
     },
     "references-aawf-md.md": {
-      "sha256": "1dffcf40224a134e0898c788b7ff297c47406797e982bed46323363ddfdd8cfd",
-      "bytes": 6401
+      "sha256": "a04c6b1a10a0b6c5ea7d1dffa7e677768b097782b08e48e076f95f35117e296b",
+      "bytes": 6416
     },
     "references-connected-tools.md": {
       "sha256": "2ba796ae14541e1b1ca5c02276edd80847f8080c13811bcf020041e67ff58246",
@@ -50,8 +50,8 @@
       "bytes": 1300
     },
     "references-gemini.md": {
-      "sha256": "46f84ca51305cb282a854927b2a4d3069082cce13f919601e20d5e80b6e522b3",
-      "bytes": 1615
+      "sha256": "1b0f61cc50e4e1252cc9a8cde3a770b014628545672724edb9f21095cf09515f",
+      "bytes": 1862
     },
     "references-learning.md": {
       "sha256": "14049d57f6b6d1e6d222d987d0c9d51857211d260ecf6b821869cce71ab3fa8b",
@@ -62,8 +62,8 @@
       "bytes": 5394
     },
     "references-preparation.md": {
-      "sha256": "ced08045b059d9af24472ab4d1625aa7ec86e5d5538c6762d353d8b7025e8b8c",
-      "bytes": 2927
+      "sha256": "bb7c85726b1bc94081f4e661c0585887b5a7d08b9f53485d02316df15caf041c",
+      "bytes": 3036
     },
     "references-reporting.md": {
       "sha256": "825122728fda5ef1c3989993582eb28a0427dc461b7eb3b88d1f01de1209337e",

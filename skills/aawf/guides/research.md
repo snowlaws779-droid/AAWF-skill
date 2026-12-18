@@ -1,5 +1,7 @@
 # Research
 
+Small task (one fact, calculation or lookup, or a question the supplied text answers): answer directly, with its source, and read no further. No AAWF.md; one `aawf_prepare_task`, with your opening reads, only for saved work or a usual way the request names; a save only when asked to remember.
+
 Use the smallest sufficient evidence path, in the fewest messages. Use a task list only past about six steps.
 
 1. Plan in a few lines: question, audience, dates, places, source rules and the claims the answer needs. Supplied sources and accepted findings come first; reuse valid calculations and citations. If only supplied sources are allowed, use only those.

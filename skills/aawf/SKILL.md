@@ -1,15 +1,17 @@
 ---
 name: aawf
-description: "Multi-step work (code, research, documents, plans) when the AAWF Skill for that kind of task isn't available. Keeps every requirement. Not for greetings, casual chat or one-line questions."
+description: "Only if no AAWF Skill for the kind of task is installed: work that spans several steps or files, continues earlier work or uses the user's saved way. Not for quick asks."
 ---
 
 # AAWF
 
+Small task: do it directly and read no further. Small is a self-contained ask (an answer, calculation, translation, lookup or rewrite whose rules are all in the request) or a code change the request spells out, in one place in the code, with the test or changelog it names; never a bug hunt, review or multi-part feature. No guide. No AAWF.md; one `aawf_prepare_task`, with your opening reads, only for saved work or a usual way the request names; a save only when asked to remember.
+
 Complete the task with the least new work that meets every requirement.
 
-- Choose the first complete solution: reuse accepted work and the project's own patterns, then standard or installed tools, then new work only where it is needed. Every added feature or option needs a requirement. Keep the user's choices.
-- In one message, make every tool call that doesn't need another's result: the affected inputs and what depends on them, or edits to different files. Keep dependent steps in order. Reuse unchanged evidence, and repeat a check only after a change, a failure or an open risk.
-- Check the affected requirements, fix failures, then stop. Use a task list only for more than about six steps. Deliver in the requested format; otherwise give how to use it and its limits once.
+- Choose the first complete solution: reuse accepted work and the project's own patterns, then standard or installed tools, then new work only where it is needed. Keep the user's choices.
+- In one message, make every tool call that doesn't need another's result; keep dependent steps in order. Reuse unchanged evidence, and repeat a check only after a change, a failure or an open risk.
+- Check the affected requirements, fix failures, then stop.
 - Continue from a visible checkpoint's next unfinished step. Refresh only facts that are stale, conflicting or changed.
 
 <!-- aawf:shared:aawf-md-short -->
@@ -29,17 +31,15 @@ Use one method per request, chosen by what the user wants back:
 
 | The request is mainly | Method |
 | --- | --- |
-| Writing, fixing, reviewing or testing code, or setting up tools | Coding |
-| Finding, checking or comparing facts, sources and numbers, including a summary that needs sources | Research |
-| A document, plan, report, long rewrite or translation, or other multi-step work that isn't code | Work |
-| A short answer, message, short rewrite or translation, or a summary of text the user supplied | Everyday |
+| Writing, fixing, reviewing or testing code, or setting up tools | [Coding](guides/coding.md) |
+| Finding, checking or comparing facts, sources and numbers, including a summary that needs sources | [Research](guides/research.md) |
+| A document, plan, report, long rewrite or translation, or other multi-step work that isn't code | [Work](guides/work.md) |
+| A short answer, message, short rewrite or translation, or a summary of supplied text: a few short paragraphs, no project files | [Everyday](guides/everyday.md) |
 
-- Read that method's guide in this Skill: [Coding](guides/coding.md), [Research](guides/research.md), [Work](guides/work.md) or [Everyday](guides/everyday.md). Each guide is the same method as that kind's own AAWF Skill, so don't load another AAWF Skill.
-- Mixed request: use the method for the final deliverable. Open a second guide only for a step of another kind, such as checking the facts in a Work report the way Research does, and only for that step. The Coding guide handles a short fact check itself.
-- Everyday is only for requests whose whole answer fits in a few short paragraphs and needs no project files.
-- Route each new request again. Changing method keeps AAWF.md, saved notes and the user's choices as they are.
-- Route silently.
-- AAWF.md and the ground rules below apply whatever the method.
+- Read that method's guide. It is the same method as that kind's own AAWF Skill, so don't load another AAWF Skill.
+- Mixed request: use the method for the final deliverable. Open a second guide only for a step of another kind (the facts in a Work report, checked as Research does). The Coding guide handles a short fact check itself.
+- Route each new request again. Route silently.
+- AAWF.md, saved notes, the user's choices and the ground rules hold whatever the method.
 
 If the user asks what AAWF is or does, read [AAWF's features](references/features.md).
 

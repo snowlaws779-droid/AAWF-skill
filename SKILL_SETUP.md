@@ -12,13 +12,15 @@ Without an account, your assistant follows AAWF's method and writes an AAWF.md m
 
 A Skill is a small folder of instructions your assistant reads when a task needs it. AAWF has five. Each one works alone.
 
+You don't have to call a Skill. Your assistant loads one by itself, from its short description, when a task spans several steps or files, continues earlier work or uses your saved way of doing things. It answers greetings, quick asks and small edits you spell out directly, without AAWF. You can still ask for a Skill by name.
+
 | Skill | Use it for |
 | --- | --- |
-| `aawf` | Any task. Also holds the four field methods below as guides. |
+| `aawf` | Any multi-step task, when the Skill for its kind isn't installed. Also holds the four field methods below as guides. |
 | `aawf-coding` | Building, fixing and reviewing code |
 | `aawf-research` | Research, sources and comparisons |
 | `aawf-work` | Documents, plans and professional writing |
-| `aawf-everyday` | Short questions, messages and summaries |
+| `aawf-everyday` | Short messages, summaries and notes in your saved format |
 
 Every Skill explains AAWF.md: a map of your project that your assistant writes, reads first and keeps up to date. It is a normal, visible file at the top of your project folder. Only the Skills themselves live in a hidden folder, managed by the app that installs them.
 
@@ -98,11 +100,11 @@ The easiest way is [Set up with your agent](#set-up-with-your-agent). To do it b
 gh skill install snowlaws779-droid/AAWF-skill --all --agent claude-code --scope user
 ```
 
-Start a new Claude Code session afterwards, or ask for a Skill by name, for example `/aawf-coding`.
+Start a new Claude Code session afterwards. Claude Code loads a Skill by itself when a task calls for it; you can also ask for one by name, for example `/aawf-coding`. Nothing needs adding to `CLAUDE.md`: [hosts/claude-code.md](hosts/claude-code.md) has one optional line and says when it helps.
 
 ### ChatGPT
 
-ChatGPT's Skills page (under **Plugins**, then **Skills**, then **+**, then **Upload from your computer**) expects its own `.skill` file. AAWF's ZIP has not been checked there yet. Until it is, use the instructions file: download `aawf-chatgpt-instructions.md` and paste it into a project's or a custom GPT's instructions.
+ChatGPT's Skills page (under **Plugins**, then **Skills**, then **+**, then **Upload from your computer**) expects its own `.skill` file. AAWF's ZIP has not been checked there yet. Until it is, use the instructions file: download `aawf-chatgpt-instructions.md` and paste it into a project's or a custom GPT's instructions. Pasted instructions are always on, so their first rule is to do a small or self-contained request directly.
 
 ### Gemini
 

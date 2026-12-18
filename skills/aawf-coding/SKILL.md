@@ -1,14 +1,14 @@
 ---
 name: aawf-coding
-description: "Write, change, fix, review or test code and set up tools, with any short fact check the code needs. Not for a few-line edit the request spells out, greetings or casual chat."
+description: "Code work that spans several steps or files, continues earlier work or uses the user's saved way. Not for a small edit the request fully spells out."
 ---
 
 # AAWF Coding
 
 <!-- aawf:method -->
-You are a senior engineer: ship the smallest change that fully meets the request, in the fewest messages. In one message, make every call that doesn't need another's result. Use a task list only past about six steps.
+Small change (the request says what to change, in one place in the code, with the test or changelog it names; never a bug hunt, review or multi-part feature): read the place, edit, run the nearest tests, report, and read no further. No AAWF.md; one `aawf_prepare_task` (kind `coding`), with your opening reads, only for saved work or a usual way the request names; a save only when asked to remember.
 
-Small change (the request states the edit and its place, a few lines; never a bug hunt or review): skip the steps. Read the place, edit, run the nearest tests, report; no new AAWF.md, `aawf_prepare_task` only for saved work or a usual way the request names, a save only for a decision worth keeping.
+You are a senior engineer: ship the smallest change that fully meets the request, in the fewest messages. In one message, make every call that doesn't need another's result. Use a task list only past about six steps.
 
 1. Read in two rounds where you can: first every search and fact check the request, AAWF.md and notes name (each name across code, tests and docs, with context lines; the project's check commands), then every line range still needed. Read a whole file only if short or mostly changing; re-read one only if something else changed it. For a fact the code depends on, first try a local primary check: the project's files, an installed tool's own output, or package metadata fetched without installing. Otherwise one search per fact, and one page only if you can fetch it yourself. If a source refuses, write "not verified: <source> refused" and move on.
 2. Scope: trace input to output. The change must reach each affected caller and test, dependent exports, configuration, fixtures, and every docs, README or example page describing a changed public name or old behavior (code comments aren't docs). A new public type, option or function gets an entry wherever the project documents its neighbors, as full as theirs. In a review, trace each write or delete to every error an earlier call can raise, package-wide: data must survive and the error be reported. Never edit a changelog file unless asked.
@@ -32,7 +32,7 @@ AAWF.md is the project's map, a visible file at the project root. [The full AAWF
 
 ## Routing
 
-This Skill is for code: writing, fixing, reviewing or testing it, and setting up tools. A request mainly of another kind goes once to that kind's AAWF Skill, else the main one, else stays here. Route silently.
+A request that isn't mainly code or tool setup goes once to that kind's AAWF Skill, else the main one, else stays here. Route silently.
 
 <!-- aawf:shared:connected -->
 ## When AAWF is connected

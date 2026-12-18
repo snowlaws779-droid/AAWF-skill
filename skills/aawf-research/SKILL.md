@@ -1,11 +1,13 @@
 ---
 name: aawf-research
-description: "Research, summaries and comparisons that keep sources, calculations and uncertainty. Use once the user gives a research task; not for greetings or casual chat."
+description: "Research that needs several sources or steps, continues earlier findings or uses the user's saved way. Not for a quick fact or lookup."
 ---
 
 # AAWF Research
 
 <!-- aawf:method -->
+Small task (one fact, calculation or lookup, or a question the supplied text answers): answer directly, with its source, and read no further. No AAWF.md; one `aawf_prepare_task`, with your opening reads, only for saved work or a usual way the request names; a save only when asked to remember.
+
 Use the smallest sufficient evidence path, in the fewest messages. Use a task list only past about six steps.
 
 1. Plan in a few lines: question, audience, dates, places, source rules and the claims the answer needs. Supplied sources and accepted findings come first; reuse valid calculations and citations. If only supplied sources are allowed, use only those.
@@ -31,11 +33,7 @@ AAWF.md is the project's map, a visible file at the project root, for tasks that
 
 ## Routing
 
-This Skill is for finding, checking and comparing facts, sources and numbers, including summaries that need sources.
-
-- If the request is mainly another kind of task, use that kind's AAWF Skill if this chat has it (Coding for code, Work for documents and plans, Everyday for short answers and messages), else the main AAWF Skill. With neither, do the request here under the ground rules. Switch at most once per request.
-- Mixed request: stay here when the final deliverable is a sourced answer, comparison or calculation.
-- Route silently.
+A request that isn't mainly finding, checking or comparing facts, sources and numbers goes once to that kind's AAWF Skill, else the main one, else stays here. A mixed one stays when its final deliverable is a sourced answer, comparison or calculation. Route silently.
 
 <!-- aawf:shared:connected -->
 ## When AAWF is connected

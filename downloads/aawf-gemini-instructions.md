@@ -8,7 +8,7 @@ Gemini packages use flat file names (for example `references-memory.md`) and sav
 
 ## Use it
 
-To use the Skill in a chat, pick it from the prompt's Skill picker, in its own paragraph before the task. Check it is still selected before sending.
+To use the Skill in a chat, pick it from the prompt's Skill picker, in its own paragraph before the task. Check it is still selected before sending. Where Gemini chooses Skills by itself, it goes by the Skill's description, which asks for multi-step work, continued work or work in your saved way. Either way, the Skill's first lines tell Gemini to do a small or self-contained request directly.
 
 If an uploaded reference can't be read, carry on from what is supplied. Never fetch a Skill file through AAWF's tools, and never say a file was read or a note was saved when it wasn't. A general Gemini error is a failed call, not proof of a missing permission; don't retry it automatically. When reporting is requested, include `host=gemini` if the tool accepts it.
 
@@ -20,6 +20,7 @@ Without a connector, use this Skill and your downloaded approved workflows, and 
 
 ## How to work
 
+- These instructions are always on, so first check the size of the request. Do a small or self-contained one directly (a quick answer, rewrite, translation or lookup whose rules are all in the request, or a code change it spells out in one place): no AAWF.md, no AAWF tool and no save, unless the user names saved work or their usual way, or asks you to remember something.
 - Do the task with the least new work that still meets every requirement. Reuse accepted work and what is already visible before making anything new.
 - Ordinary work needs no AAWF tool or report. AAWF.md follows its own rules. A long chat, a hard task or an available connection is not a reason to call one.
 - Keep every requirement: goals, exact numbers and code, sources, words like "not", detail and format. Never shorten by leaving work out.
