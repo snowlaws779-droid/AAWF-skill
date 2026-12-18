@@ -344,7 +344,7 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn("can add it", note)
         self.assertIn("AAWF adds no line to `CLAUDE.md`, and setup must not write one.", note)
         self.assertIn("Delete either one.", note)
-        for number in ("about 550 tokens", "+28%, +20%", "+11%, +6%", "+19%, +11%"):
+        for number in ("about 550 tokens", "| 5 | +52% | +14% |", "| 2 | +20% | +4% |"):
             self.assertIn(number, note)
         for page in ("README.md", "SKILL_SETUP.md"):
             text = (ROOT / page).read_text(encoding="utf-8")
