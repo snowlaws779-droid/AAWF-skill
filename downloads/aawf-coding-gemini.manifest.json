@@ -3,7 +3,7 @@
   "skill_version": "0.8.1",
   "name": "aawf-coding",
   "assistant": "gemini",
-  "sha256": "e15051babbe58be8d08e361d436f067de209c0a50764ee03f06b8a02e475278a",
+  "sha256": "1e739ce10d70890903ba774e7cc12d030ee3ebda9864beade4383a4eda2c0509",
   "files": {
     "LICENSE.txt": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -14,20 +14,20 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "c69c5b7f50592d41470a2caff2437d72449689e8d2db57a0fd61e580ca74e11f",
-      "bytes": 9527
+      "sha256": "0368ca60e5634768d857f322d95b09f01642fb02c91f16050e651eb287a417b9",
+      "bytes": 9333
     },
     "references-aawf-md-template.md": {
       "sha256": "da67dfd4c6b34c9a47f4cef32d8f53f13099cc33c4998e82ddcf6792dcc766f6",
       "bytes": 1021
     },
     "references-aawf-md.md": {
-      "sha256": "2d2dc43a518b39ae4c67d071bc6447cddce7d457fc33934a15b42a3b77c2a5de",
-      "bytes": 6122
+      "sha256": "3a034c0421fdf8d8cc5c004edea66e6a386831790d4f0509d0e91d74a8c6c872",
+      "bytes": 6331
     },
     "references-connected-tools.md": {
-      "sha256": "103e4888f2313ccf8d8a307d753be55632a51b32daf9911ea63fd9eddfafccee",
-      "bytes": 2713
+      "sha256": "2ba796ae14541e1b1ca5c02276edd80847f8080c13811bcf020041e67ff58246",
+      "bytes": 3756
     },
     "references-gemini.md": {
       "sha256": "46f84ca51305cb282a854927b2a4d3069082cce13f919601e20d5e80b6e522b3",
@@ -38,16 +38,16 @@
       "bytes": 1854
     },
     "references-memory.md": {
-      "sha256": "9b3d02d00076b4c540051a33acadac1d4a4ef30e1393ff48a458326002d754a9",
-      "bytes": 5221
+      "sha256": "9c3de7e6479553952e114e97e17932599a087e771b96aefcb4fde84ce80643c0",
+      "bytes": 5394
     },
     "references-preparation.md": {
-      "sha256": "eb48092b9108aa60e1208e3790b73321b979e6c39c69a7aa3966b04f90a37463",
-      "bytes": 1823
+      "sha256": "ced08045b059d9af24472ab4d1625aa7ec86e5d5538c6762d353d8b7025e8b8c",
+      "bytes": 2927
     },
     "references-reporting.md": {
-      "sha256": "3cb82ab84559aacf79a38b181f8c1896bf994085c28de5cbd48a84fdb45447b1",
-      "bytes": 2593
+      "sha256": "825122728fda5ef1c3989993582eb28a0427dc461b7eb3b88d1f01de1209337e",
+      "bytes": 2663
     },
     "references-workflows.md": {
       "sha256": "e4d8f8e53c8b6eed3cb85321f1347c5b7ddb3a65d6278acba8ef239e286fda52",

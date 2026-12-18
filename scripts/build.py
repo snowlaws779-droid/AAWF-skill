@@ -4,8 +4,13 @@ Sources (edit these):
   skills/<name>/SKILL.md            each Skill's own text. Blocks between
                                     <!-- aawf:shared:X --> markers are filled from
                                     shared/sections/X.md; everything else is kept.
+                                    A body holds only what every session of its kind
+                                    needs: a section with a full and a short form
+                                    (aawf-md, aawf-md-short) keeps the rest in a
+                                    reference file that the short form points to.
   skills/<name>/agents/openai.yaml  host metadata
   shared/*.md                       the one copy of the shared reference files
+                                    (features.md goes to the main Skill only)
   hosts/*.md                        ChatGPT and Gemini notes
   workflows/index.json, LICENSE, NOTICE
 
@@ -29,7 +34,13 @@ FIELDS = ("coding", "research", "work", "everyday")
 SKILLS = ("aawf", *(f"aawf-{field}" for field in FIELDS))
 SHARED = ("aawf-md.md", "aawf-md-template.md", "memory.md", "workflows.md",
           "preparation.md", "connected-tools.md", "reporting.md", "learning.md")
+MAIN_ONLY = ("features.md",)  # links to the main Skill's guides
 SOURCE_NAMES = ("SKILL.md", "agents/openai.yaml")
+# The most a built SKILL.md may weigh, in bytes. A body is paid for in every session
+# (measured in round 12: as a cache write), a reference only in the session that opens it,
+# so text for a situation most sessions don't meet belongs in references/.
+BODY_CAPS = {"aawf": 6500, "aawf-coding": 9300, "aawf-research": 6750,
+             "aawf-work": 7500, "aawf-everyday": 3800}
 DOWNLOADS = "website/public/downloads"
 
 
@@ -78,8 +89,13 @@ def skill_files(root: Path = ROOT) -> dict[str, dict[str, bytes]]:
     for name in SKILLS:
         files = dict(common)
         files["SKILL.md"] = sync_sections(read_source(root / f"skills/{name}/SKILL.md"), root).encode()
+        if len(files["SKILL.md"]) > BODY_CAPS[name]:
+            raise ValueError(f"{name}/SKILL.md is {len(files['SKILL.md'])} bytes, over its cap of "
+                             f"{BODY_CAPS[name]}: move rare-case text to a reference file")
         files["agents/openai.yaml"] = read_source(root / f"skills/{name}/agents/openai.yaml").encode()
         if name == "aawf":
+            files.update({f"references/{extra}": read_source(root / "shared" / extra).encode()
+                          for extra in MAIN_ONLY})
             files.update({f"guides/{field}.md": field_guide(field, root).encode() for field in FIELDS})
         skills[name] = files
     return skills

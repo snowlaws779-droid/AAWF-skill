@@ -1,5 +1,20 @@
 # Connected tools
 
+Read this once, when AAWF tools are connected and the task needs more than the Skill's one opening `aawf_prepare_task` call and one save. Then open only the file that matches:
+
+| Situation | Read |
+| --- | --- |
+| The user's usual way isn't found, or `aawf_prepare_task` needs more than the Skill says to send | [preparation](preparation.md) |
+| Recalling or saving a note, a note by address, which project to name | [memory](memory.md) |
+| A saved workflow: using, fetching, its limits | [workflows](workflows.md) |
+| The user or an approved workflow asks for a report or a savings estimate | [reporting](reporting.md) |
+| The user turned on improvement reports | [learning](learning.md) |
+| Another AAWF tool, archive, history or restore | the rest of this file |
+
+A refused opening call: if `aawf_prepare_task` doesn't accept `memory` or `project`, make one `aawf_recall_context` call with the same project and query instead, and keep the workflow part of the answer.
+
+## Other tools
+
 Some AAWF tools are not listed directly. Run one with `aawf_use_tool(name, arguments)`, only when the task needs it. If unsure of the inputs, send the name alone and the exact inputs come back. Bad inputs also return them. IDs are UUIDs (use the `project_id` a save or recall result returned; never guess one), versions are 32 hex characters, and `?` marks an optional input.
 
 - `aawf_get_context_bundle(project_id, documents:[{document_id, known_version_id|null}] 1-4)`: several notes at once

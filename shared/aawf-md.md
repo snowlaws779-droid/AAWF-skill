@@ -17,8 +17,8 @@ Create AAWF.md in the same message as your first file change (never in a message
 
 1. Run one names-only listing, at most two levels deep, skipping ignored and vendored folders such as `.git`, `node_modules` and `dist`.
 2. Write the map from that listing and the files the task made you read. Never open a file only for the map: not config, release notes or tooling files the task doesn't need.
-3. Use the [template](aawf-md-template.md)'s layout and no sections of your own. Fill rows only for files you opened; give other parts just a path and purpose, marked `unverified`, or leave them out.
-4. Write the `AAWF memory project:` line in the same write, from the `project_id` that `aawf_prepare_task` returned. If you have no ID yet, leave the line out.
+3. Use the [template](aawf-md-template.md)'s layout and no sections of your own: `# AAWF.md`; `Last updated: date · commit`; `AAWF memory project: <id>`; `## The project`; `## Map`; `## Where to change things`; `## Decisions made`; `## Checkpoint`. Fill rows only for files you opened; give other parts just a path and purpose, marked `unverified`, or leave them out.
+4. Write the `AAWF memory project:` line in the same write: the ID line takes the `project_id` that `aawf_prepare_task` returned. If you have no ID yet, leave the line out and add it in a later edit.
 
 ## Rule 3: how to write each entry
 
