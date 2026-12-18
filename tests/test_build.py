@@ -314,6 +314,45 @@ class BuildTests(unittest.TestCase):
         self.assertIn((ROOT / "shared/sections/aawf-md.md").read_text(encoding="utf-8").strip(), coding)
         self.assertIn("`## Map` table (Part, File, What it does, Key names, Its tests, Checked", coding)
 
+    def test_round_14_a_small_code_change_runs_lean_and_a_review_traces_errors(self):
+        # Round 14 (18 Dec), measured on series L2 (Opus 5.5 high). The Coding Skill saved 24 to
+        # 45% on a feature, a bug fix and a review, but two few-line changes to a command line
+        # tool cost 47% more than plain: the Skill body, a new AAWF.md (about 550 output tokens),
+        # its update and a handoff note in each session. So a change the request spells out
+        # loads no Skill in Claude Code, and inside the Skill it skips the steps, the new map
+        # and the note. The saved checklist the request names is still fetched, as kind coding.
+        skills = build.skill_files(ROOT)
+        coding = skills["aawf-coding"]["SKILL.md"].decode()
+        method = coding.split("<!-- aawf:method -->\n", 1)[1].split("\n<!-- /aawf:method -->", 1)[0]
+        small = method.split("\n\n")[1]
+        self.assertTrue(small.startswith("Small change (the request states the edit and its place, a few lines; "
+                                         "never a bug hunt or review): skip the steps."), small[:120])
+        self.assertIn("Read the place, edit, run the nearest tests, report", small)
+        self.assertIn("no new AAWF.md", small)
+        self.assertIn("`aawf_prepare_task` only for saved work or a usual way the request names", small)
+        self.assertIn("a save only for a decision worth keeping", small)
+        self.assertLessEqual(len(small.encode()), 340)
+        self.assertNotIn("small or large", coding)
+        self.assertIn("Not for a few-line edit the request spells out", coding.split("---")[1])
+        self.assertEqual(skills["aawf"]["guides/coding.md"].decode(), f"# Coding\n\n{method}\n")
+        self.assertIn("neither does a small change (a few lines the request spells out)",
+                      skills["aawf-coding"]["references/aawf-md.md"].decode())
+        line = (ROOT / "hosts/claude-code.md").read_text(encoding="utf-8").split("```\n")[1]
+        self.assertIn("Make a small code change the same way (the request states the edit and its place, a few "
+                      "lines; never a bug hunt or review): read the place, edit, run the nearest tests, report.", line)
+        # A coding workflow is not matched for an everyday task, so the lookup names its kind.
+        self.assertIn("names the user's usual way or earlier work (kind coding for a code change)", line)
+        # The same series: the review in round 13 moved the write after the formatting but looked
+        # for what formatting can raise in two files, not the package, so the error went unreported.
+        self.assertIn("In a review, trace each write or delete to every error an earlier call can raise, "
+                      "package-wide: data must survive and the error be reported.", method)
+        # What made room: wording and rules the ground rules already hold; the earners stay.
+        for kept in ("Read in two rounds where you can", "Decide once, after the last read", "Check in one quiet call",
+                     "never stash, reset or check out other states", "at most 100 words",
+                     "Never edit a changelog file unless asked.", "(code comments aren't docs)"):
+            self.assertIn(kept, method)
+        self.assertLessEqual(len(skills["aawf-coding"]["SKILL.md"]), 9300)
+
     def test_round_13_a_fresh_chat_checks_saved_preferences_once_wherever_it_starts(self):
         # Round 13, from series M2: session 2 of the release-notes family asked for a "quick
         # summary ..., this one is for my manager" in a fresh chat, without the word "usual".

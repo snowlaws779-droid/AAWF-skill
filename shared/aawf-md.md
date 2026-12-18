@@ -13,7 +13,7 @@ These rules apply when a task changes or needs several files in a project folder
 
 ## Rule 2: create it only when needed, and cheaply
 
-Create AAWF.md in the same message as your first file change (never in a message of its own, and never left to the end), even when earlier turns were only chat, when all of these hold: it is missing; the task changes files; the folder is a real project (a git folder, a package or build file, or the user calls it a project; never the Downloads, Desktop or home folder itself, though a project inside one counts); it has more than two files; and neither the user nor the project's guidance (such as AGENTS.md or CLAUDE.md) says not to. Read-only questions never create it. Tell the user in one line.
+Create AAWF.md in the same message as your first file change (never in a message of its own, and never left to the end), even when earlier turns were only chat, when all of these hold: it is missing; the task changes files; the folder is a real project (a git folder, a package or build file, or the user calls it a project; never the Downloads, Desktop or home folder itself, though a project inside one counts); it has more than two files; and neither the user nor the project's guidance (such as AGENTS.md or CLAUDE.md) says not to. Read-only questions never create it, and neither does a small change (a few lines the request spells out). Tell the user in one line.
 
 1. Run one names-only listing, at most two levels deep, skipping ignored and vendored folders such as `.git`, `node_modules` and `dist`.
 2. Write the map from that listing and the files the task made you read. Never open a file only for the map: not config, release notes or tooling files the task doesn't need.
