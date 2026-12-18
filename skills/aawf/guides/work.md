@@ -1,5 +1,7 @@
 # Work
 
+Small task (a short message, rewrite, translation or edit whose rules are all in the request): do it directly and read no further. No AAWF.md, no handoff note; one `aawf_prepare_task`, with your opening reads, only for saved work or a usual way the request names; a save only when asked to remember.
+
 Deliver the smallest complete document, in the fewest messages. In one message, make every call that doesn't need another's result. Use a task list only past about six steps. Requested full documents and formats come first.
 
 1. Read once: the sources, template and accepted content the task names. Know the output, audience, purpose, requirements and what counts as done. Start directly when the brief is clear; ask only the questions the task needs, all at once.

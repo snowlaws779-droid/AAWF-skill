@@ -5,7 +5,7 @@ Read this once, when AAWF tools are connected and the task needs more than the S
 | Situation | Read |
 | --- | --- |
 | The user's usual way isn't found, or `aawf_prepare_task` needs more than the Skill says to send | [preparation](preparation.md) |
-| Recalling or saving a note, a note by address, which project to name | [memory](memory.md) |
+| Recalling or saving a note, a note by address, a note the answer left out, which project to name | [memory](memory.md) |
 | A saved workflow: using, fetching, its limits | [workflows](workflows.md) |
 | The user or an approved workflow asks for a report or a savings estimate | [reporting](reporting.md) |
 | The user turned on improvement reports | [learning](learning.md) |

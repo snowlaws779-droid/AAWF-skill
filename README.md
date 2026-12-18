@@ -30,19 +30,21 @@ What each app needs first is in [Set up in the Claude, ChatGPT or Gemini app](SK
 
 Each Skill works alone. Installing all five is fine.
 
+You don't have to call a Skill. Your assistant reads each Skill's short description and loads one by itself when a task spans several steps or files, continues earlier work or refers to your usual way of doing things. It answers greetings, self-contained quick asks and small edits you spell out directly, without AAWF. You can still ask for a Skill by name. Nothing here depends on one app: it uses only the description and the Skill's own first lines, which every app that supports Skills reads.
+
 | Skill | Use it for | Folder | ZIP | Gemini ZIP |
 | --- | --- | --- | --- | --- |
-| `aawf` | Any task. Also holds the four field methods as guides. | [aawf](skills/aawf/) | [ZIP](downloads/aawf-skill.zip) | [ZIP](downloads/aawf-gemini.zip) |
+| `aawf` | Any multi-step task, when the Skill for its kind isn't installed. Also holds the four field methods as guides. | [aawf](skills/aawf/) | [ZIP](downloads/aawf-skill.zip) | [ZIP](downloads/aawf-gemini.zip) |
 | `aawf-coding` | Building, fixing and reviewing code | [aawf-coding](skills/aawf-coding/) | [ZIP](downloads/aawf-coding.zip) | [ZIP](downloads/aawf-coding-gemini.zip) |
 | `aawf-research` | Research, sources and comparisons | [aawf-research](skills/aawf-research/) | [ZIP](downloads/aawf-research.zip) | [ZIP](downloads/aawf-research-gemini.zip) |
 | `aawf-work` | Documents, plans and professional writing | [aawf-work](skills/aawf-work/) | [ZIP](downloads/aawf-work.zip) | [ZIP](downloads/aawf-work-gemini.zip) |
-| `aawf-everyday` | Short questions, messages and summaries | [aawf-everyday](skills/aawf-everyday/) | [ZIP](downloads/aawf-everyday.zip) | [ZIP](downloads/aawf-everyday-gemini.zip) |
+| `aawf-everyday` | Short messages, rewrites, summaries and sums done your usual way or "same as last time" | [aawf-everyday](skills/aawf-everyday/) | [ZIP](downloads/aawf-everyday.zip) | [ZIP](downloads/aawf-everyday-gemini.zip) |
 
-A text-only assistant can use the [ChatGPT instructions](downloads/aawf-chatgpt-instructions.md) or the [Gemini instructions](downloads/aawf-gemini-instructions.md) instead.
+A text-only assistant can use the [ChatGPT instructions](downloads/aawf-chatgpt-instructions.md) or the [Gemini instructions](downloads/aawf-gemini-instructions.md) instead. Pasted instructions are always on, so they carry the same rule: a small or self-contained request is done directly.
 
 ## What it does
 
-- **Task and workflow selection.** Main handles ordinary tasks directly and can use a field guide or an approved workflow when the task calls for it.
+- **Task and workflow selection.** A small or self-contained request is done directly. For larger work, Main uses a field guide or an approved workflow when the task calls for it.
 - **Context filtering.** An optional helper can prepare supplied material when counted future benefit covers the work. Required text and source associations are preserved.
 - **Execution and verification.** The assistant reuses suitable work and checks the affected requirements. For ongoing projects it keeps [AAWF.md](skills/aawf/references/aawf-md-template.md), a visible map at the top of the project folder that it reads first and updates at the end.
 - **Shared task memory.** With an authorized connection, an assistant can save or recall a project checkpoint across participating hosts.

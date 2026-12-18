@@ -1,11 +1,29 @@
 # Claude Code
 
-Claude Code picks a Skill from its description, and on a short follow-up it can skip the Skill altogether. To make sure the AAWF method is used as soon as the user gives multi-step work (and not on a greeting or a short request), setup adds one line to the user's own `~/.claude/CLAUDE.md` (create the file if it doesn't exist; never change a project's CLAUDE.md):
+The AAWF Skills are model-invoked: Claude Code, like the Claude, ChatGPT and Gemini apps, reads each Skill's description and loads the one that fits the task by itself. The user can still ask for one by name, for example `/aawf-coding`.
 
-```
-When a message gives you multi-step work, load the one AAWF Skill for its kind in your first message, without asking, together with your opening reads (AAWF.md first) and, if AAWF tools are connected, one ToolSearch for aawf_prepare_task and aawf_save_material: aawf-coding for code, aawf-research for facts and sources, aawf-work for documents and plans; if that Skill isn't installed, aawf. Never load two for one request. Answer a short request (a quick answer, message, rewrite, translation or summary) directly, with no Skill and no AAWF.md. Make a small code change the same way (the request states the edit and its place, a few lines; never a bug hunt or review): read the place, edit, run the nearest tests, report. If AAWF tools are connected, once in a fresh chat, with your first reads, call aawf_prepare_task (their sentence as task.description, kind everyday, explicit_preparation true, memory with a query and the folder name as project) when a short request names the user's usual way or earlier work (kind coding for a code change), or asks for something written for them or their reader (a message, summary or note) whose format, sign-off or reader rules it doesn't spell out: saved preferences apply without the word "usual". Make no call for a self-contained ask (a calculation, conversion, translation or lookup, or a fix or rewrite whose rules are all in the message), or when the AAWF server instructions already show their saved rules. Save with aawf_save_material when asked to remember something. A greeting, casual chat or a message that only says work is coming needs none.
-```
+AAWF adds no line to `CLAUDE.md`, and setup must not write one. The Skills work by description alone, as in the apps.
 
-The Skill loads alongside the first reads instead of taking a round trip of its own. A short request loads no Skill: measured on short everyday requests, loading one added about half to the cost for no reliable gain. A small code change loads none either: measured in series L2 on two few-line changes to a command line tool, the Skill, a new AAWF.md and a handoff note added about half to the cost, while the same Skill saved 24 to 45% on a feature, a bug fix and a review. Its saved checklist still comes back through the one `aawf_prepare_task` call, with kind `coding`, because a coding workflow is not matched for an everyday task. `aawf-everyday` remains for apps without this line, and as the Everyday guide of `aawf`. A fresh chat checks the saved preferences once even when the user doesn't say "usual": measured in round 12, a line that waited for that word answered "quick summary, this one is for my manager" without the saved format or the manager rule. The line is about 300 tokens per session. Remove it to switch the behaviour off.
+## Delete the old line
 
-Older versions of this line said "before your first other tool call", loaded `aawf-everyday` for short requests, used an AAWF tool "only if it names the user's usual way or earlier work", or had no sentence about a small code change. Replace them with the line above.
+Older versions of setup added a line to `~/.claude/CLAUDE.md`: a long one that began "When a message gives you multi-step work, load the one AAWF Skill for its kind in your first message", or the short optional one from round 15 that began "AAWF Skills: when I give multi-step work". Delete either one.
+
+Why: text in CLAUDE.md is paid for in every session, whether AAWF is used or not. The long line was about 550 tokens. Measured on Claude Code with Opus 5.5 high (18 Dec, series R2 to R4, arms started together, cost against plain Claude, which got the saved workflows and notes pasted into its prompt; "Model-invoked" is these Skills with no line, on the AAWF server with the matching instructions):
+
+| Family | Sets | Long line (before) | Model-invoked |
+| --- | --- | --- | --- |
+| Small code change naming "my usual release checklist" | 5 | +52% | +14% |
+| Self-contained quick asks (two families) | 2 | +20% | +4% |
+| Everyday messages ("my usual sign-off", "same as last time") | 2 | +32% | +24% |
+| Quick summary in "my usual format", for a manager | 2 | +36% | +42% |
+| Work briefing with a saved workflow | 1 | +4% | -16% |
+| Bug fix | 2 | -5% | -2% |
+| Review and fix | 1 | -38% | -41% |
+
+Hidden tests and checks passed at least as often as before, and the small change still followed the whole saved checklist (code, test, changelog, man page) without writing AAWF.md. A blind Sonnet judge scored the three non-coding families 39.5 of 48 model-invoked, 39 before and 36 plain. Few sets per family, so single numbers are noisy.
+
+What the lines used to say now lives where it is paid for only when used:
+
+- Each Skill's description says when to load it and when not to: not for a self-contained ask, and not for a small code change the request spells out, even one that names a saved checklist.
+- `aawf-everyday`'s description is the trigger for a short message, rewrite, summary or calculation that refers to the user's usual way, saved preferences or an earlier chat. Without it, one session made six recall calls instead of one `aawf_prepare_task`.
+- The first lines of each Skill say to do a small task directly: no AAWF.md, no handoff note, and one `aawf_prepare_task` only when the request names saved work or a usual way. The handoff note is for multi-step work.

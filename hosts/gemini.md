@@ -8,7 +8,7 @@ Gemini packages use flat file names (for example `references-memory.md`) and sav
 
 ## Use it
 
-To use the Skill in a chat, pick it from the prompt's Skill picker, in its own paragraph before the task. Check it is still selected before sending.
+To use the Skill in a chat, pick it from the prompt's Skill picker, in its own paragraph before the task. Check it is still selected before sending. Where Gemini chooses Skills by itself, it goes by the Skill's description, which asks for multi-step work, continued work or work that refers to your usual way. Either way, the Skill's first lines tell Gemini to do a small or self-contained request directly.
 
 If an uploaded reference can't be read, carry on from what is supplied. Never fetch a Skill file through AAWF's tools, and never say a file was read or a note was saved when it wasn't. A general Gemini error is a failed call, not proof of a missing permission; don't retry it automatically. When reporting is requested, include `host=gemini` if the tool accepts it.
 
