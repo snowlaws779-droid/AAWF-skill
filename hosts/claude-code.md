@@ -8,17 +8,19 @@ AAWF adds no line to `CLAUDE.md`, and setup must not write one. The Skills work 
 
 Older versions of setup added a line to `~/.claude/CLAUDE.md`: a long one that began "When a message gives you multi-step work, load the one AAWF Skill for its kind in your first message", or the short optional one from round 15 that began "AAWF Skills: when I give multi-step work". Delete either one.
 
-Why: text in CLAUDE.md is paid for in every session, whether AAWF is used or not. The long line was about 550 tokens. Measured on Claude Code with Opus 5.5 high (18 Dec, one set per family, cost against plain Claude, which got the saved workflows and notes pasted into its prompt):
+Why: text in CLAUDE.md is paid for in every session, whether AAWF is used or not. The long line was about 550 tokens. Measured on Claude Code with Opus 5.5 high (18 Dec, series R2 to R4, arms started together, cost against plain Claude, which got the saved workflows and notes pasted into its prompt; "Model-invoked" is these Skills with no line, on the AAWF server with the matching instructions):
 
-| Family | Long line | No line | Short line |
+| Family | Sets | Long line (before) | Model-invoked |
 | --- | --- | --- | --- |
-| Self-contained quick asks (two families) | +28%, +20% | +11%, +6% | +19%, +11% |
-| Small code change naming "my usual release checklist" | +44% | +40% | +39% |
-| Everyday messages ("my usual sign-off", "same as last time") | +30% | +33% | +28% |
-| Quick summary in "my usual format", for a manager | +25% | +43% | +31% |
-| Review and fix | -21% | -23% | -12% |
+| Small code change naming "my usual release checklist" | 5 | +52% | +14% |
+| Self-contained quick asks (two families) | 2 | +20% | +4% |
+| Everyday messages ("my usual sign-off", "same as last time") | 2 | +32% | +24% |
+| Quick summary in "my usual format", for a manager | 2 | +36% | +42% |
+| Work briefing with a saved workflow | 1 | +4% | -16% |
+| Bug fix | 2 | -5% | -2% |
+| Review and fix | 1 | -38% | -41% |
 
-Quality was about equal in every arm. One set each, so a single number is noisy; the clear result is that quick asks cost least with no line, and no family needs one.
+Hidden tests and checks passed at least as often as before, and the small change still followed the whole saved checklist (code, test, changelog, man page) without writing AAWF.md. A blind Sonnet judge scored the three non-coding families 39.5 of 48 model-invoked, 39 before and 36 plain. Few sets per family, so single numbers are noisy.
 
 What the lines used to say now lives where it is paid for only when used:
 
