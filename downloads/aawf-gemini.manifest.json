@@ -3,7 +3,7 @@
   "skill_version": "0.8.1",
   "name": "aawf",
   "assistant": "gemini",
-  "sha256": "98b0a35088389ac4993048295ac4abb6762736c42e74f5e4901cddec932ab499",
+  "sha256": "0e8a591c201bb5cd9b5998a12f0d2412729cfb687ae2e839c379239411ded3ef",
   "files": {
     "LICENSE.txt": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -14,8 +14,8 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "56eba8c979e8a6997d3a18423aae122cb3549df4582102ef2d432be16d6f1be5",
-      "bytes": 6541
+      "sha256": "847dbde69304e7d93278e7bd3e04ed7f8f0e2848d5a504a3c9bd7c5988969af6",
+      "bytes": 6740
     },
     "guides-coding.md": {
       "sha256": "fa3cf1cf86e2c49c3f911e7dcbdde8473b9f792118d5766ab0f32b300e7173e4",
@@ -42,12 +42,12 @@
       "bytes": 6416
     },
     "references-connected-tools.md": {
-      "sha256": "9f988c99bf079c7b5dd62135378a4d1a1012b9cfd73671c95fae4c85068a1b7f",
-      "bytes": 3784
+      "sha256": "948093cfc41941aa1f06dd27eeedf51192904af461a224efc0565faf2e7a30b7",
+      "bytes": 4109
     },
     "references-features.md": {
-      "sha256": "20054d04805055a2b8515d2cdaac095aff9eb3aeb5b0dbfb7f7122abcc09f43e",
-      "bytes": 1300
+      "sha256": "4b5d1251264c4d20f5a03ccc72bd8be13945605157b235d17a8588551a00fa7d",
+      "bytes": 1333
     },
     "references-gemini.md": {
       "sha256": "a6544d36e130cda7468394bff19933ea045577ecb7331d882b2902d6cf458c0b",
@@ -66,12 +66,12 @@
       "bytes": 3036
     },
     "references-reporting.md": {
-      "sha256": "825122728fda5ef1c3989993582eb28a0427dc461b7eb3b88d1f01de1209337e",
-      "bytes": 2663
+      "sha256": "d8ab52ad6c110779d19b7716ea36c6b680e3d26ff91783cc808498ef5839828d",
+      "bytes": 4227
     },
     "references-workflows.md": {
-      "sha256": "e4d8f8e53c8b6eed3cb85321f1347c5b7ddb3a65d6278acba8ef239e286fda52",
-      "bytes": 1858
+      "sha256": "aeb5eb6724d136833f183f37e75e4ccb16db266b9d57899ba1bdb1df9ef3bf29",
+      "bytes": 2212
     },
     "workflows-index.txt": {
       "sha256": "6321fd402c1dcbdcb8179e9f658b646db8c438d19b444ffa538202cfbc229ba8",

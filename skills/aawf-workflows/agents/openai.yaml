@@ -1,0 +1,6 @@
+interface:
+  display_name: "AAWF Workflows"
+  short_description: "List saved workflows and AAWF's suggestions"
+  default_prompt: "Use $aawf-workflows to list my AAWF workflows and suggestions."
+policy:
+  allow_implicit_invocation: true
