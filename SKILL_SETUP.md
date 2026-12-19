@@ -10,7 +10,7 @@ Without an account, your assistant follows AAWF's method and writes an AAWF.md m
 
 ## The Skills
 
-A Skill is a small folder of instructions your assistant reads when a task needs it. AAWF has five. Each one works alone.
+A Skill is a small folder of instructions your assistant reads when a task needs it. AAWF has seven. Each one works alone.
 
 You don't have to call a Skill. Your assistant loads one by itself, from its short description, when a task spans several steps or files, continues earlier work or refers to your usual way of doing things. It answers greetings, self-contained quick asks and small edits you spell out directly, without AAWF. You can still ask for a Skill by name.
 
@@ -21,8 +21,10 @@ You don't have to call a Skill. Your assistant loads one by itself, from its sho
 | `aawf-research` | Research, sources and comparisons |
 | `aawf-work` | Documents, plans and professional writing |
 | `aawf-everyday` | Short messages, rewrites, summaries and sums done your usual way or "same as last time" |
+| `aawf-create-workflow` | Saving your way of doing a task as a workflow draft, or changing a saved workflow. The draft does nothing until you turn it on, on the AAWF website's Workflows page. |
+| `aawf-workflows` | Listing your saved workflows and AAWF's suggestions |
 
-Every Skill explains AAWF.md: a map of your project that your assistant writes, reads first and keeps up to date. It is a normal, visible file at the top of your project folder. Only the Skills themselves live in a hidden folder, managed by the app that installs them.
+The last two need a connected AAWF account. The first five explain AAWF.md: a map of your project that your assistant writes, reads first and keeps up to date. It is a normal, visible file at the top of your project folder. Only the Skills themselves live in a hidden folder, managed by the app that installs them.
 
 ## Set up with your agent
 
@@ -52,10 +54,10 @@ Follow these steps exactly. Change nothing outside the Skills folder chosen in s
    | Another agent that reads Agent Skills | its own user Skills folder, from its documentation. If you can't tell, ask the user. |
 
    If the user asked for one project only, use that project's folder instead: `.claude/skills/` for Claude Code, `.agents/skills/` for Codex or Antigravity, or `.gemini/skills/` for Gemini CLI, at the project root.
-3. If the Skills folder already has a folder named `aawf`, `aawf-coding`, `aawf-research`, `aawf-work` or `aawf-everyday`, it is an older AAWF. Move each one into a backup folder next to the Skills folder (not inside it), named `aawf-skills-backup-YYYY-MM-DD` with today's date.
-4. Copy the five folders `skills/aawf`, `skills/aawf-coding`, `skills/aawf-research`, `skills/aawf-work` and `skills/aawf-everyday` into the Skills folder, each one whole.
-5. Check that each of the five has `SKILL.md` at its top and that the `name:` in it matches the folder name.
-6. Tell the user, in a few lines: the folder you installed to, the five Skills, any backup you made, and that a new session loads them. Connecting an AAWF account, for saved workflows, memory and savings, is optional and done on the AAWF website under **Workflows**, then **Use AAWF in your assistant**.
+3. If the Skills folder already has a folder named `aawf`, `aawf-coding`, `aawf-research`, `aawf-work`, `aawf-everyday`, `aawf-create-workflow`, `aawf-workflows` or `aawf-workflow`, it is an older AAWF. Move each one into a backup folder next to the Skills folder (not inside it), named `aawf-skills-backup-YYYY-MM-DD` with today's date.
+4. Copy the seven folders `skills/aawf`, `skills/aawf-coding`, `skills/aawf-research`, `skills/aawf-work`, `skills/aawf-everyday`, `skills/aawf-create-workflow` and `skills/aawf-workflows` into the Skills folder, each one whole.
+5. Check that each of the seven has `SKILL.md` at its top and that the `name:` in it matches the folder name.
+6. Tell the user, in a few lines: the folder you installed to, the seven Skills, any backup you made, and that a new session loads them. Connecting an AAWF account, for saved workflows, memory and savings, is optional and done on the AAWF website under **Workflows**, then **Use AAWF in your assistant**.
 
 Don't create AAWF.md, commit or push anything, or ask for or use a password or key during setup.
 
@@ -117,6 +119,6 @@ Gemini Skills need an account aged 18 or over. Connecting AAWF to Gemini is a se
 
 ## Notes
 
-- Use one copy of each Skill. Installing all five is fine; they don't need each other.
+- Use one copy of each Skill. Installing all seven is fine; they don't need each other.
 - The downloads contain no keys or passwords.
 - Menus change often. These steps were checked against each app's help pages on 6 December 2026, and the agents' Skills folders against the Codex, Antigravity and Gemini CLI documentation on 10 December 2026.

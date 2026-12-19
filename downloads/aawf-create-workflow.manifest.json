@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "skill_version": "0.8.1",
+  "name": "aawf-create-workflow",
+  "sha256": "35cc674aeaebb706e764d3eebea0a3a1542b96158f4c04c0716c4ca15a6d8f25",
+  "files": {
+    "LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "NOTICE": {
+      "sha256": "e37b27840c00ebb6b6b1af9482efb4f85ce178bb93b3fcd624d990e328b64ff6",
+      "bytes": 1468
+    },
+    "SKILL.md": {
+      "sha256": "716349830c7017c646f7d0c959a7e977e5e7a9b13b57249d3de9a846af94a399",
+      "bytes": 3603
+    },
+    "agents/openai.yaml": {
+      "sha256": "5bfec1ecd653d6580e8c72934c0bdf2b01f14f8d4b1f1c3d3cea659f6f4bff1e",
+      "bytes": 243
+    }
+  }
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "AAWF Create Workflow"
+  short_description: "Save a way of working as a workflow draft"
+  default_prompt: "Use $aawf-create-workflow to save this as an AAWF workflow draft."
+policy:
+  allow_implicit_invocation: true

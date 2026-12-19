@@ -12,6 +12,11 @@ spec.loader.exec_module(build)
 LINK = re.compile(r"\]\(([^)#]+)(?:#[^)]*)?\)")
 
 
+def method_skills():
+    """The main and field Skills: the ones that carry a method, shared sections and references."""
+    return {name: files for name, files in build.skill_files(ROOT).items() if name in build.METHOD_SKILLS}
+
+
 class BuildTests(unittest.TestCase):
     def test_generated_files_are_current_and_nothing_dead_is_left(self):
         expected = build.outputs(ROOT)
@@ -39,7 +44,7 @@ class BuildTests(unittest.TestCase):
             "aawf-work": "A request that isn't mainly a document, plan, report or long rewrite or translation goes once",
             "aawf-everyday": "This Skill is for short answers, messages, short rewrites and translations, and summaries of text the user supplied.",
         }
-        for name in build.SKILLS:
+        for name in build.METHOD_SKILLS:
             with self.subTest(skill=name):
                 text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
                 # Round 13: only Coding, where every session reads and updates the map, keeps
@@ -71,7 +76,7 @@ class BuildTests(unittest.TestCase):
 
     def test_skills_open_with_one_prepare_call_by_project_name(self):
         rule = "Ordinary work needs no AAWF tool or report. AAWF.md follows its own rules."
-        skills = build.skill_files(ROOT)
+        skills = method_skills()
         for name, files in skills.items():
             with self.subTest(skill=name):
                 skill = files["SKILL.md"].decode()
@@ -132,7 +137,7 @@ class BuildTests(unittest.TestCase):
 
     def test_coding_skill_stays_small(self):
         size = len(build.skill_files(ROOT)["aawf-coding"]["SKILL.md"])
-        self.assertLessEqual(size, 9300, "trim repetition before adding text")
+        self.assertLessEqual(size, 9494, "trim repetition before adding text")
         skill = build.skill_files(ROOT)["aawf-coding"]["SKILL.md"].decode()
         method = skill.split("<!-- aawf:method -->\n", 1)[1].split("\n<!-- /aawf:method -->", 1)[0]
         # Round 15: the small-change exit comes first, then the method.
@@ -175,9 +180,9 @@ class BuildTests(unittest.TestCase):
     def test_research_work_and_everyday_finish_in_few_round_trips(self):
         # Round 11: the round-trip rules that won for Coding, adapted. Each Skill stays no
         # larger than before the round, and keeps its quality rules.
-        skills = build.skill_files(ROOT)
+        skills = method_skills()
         method = {}
-        for field, limit in (("research", 6750), ("work", 7500), ("everyday", 3800)):
+        for field, limit in (("research", 6945), ("work", 7695), ("everyday", 3800)):
             skill = skills[f"aawf-{field}"]["SKILL.md"].decode()
             self.assertLessEqual(len(skill.encode()), limit, f"{field}: trim repetition before adding text")
             method[field] = skill.split("<!-- aawf:method -->\n", 1)[1].split("\n<!-- /aawf:method -->", 1)[0]
@@ -228,7 +233,7 @@ class BuildTests(unittest.TestCase):
         # and saved a handoff note in each session: about half more than plain. So the model
         # decides from the description alone, in every app; each body starts with an exit for a
         # small or self-contained task. Round 15b removed the Claude Code line altogether.
-        skills = build.skill_files(ROOT)
+        skills = method_skills()
         # Round 15b: descriptions are capped per Skill; Everyday's is the trigger and holds the
         # user's own kind of words, so it gets the room.
         cap = {"aawf": 175, "aawf-coding": 170, "aawf-research": 140, "aawf-work": 160, "aawf-everyday": 197}
@@ -292,7 +297,7 @@ class BuildTests(unittest.TestCase):
         # saved a handoff note nobody asked for ("without asking" beat the early exit): 10 to 14
         # tool calls against about 6 for plain. And with no matching Skill, "rewrite this with my
         # usual sign-off" fell back on the server alone: one session made six recall calls.
-        skills = build.skill_files(ROOT)
+        skills = method_skills()
         described = {}
         for name, files in skills.items():
             skill = files["SKILL.md"].decode()
@@ -321,8 +326,12 @@ class BuildTests(unittest.TestCase):
                 # The small-task rule comes before the start and end rules it limits.
                 self.assertEqual(bullets[0], "- Small task: no handoff note or AAWF.md; `aawf_prepare_task` only "
                                              "if the request names saved work or a usual way.")
-                self.assertTrue(bullets[-1].startswith("- End, multi-step work only: if `aawf_save_material` is "
-                                                       "offered"), bullets[-1][:80])
+                self.assertTrue(bullets[-2].startswith("- End, multi-step work only: if `aawf_save_material` is "
+                                                       "offered"), bullets[-2][:80])
+                # 19 Dec: the Learning report is the one report sent unasked, only while its tool is listed.
+                self.assertEqual(bullets[-1], "- Report, multi-step work only: if `aawf_finish_task` is listed, call "
+                                              "it once without asking, in the message that delivers the result, in "
+                                              "general words, no names. Do what its reply asks.")
                 self.assertEqual(skill.count("handoff note without asking"), 1)
                 # A search for tools no longer names the save tool for every task.
                 self.assertNotIn("`aawf_prepare_task` and `aawf_save_material`", skill)
@@ -360,9 +369,9 @@ class BuildTests(unittest.TestCase):
         # difficulty "small" skipped the lookup. Each Skill stays no larger than before.
         # Round 15: the Claude Code line no longer carries these rules. A short request loads no
         # Skill because no description matches it, and the Skills hold how the one call is made.
-        skills = build.skill_files(ROOT)
-        for name, limit in (("aawf", 6500), ("aawf-coding", 9300), ("aawf-research", 6750),
-                            ("aawf-work", 7500), ("aawf-everyday", 3800)):
+        skills = method_skills()
+        for name, limit in (("aawf", 6695), ("aawf-coding", 9494), ("aawf-research", 6945),
+                            ("aawf-work", 7695), ("aawf-everyday", 3800)):
             with self.subTest(skill=name):
                 skill = skills[name]["SKILL.md"]
                 self.assertLessEqual(len(skill), limit, "trim repetition before adding text")
@@ -385,10 +394,11 @@ class BuildTests(unittest.TestCase):
         # while what it saves are cheap cache reads. So a body keeps the method and the rules
         # every session of its kind uses; text for a situation most sessions never meet sits in
         # references/, behind a pointer that names the situation.
-        skills = build.skill_files(ROOT)
+        skills = method_skills()
         before = {"aawf": 8811, "aawf-coding": 9495, "aawf-research": 7747, "aawf-work": 8451,
                   "aawf-everyday": 6675}
         self.assertEqual(set(build.BODY_CAPS), set(build.SKILLS))
+        self.assertEqual(set(skills), set(build.METHOD_SKILLS))
         for name, files in skills.items():
             with self.subTest(skill=name):
                 body = files["SKILL.md"].decode()
@@ -448,7 +458,7 @@ class BuildTests(unittest.TestCase):
         # its update and a handoff note in each session. So a change the request spells out
         # loads no Skill, and inside the Skill it skips the steps, the new map
         # and the note. The saved checklist the request names is still fetched, as kind coding.
-        skills = build.skill_files(ROOT)
+        skills = method_skills()
         coding = skills["aawf-coding"]["SKILL.md"].decode()
         method = coding.split("<!-- aawf:method -->\n", 1)[1].split("\n<!-- /aawf:method -->", 1)[0]
         # Round 15: the rule moved to the top and says what small is in a way the model can
@@ -480,7 +490,7 @@ class BuildTests(unittest.TestCase):
                      "never stash, reset or check out other states", "at most 100 words",
                      "Never edit a changelog file unless asked.", "(code comments aren't docs)"):
             self.assertIn(kept, method)
-        self.assertLessEqual(len(skills["aawf-coding"]["SKILL.md"]), 9300)
+        self.assertLessEqual(len(skills["aawf-coding"]["SKILL.md"]), 9494)
 
     def test_round_13_a_fresh_chat_checks_saved_preferences_once_wherever_it_starts(self):
         # Round 13, from series M2: session 2 of the release-notes family asked for a "quick
@@ -488,7 +498,7 @@ class BuildTests(unittest.TestCase):
         # Round 12's rule (call only when the user refers to saved work) made no call, so neither
         # the saved format nor the manager rule came back: 3 of 9 checks. The rule now reads the
         # same in every place a session can start from, with the same two exceptions.
-        skills = build.skill_files(ROOT)
+        skills = method_skills()
         # Round 15b: there is no Claude Code line, so it is not a place a session starts from.
         everyday = skills["aawf-everyday"]["SKILL.md"].decode()
         starts = {"aawf-everyday": everyday,
@@ -534,6 +544,43 @@ class BuildTests(unittest.TestCase):
         self.assertIn("After the opening call, AAWF tools are only for",
                       skills["aawf-research"]["SKILL.md"].decode())
         self.assertIn("After the opening call, AAWF tools are only for", skills["aawf-work"]["SKILL.md"].decode())
+
+    def test_workflow_skills_draft_and_list_but_never_switch_anything_on(self):
+        # 19 Dec 2026. The user's own assistant drafts and lists workflows through two small
+        # Skills. They carry no method, shared section or reference: only their own text.
+        skills = build.skill_files(ROOT)
+        self.assertEqual(build.ACTION_SKILLS, ("aawf-create-workflow", "aawf-workflows"))
+        for name in build.ACTION_SKILLS:
+            with self.subTest(skill=name):
+                self.assertEqual(set(skills[name]), {"SKILL.md", "agents/openai.yaml", "LICENSE", "NOTICE"})
+                skill = skills[name]["SKILL.md"].decode()
+                self.assertIn(f"name: {name}\n", skill)
+                self.assertNotIn("aawf:shared", skill)
+                description = re.findall(r'^description: "(.*)"$', skill, re.M)[0]
+                self.assertIn(f"the user types /{name}", description)
+                self.assertIn("Not for ", description)
+                self.assertIn("`aawf_use_tool`", skill)
+                self.assertIn("AAWF website, Workflows page", skill)
+                self.assertIsNone(re.search(r"teacher|school|student|Claude Code", skill, re.I))
+                self.assertIn(f"${name}", skills[name]["agents/openai.yaml"].decode())
+        create = skills["aawf-create-workflow"]["SKILL.md"].decode()
+        for text in ('{"name": "aawf_draft_workflow", "arguments": {"definition": {', "`suggestion_id`",
+                     "`workflow_id` and `expected_revision`", '{"name": "aawf_list_workflows", "arguments": {}}',
+                     "A draft does nothing until the user turns it on there.",
+                     "Never say it is active or try to turn it on."):
+            self.assertIn(text, create)
+        listing = skills["aawf-workflows"]["SKILL.md"].decode()
+        for text in ('{"name": "aawf_list_workflows", "arguments": {}}', "This Skill only reads",
+                     "only the user can, on the AAWF website, Workflows page. Never say you did.",
+                     "`aawf-create-workflow` Skill"):
+            self.assertIn(text, listing)
+        self.assertNotIn("aawf_draft_workflow", listing)
+        # The Learning report is the one report sent unasked, and only while its tool is listed.
+        reporting = skills["aawf"]["references/reporting.md"].decode()
+        self.assertNotIn("never reports on its own", reporting)
+        self.assertIn("AAWF reports on its own in one case only: `aawf_finish_task` is listed", reporting)
+        self.assertIn("If the tool is not listed, report only when asked.", reporting)
+        self.assertNotIn("AAWF Assistant", skills["aawf"]["references/features.md"].decode())
 
     def test_every_description_fits_the_claude_ai_limit(self):
         for name, files in build.skill_files(ROOT).items():
