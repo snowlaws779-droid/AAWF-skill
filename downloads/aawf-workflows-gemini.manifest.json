@@ -3,7 +3,7 @@
   "skill_version": "0.8.1",
   "name": "aawf-workflows",
   "assistant": "gemini",
-  "sha256": "bc59b940f2c4675c3f42873e693fe8ca4b685436233a54394011dbf32af02016",
+  "sha256": "b457e8dd6a1c34fb7904ed89fbb560445befe6791c58368605d9a3e34cbe35a8",
   "files": {
     "LICENSE.txt": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",

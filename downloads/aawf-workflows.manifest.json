@@ -2,7 +2,7 @@
   "schema_version": 2,
   "skill_version": "0.8.1",
   "name": "aawf-workflows",
-  "sha256": "6c12461ed7809fbb1702f8a39ca15916911279f816313b3c0f13b374d161dead",
+  "sha256": "38df4be4b31f11ba3db40eb4e236ccd2ad8900c1f86d1ce589521f7cf94c338f",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
