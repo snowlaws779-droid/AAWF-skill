@@ -6,8 +6,8 @@ Read this once, when AAWF tools are connected and the task needs more than the S
 | --- | --- |
 | The user's usual way isn't found, or `aawf_prepare_task` needs more than the Skill says to send | [preparation](preparation.md) |
 | Recalling or saving a note, a note by address, a note the answer left out, which project to name | [memory](memory.md) |
-| A saved workflow: using, fetching, its limits | [workflows](workflows.md) |
-| The user or an approved workflow asks for a report or a savings estimate | [reporting](reporting.md) |
+| A saved workflow: using, fetching, listing, drafting, its limits | [workflows](workflows.md) |
+| A report or savings estimate the user or an approved workflow asks for, or a Learning report that was refused or needs more than the Skill says | [reporting](reporting.md) |
 | The user turned on improvement reports | [learning](learning.md) |
 | Another AAWF tool, archive, history or restore | the rest of this file |
 
@@ -22,6 +22,8 @@ Some AAWF tools are not listed directly. Run one with `aawf_use_tool(name, argum
 - `aawf_restore_document(project_id, document_id, version_id, expected_version_id)`: make an old version current
 - `aawf_manage_memory(project_id, document_id, expected_version_id, action:archive|recover)`: hide a note from recall or bring it back
 - `aawf_list_memory_projects()`: every memory project's name, keywords and ID, newest first
+- `aawf_list_workflows()`: the user's saved workflows and AAWF's open suggestions, with their ids
+- `aawf_draft_workflow(definition, workflow_id?, expected_revision?, suggestion_id?)`: save a workflow as a draft; it never turns one on
 - `aawf_prepare_workflow(task, complexity:simple|moderate|complex|large, requested)`: older plan check
 - `aawf_get_workflow_preferences(skill_context?)`: the user's approved preferences
 - `aawf_calculate_impact(comparison)`: a requested savings estimate only; collect its inputs first

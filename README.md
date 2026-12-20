@@ -1,6 +1,6 @@
 # AAWF Skill
 
-AAWF helps the AI assistant you already use do tasks with less repeated work. This repository holds its five Skills, version 0.8.1.
+AAWF helps the AI assistant you already use do tasks with less repeated work. This repository holds its seven Skills, version 0.8.1.
 
 ## Set up
 
@@ -16,7 +16,7 @@ The quickest way is to let your agent do it. This works with agents that work wi
 3. Your agent asks before it writes to its Skills folder. Allow it, because that's where the Skills go.
 4. When it's done, start a new session so the agent loads the Skills.
 
-The agent copies the five Skills into its own Skills folder and tells you where. You can read the steps it follows first, in [Steps for the agent](SKILL_SETUP.md#steps-for-the-agent).
+The agent copies the seven Skills into its own Skills folder and tells you where. You can read the steps it follows first, in [Steps for the agent](SKILL_SETUP.md#steps-for-the-agent).
 
 In the Claude, ChatGPT or Gemini app, start a new chat and give it this prompt instead. The app's skill creator builds the main Skill, and you save it when it asks:
 
@@ -28,9 +28,9 @@ What each app needs first is in [Set up in the Claude, ChatGPT or Gemini app](SK
 
 ## The Skills
 
-Each Skill works alone. Installing all five is fine.
+Each Skill works alone. Installing all seven is fine.
 
-You don't have to call a Skill. Your assistant reads each Skill's short description and loads one by itself when a task spans several steps or files, continues earlier work or refers to your usual way of doing things. It answers greetings, self-contained quick asks and small edits you spell out directly, without AAWF. You can still ask for a Skill by name. Nothing here depends on one app: it uses only the description and the Skill's own first lines, which every app that supports Skills reads.
+You don't have to call a Skill. Your assistant reads each Skill's short description and loads one by itself when a task spans several steps or files, continues earlier work or refers to your usual way of doing things. It answers greetings, self-contained quick asks and small edits you spell out directly, without AAWF. You can still ask for a Skill by name. `/aawf-create-workflow` saves how you just did a task as a workflow draft, and `/aawf-workflows` lists your workflows. A draft does nothing until you turn it on, on the AAWF website's Workflows page. Nothing here depends on one app: it uses only the description and the Skill's own first lines, which every app that supports Skills reads.
 
 | Skill | Use it for | Folder | ZIP | Gemini ZIP |
 | --- | --- | --- | --- | --- |
@@ -39,6 +39,8 @@ You don't have to call a Skill. Your assistant reads each Skill's short descript
 | `aawf-research` | Research, sources and comparisons | [aawf-research](skills/aawf-research/) | [ZIP](downloads/aawf-research.zip) | [ZIP](downloads/aawf-research-gemini.zip) |
 | `aawf-work` | Documents, plans and professional writing | [aawf-work](skills/aawf-work/) | [ZIP](downloads/aawf-work.zip) | [ZIP](downloads/aawf-work-gemini.zip) |
 | `aawf-everyday` | Short messages, rewrites, summaries and sums done your usual way or "same as last time" | [aawf-everyday](skills/aawf-everyday/) | [ZIP](downloads/aawf-everyday.zip) | [ZIP](downloads/aawf-everyday-gemini.zip) |
+| `aawf-create-workflow` | Saving your way of doing a task as a workflow draft, or changing a saved workflow. Needs an AAWF account to save. | [aawf-create-workflow](skills/aawf-create-workflow/) | [ZIP](downloads/aawf-create-workflow.zip) | [ZIP](downloads/aawf-create-workflow-gemini.zip) |
+| `aawf-workflows` | Listing your saved workflows and AAWF's suggestions. Needs an AAWF account. | [aawf-workflows](skills/aawf-workflows/) | [ZIP](downloads/aawf-workflows.zip) | [ZIP](downloads/aawf-workflows-gemini.zip) |
 
 A text-only assistant can use the [ChatGPT instructions](downloads/aawf-chatgpt-instructions.md) or the [Gemini instructions](downloads/aawf-gemini-instructions.md) instead. Pasted instructions are always on, so they carry the same rule: a small or self-contained request is done directly.
 

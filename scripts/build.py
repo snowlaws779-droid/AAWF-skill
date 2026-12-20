@@ -31,7 +31,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "0.8.1"
 FIELDS = ("coding", "research", "work", "everyday")
-SKILLS = ("aawf", *(f"aawf-{field}" for field in FIELDS))
+METHOD_SKILLS = ("aawf", *(f"aawf-{field}" for field in FIELDS))
+# Skills for one AAWF action. They carry no method, shared sections or reference files.
+ACTION_SKILLS = ("aawf-create-workflow", "aawf-workflows")
+SKILLS = METHOD_SKILLS + ACTION_SKILLS
 SHARED = ("aawf-md.md", "aawf-md-template.md", "memory.md", "workflows.md",
           "preparation.md", "connected-tools.md", "reporting.md", "learning.md")
 MAIN_ONLY = ("features.md",)  # links to the main Skill's guides
@@ -39,8 +42,10 @@ SOURCE_NAMES = ("SKILL.md", "agents/openai.yaml")
 # The most a built SKILL.md may weigh, in bytes. A body is paid for in every session
 # (measured in round 12: as a cache write), a reference only in the session that opens it,
 # so text for a situation most sessions don't meet belongs in references/.
-BODY_CAPS = {"aawf": 6500, "aawf-coding": 9300, "aawf-research": 6750,
-             "aawf-work": 7500, "aawf-everyday": 3800}
+# 19 Dec 2026: the Learning report rule in the shared connected section added 195 bytes.
+BODY_CAPS = {"aawf": 6695, "aawf-coding": 9494, "aawf-research": 6945,
+             "aawf-work": 7695, "aawf-everyday": 3800,
+             "aawf-create-workflow": 3650, "aawf-workflows": 1400}
 DOWNLOADS = "website/public/downloads"
 
 
@@ -87,7 +92,7 @@ def skill_files(root: Path = ROOT) -> dict[str, dict[str, bytes]]:
     common["workflows/index.json"] = read_source(root / "workflows/index.json").encode()
     skills = {}
     for name in SKILLS:
-        files = dict(common)
+        files = dict(common) if name in METHOD_SKILLS else {key: common[key] for key in ("LICENSE", "NOTICE")}
         files["SKILL.md"] = sync_sections(read_source(root / f"skills/{name}/SKILL.md"), root).encode()
         if len(files["SKILL.md"]) > BODY_CAPS[name]:
             raise ValueError(f"{name}/SKILL.md is {len(files['SKILL.md'])} bytes, over its cap of "
@@ -125,7 +130,8 @@ def gemini_files(files: dict[str, bytes], root: Path = ROOT) -> dict[str, bytes]
     result = {path: value for path, value in files.items() if not path.startswith("agents/")}
     result["LICENSE.txt"] = result.pop("LICENSE")
     result["NOTICE.txt"] = result.pop("NOTICE")
-    result["workflows/index.txt"] = result.pop("workflows/index.json")
+    if "workflows/index.json" in result:
+        result["workflows/index.txt"] = result.pop("workflows/index.json")
     result["references/gemini.md"] = read_source(root / "hosts/gemini.md").encode()
     result["SKILL.md"] = result["SKILL.md"].rstrip() + b"\n\nNotes for this host: [Gemini](references/gemini.md).\n"
     names = {path: path.replace("/", "-") for path in result}

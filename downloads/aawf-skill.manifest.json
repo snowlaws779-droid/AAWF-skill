@@ -2,7 +2,7 @@
   "schema_version": 2,
   "skill_version": "0.8.1",
   "name": "aawf",
-  "sha256": "33edc29a034f1e0702b8d70211953253776458693deec00d1d33cb7ec7554fff",
+  "sha256": "53fb33384a183a1fc6ac2a9f311685b7c4cf656443232e119e7ebf5f6a246c7c",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -13,8 +13,8 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "38ed59969679e14d73e060188f757524ab3f8517c1d9413488a80ecc6379b8ee",
-      "bytes": 6487
+      "sha256": "aeccfc3d3b593060f2fa025438f331dfe7a0c6b1929855ce1e0b6af7f6f702dd",
+      "bytes": 6686
     },
     "agents/openai.yaml": {
       "sha256": "bbb27350dcb50d38d09aec27918d524077352fa79174ef0a51933ae33bd0f68a",
@@ -45,12 +45,12 @@
       "bytes": 6405
     },
     "references/connected-tools.md": {
-      "sha256": "0f8d1c49154ed01bf47c8fcc2b56f2273488e225ca31802ea91c8993937a7a1d",
-      "bytes": 3729
+      "sha256": "4d759598122e218b6c6097b82d18e7148e47e406b9c469839d5bb2e4795a6522",
+      "bytes": 4054
     },
     "references/features.md": {
-      "sha256": "75dda1162f20091f08797d1ce5636b2f95763faa2b19192fa84bd9d1aec3c1c7",
-      "bytes": 1246
+      "sha256": "fd3667493b7c1e8602a203f9adabb073aca6caa7bea42673fc94fa6df97f9ff6",
+      "bytes": 1279
     },
     "references/learning.md": {
       "sha256": "14049d57f6b6d1e6d222d987d0c9d51857211d260ecf6b821869cce71ab3fa8b",
@@ -65,12 +65,12 @@
       "bytes": 3025
     },
     "references/reporting.md": {
-      "sha256": "825122728fda5ef1c3989993582eb28a0427dc461b7eb3b88d1f01de1209337e",
-      "bytes": 2663
+      "sha256": "d8ab52ad6c110779d19b7716ea36c6b680e3d26ff91783cc808498ef5839828d",
+      "bytes": 4227
     },
     "references/workflows.md": {
-      "sha256": "816af81923439defc8a385916808bab9392182e8fb30f7f91f50a130d88980e1",
-      "bytes": 1837
+      "sha256": "9ac1bbb9cb04d3092e81d98aabef9042489aaf3b47f92537b19d63a8ef05e7fe",
+      "bytes": 2191
     },
     "workflows/index.json": {
       "sha256": "6321fd402c1dcbdcb8179e9f658b646db8c438d19b444ffa538202cfbc229ba8",
