@@ -2,7 +2,7 @@
   "schema_version": 2,
   "skill_version": "0.8.18",
   "name": "aawf-claude-code",
-  "sha256": "616e682bd41cd4a8a355642469e3de36c6b16f9be9460136da0dce8b1b352577",
+  "sha256": "def4028dcbd48da7cbcf1ba65d43888dc1118da5e1d9ec6364f2dbff94045f09",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -21,8 +21,8 @@
       "bytes": 440
     },
     "setup.py": {
-      "sha256": "b1a61ab9ea354a123a08558f39465a5879451c6362ccc2c70e1fe5cc1a686da0",
-      "bytes": 5862
+      "sha256": "e6b5d7d8fadf0df1bbe428690377ea61b17ba3b2c9dad2f57b68a2407dc6d030",
+      "bytes": 7168
     },
     "skills/aawf-coding/LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",

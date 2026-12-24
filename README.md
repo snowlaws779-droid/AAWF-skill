@@ -6,7 +6,7 @@ AAWF helps the AI assistant you already use do tasks with less repeated work. Th
 
 [Download the Claude Code kit](downloads/aawf-claude-code.zip) and follow the [setup steps](SKILL_SETUP.md#claude-code). Choose **Manual** to type `/aawf` when you want help. Choose **Automatic** (preview) to start each new chat in this project with AAWF. Some connected tools may be unavailable, and Claude can ask a helper to review files when permitted. Repeat setup with Manual to switch back.
 
-In both modes, use `/aawf-coding` yourself for coding help. Choosing a mode does not change other projects. Results vary by task and savings are not guaranteed.
+In both modes, use `/aawf-coding` yourself for coding help. Choosing a mode does not change other projects. If setup finds personal AAWF commands, it warns you before installing. Those commands can take priority. Results vary by task and savings are not guaranteed.
 
 ## Standard installation
 

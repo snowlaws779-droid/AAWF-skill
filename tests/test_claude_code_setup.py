@@ -23,11 +23,39 @@ class ClaudeCodeSetup(unittest.TestCase):
         with zipfile.ZipFile(archive) as files:
             files.extractall(self.base)
 
-    def setup(self, mode, apply=True, fail=False):
+    def setup(self, mode, apply=True, fail=False, keep_personal=False):
         cmd = [sys.executable, "-B", str(self.kit / "setup.py"), "--project",
                str(self.project), "--mode", mode]
-        proc = subprocess.run(cmd + (["--apply"] if apply else []), capture_output=True, text=True)
+        if keep_personal:
+            cmd.append("--keep-personal")
+        env = dict(os.environ, CLAUDE_CONFIG_DIR=str(self.base / "personal"))
+        proc = subprocess.run(cmd + (["--apply"] if apply else []), env=env,
+                              capture_output=True, text=True)
         self.assertEqual(proc.returncode, int(fail), proc.stderr)
+
+        return proc.stdout
+
+    def test_personal_command_requires_a_choice_but_never_blocks_switching_back(self):
+        skill = self.base / "personal/skills/aawf/SKILL.md"
+        skill.parent.mkdir(parents=True)
+        skill.write_text("private unchanged")
+        self.assertIn("/aawf", self.setup("automatic", apply=False))
+        self.setup("automatic", fail=True)
+        self.setup("manual", fail=True)
+        self.assertFalse(self.local.exists())
+        self.setup("automatic", keep_personal=True)
+        self.setup("manual")
+        self.assertNotIn("agent", json.loads(self.settings.read_bytes()))
+        self.assertEqual(skill.read_text(), "private unchanged")
+
+    def test_personal_helper_conflict_blocks_automatic_only(self):
+        agent = self.base / "personal/agents/aawf-helper.md"
+        agent.parent.mkdir(parents=True)
+        agent.write_text("independent")
+        self.setup("automatic", fail=True)
+        self.assertFalse(self.local.exists())
+        self.setup("manual")
+        self.assertEqual(agent.read_text(), "independent")
 
     def test_preview_and_manual_default(self):
         self.setup("automatic", apply=False)

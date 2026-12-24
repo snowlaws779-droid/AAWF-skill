@@ -31,7 +31,7 @@ def unique_keys(items):
     return dict(items)
 
 
-def configure(project, mode, apply):
+def configure(project, mode, apply, keep_personal=False):
     root = project.resolve(strict=True)
     if not root.is_dir() or root in (Path.home().resolve(), Path(root.anchor)):
         raise ValueError("Choose a specific project folder.")
@@ -47,6 +47,21 @@ def configure(project, mode, apply):
         raise ValueError("This project already has a different default assistant.")
     if not (KIT / "skills").is_dir() or {p.name for p in (KIT / "skills").iterdir()} != SKILLS:
         raise ValueError("Use the complete extracted Claude Code download.")
+    # A personal Skill can take precedence over a same-name project command.
+    # Check only known names. Never open or change personal files.
+    personal = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+    overlap = [name for name in sorted(SKILLS)
+               if (personal / "skills" / name / "SKILL.md").is_file()
+               or (personal / "commands" / (name + ".md")).is_file()]
+    if overlap:
+        print("Personal commands may take priority and keep their own activation rules: "
+              + ", ".join("/" + name for name in overlap))
+        print("Setup never changes personal files. Only use --keep-personal if you accept that behavior.")
+        if apply and not keep_personal and (automatic or config.get("agent") != AGENT):
+            raise ValueError("Choose whether to keep the existing personal commands first.")
+    if automatic and any((personal / "agents" / (name + ".md")).is_file()
+                         for name in (AGENT, "aawf-helper")):
+        raise ValueError("A personal assistant uses an AAWF profile name. Review it before switching.")
     sources = []
     for name in sorted(SKILLS):
         skill = KIT / "skills" / name
@@ -126,9 +141,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, required=True)
     parser.add_argument("--mode", choices=("manual", "automatic"), required=True)
+    parser.add_argument("--keep-personal", action="store_true",
+                        help="Allow existing personal commands to keep their own behavior.")
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     try:
-        configure(args.project, args.mode, args.apply)
+        configure(args.project, args.mode, args.apply, args.keep_personal)
     except (ValueError, OSError) as error:
         parser.exit(1, f"Setup stopped. {error}\n")
