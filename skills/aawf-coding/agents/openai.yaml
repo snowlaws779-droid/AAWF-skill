@@ -3,4 +3,4 @@ interface:
   short_description: "Build, fix and review code with focused checks"
   default_prompt: "Use $aawf-coding to complete this coding task, keeping every requirement."
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

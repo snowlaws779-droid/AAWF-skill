@@ -9,12 +9,13 @@ Sources (edit these):
                                     (aawf-md, aawf-md-short) keeps the rest in a
                                     reference file that the short form points to.
   skills/<name>/agents/openai.yaml  host metadata
+  skills/aawf-coding/scripts/aawf.py  optional local source reader (focus.py forwards)
   shared/*.md                       the one copy of the shared reference files
                                     (features.md goes to the main Skill only)
   hosts/*.md                        ChatGPT and Gemini notes
   workflows/index.json, LICENSE, NOTICE
 
-Everything else under skills/ and website/public/downloads/ is generated.
+Everything else under skills/ and downloads/ is generated.
 `--check` fails when any generated file differs or a dead file is left behind.
 """
 from __future__ import annotations
@@ -29,7 +30,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.8.1"
+VERSION = "0.8.18"
 FIELDS = ("coding", "research", "work", "everyday")
 METHOD_SKILLS = ("aawf", *(f"aawf-{field}" for field in FIELDS))
 # Skills for one AAWF action. They carry no method, shared sections or reference files.
@@ -43,7 +44,7 @@ SOURCE_NAMES = ("SKILL.md", "agents/openai.yaml")
 # (measured in round 12: as a cache write), a reference only in the session that opens it,
 # so text for a situation most sessions don't meet belongs in references/.
 # 19 Dec 2026: the Learning report rule in the shared connected section added 195 bytes.
-BODY_CAPS = {"aawf": 6695, "aawf-coding": 9494, "aawf-research": 6945,
+BODY_CAPS = {"aawf": 6695, "aawf-coding": 2600, "aawf-research": 6945,
              "aawf-work": 7695, "aawf-everyday": 3800,
              "aawf-create-workflow": 3650, "aawf-workflows": 1400}
 DOWNLOADS = "website/public/downloads"
@@ -98,6 +99,20 @@ def skill_files(root: Path = ROOT) -> dict[str, dict[str, bytes]]:
             raise ValueError(f"{name}/SKILL.md is {len(files['SKILL.md'])} bytes, over its cap of "
                              f"{BODY_CAPS[name]}: move rare-case text to a reference file")
         files["agents/openai.yaml"] = read_source(root / f"skills/{name}/agents/openai.yaml").encode()
+        if name in {"aawf", "aawf-work", "aawf-research", "aawf-coding"}:
+            scripts = ["scripts/aawf.py", "scripts/setup_project.py", "scripts/reader.txt",
+                       "scripts/evidence.txt", "scripts/Description.txt",
+                       "scripts/discover.py", "scripts/discovery.txt", "scripts/explore.py",
+                       "scripts/regions.py", "scripts/partners.py", "scripts/navigation.txt",
+                       "scripts/variants.py", "scripts/check_change.py",
+                       "scripts/surroundings.py", "scripts/follow.txt", "scripts/preview.py",
+                       "scripts/brief.py", "scripts/brief.txt", "scripts/guide.txt",
+                       "scripts/crosscheck.py", "scripts/orientation.py", "scripts/links.py",
+                       "scripts/parallel_cases.py", "scripts/survey.py", "scripts/review.txt"]
+            if name == "aawf-coding":
+                scripts.append("scripts/focus.py")
+            for script in scripts:
+                files[script] = read_source(root / "skills/aawf-coding" / script).encode()
         if name == "aawf":
             files.update({f"references/{extra}": read_source(root / "shared" / extra).encode()
                           for extra in MAIN_ONLY})
@@ -108,10 +123,12 @@ def skill_files(root: Path = ROOT) -> dict[str, dict[str, bytes]]:
 
 def archive_files(name: str, files: dict[str, bytes], **extra) -> tuple[bytes, dict]:
     buffer = io.BytesIO()
-    with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+    # zlib and zlib-ng emit different streams. These small downloads must have
+    # identical SHA-256 hashes on Windows, macOS and Linux.
+    with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_STORED) as archive:
         for path, data in sorted(files.items()):
             entry = zipfile.ZipInfo(f"{name}/{path}", date_time=ZIP_TIME)
-            entry.compress_type = zipfile.ZIP_DEFLATED
+            entry.create_system = 3
             entry.external_attr = 0o644 << 16
             archive.writestr(entry, data)
     content = buffer.getvalue()
@@ -127,7 +144,8 @@ def gemini_files(files: dict[str, bytes], root: Path = ROOT) -> dict[str, bytes]
     Paths become unique flat names (references/memory.md -> references-memory.md),
     and links are rewritten to match. Agent metadata is for other hosts.
     """
-    result = {path: value for path, value in files.items() if not path.startswith("agents/")}
+    result = {path: value for path, value in files.items() if not path.startswith(("agents/", "scripts/"))}
+    result["SKILL.md"] = re.sub(rb"<!-- aawf:local -->\n.*?<!-- /aawf:local -->\n\n", b"", result["SKILL.md"], flags=re.S)
     result["LICENSE.txt"] = result.pop("LICENSE")
     result["NOTICE.txt"] = result.pop("NOTICE")
     if "workflows/index.json" in result:
@@ -194,7 +212,21 @@ def outputs(root: Path = ROOT) -> dict[Path, bytes]:
                 {f"aawf/{path}": data.decode() for path, data in sorted(adapted.items())})
             if (root / "src/aawf_gateway").is_dir():
                 out[root / "src/aawf_gateway/AAWF_SKILL.md"] = files["SKILL.md"]
-    if app:  # In the AAWF-skill repo the repository itself is this bundle.
+    if app or (root / "integrations/claude-code").is_dir():
+        kit = root / "integrations/claude-code"
+        files = {path: (kit / path).read_bytes() for path in
+                 ("setup.py", "agents/aawf-auto.md", "agents/aawf-helper.md")}
+        for name, content in skills.items():
+            for path, data in content.items():
+                if path == "SKILL.md" and b"disable-model-invocation: true" not in data.split(b"---")[1]:
+                    data = data.replace(b"---\n", b"---\ndisable-model-invocation: true\n", 1)
+                files[f"skills/{name}/{path}"] = data
+        for path in ("LICENSE", "NOTICE"):
+            files[path] = (root / path).read_bytes()
+        packed, manifest = archive_files("aawf-claude-code", files)
+        out[downloads / "aawf-claude-code.zip"] = packed
+        out[downloads / "aawf-claude-code.manifest.json"] = json_bytes(manifest)
+    if app:
         packed, manifest = github_bundle(skills, root)
         out[downloads / "aawf-github-ready.zip"] = packed
         out[downloads / "aawf-github-ready.manifest.json"] = json_bytes(manifest)

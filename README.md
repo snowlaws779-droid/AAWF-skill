@@ -1,8 +1,14 @@
 # AAWF Skill
 
-AAWF helps the AI assistant you already use do tasks with less repeated work. This repository holds its seven Skills, version 0.8.1.
+AAWF helps the AI assistant you already use do tasks with less repeated work. This repository holds its seven Skills, version 0.8.18.
 
-## Set up
+## Claude Code in one project
+
+[Download the Claude Code kit](downloads/aawf-claude-code.zip) and follow the [setup steps](SKILL_SETUP.md#claude-code). Choose **Manual** to type `/aawf` when you want help. Choose **Automatic** (preview) to start each new chat in this project with AAWF. Some connected tools may be unavailable, and Claude can ask a helper to review files when permitted. Repeat setup with Manual to switch back.
+
+In both modes, use `/aawf-coding` yourself for coding help. Choosing a mode does not change other projects. Results vary by task and savings are not guaranteed.
+
+## Standard installation
 
 The quickest way is to let your agent do it. This works with agents that work with files on your computer, such as Claude Code, Codex and Antigravity.
 
@@ -30,7 +36,7 @@ What each app needs first is in [Set up in the Claude, ChatGPT or Gemini app](SK
 
 Each Skill works alone. Installing all seven is fine.
 
-You don't have to call a Skill. Your assistant reads each Skill's short description and loads one by itself when a task spans several steps or files, continues earlier work or refers to your usual way of doing things. It answers greetings, self-contained quick asks and small edits you spell out directly, without AAWF. You can still ask for a Skill by name. `/aawf-create-workflow` saves how you just did a task as a workflow draft, and `/aawf-workflows` lists your workflows. A draft does nothing until you turn it on, on the AAWF website's Workflows page. Nothing here depends on one app: it uses only the description and the Skill's own first lines, which every app that supports Skills reads.
+In a standard installation your assistant can select a relevant Skill when a task needs it. Coding is manual. Ask for `/aawf-coding` in Claude Code or `$aawf-coding` in Codex. Quick questions can go straight to the assistant. Workflow drafts stay inactive until you approve and enable them.
 
 | Skill | Use it for | Folder | ZIP | Gemini ZIP |
 | --- | --- | --- | --- | --- |
@@ -48,11 +54,11 @@ A text-only assistant can use the [ChatGPT instructions](downloads/aawf-chatgpt-
 
 - **Task and workflow selection.** A small or self-contained request is done directly. For larger work, Main uses a field guide or an approved workflow when the task calls for it.
 - **Context filtering.** An optional helper can prepare supplied material when counted future benefit covers the work. Required text and source associations are preserved.
-- **Execution and verification.** The assistant reuses suitable work and checks the affected requirements. For ongoing projects it keeps [AAWF.md](skills/aawf/references/aawf-md-template.md), a visible map at the top of the project folder that it reads first and updates at the end.
+- **Execution and verification.** The assistant reuses suitable work and checks the affected requirements. For ongoing projects it keeps [AAWF.md](skills/aawf/references/aawf-md-template.md), a project map in `AAWF-IGNORE/` when enabled. Existing maps at the project root are supported.
 - **Shared task memory.** With an authorized connection, an assistant can save or recall a project checkpoint across participating hosts.
 - **Usage measurement.** Requested reporting records the available evidence and its limits. A shorter response alone cannot establish savings.
 
-Basic use works offline. Connected workflows, memory and reporting require the corresponding service and permissions. The host assistant writes the answer.
+The local reader works offline. Your AI assistant may need an internet connection. Connected workflows, memory and reporting require the corresponding service and permissions. The host assistant writes the answer.
 
 ## Change the Skills
 

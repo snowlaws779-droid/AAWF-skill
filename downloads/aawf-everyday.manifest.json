@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "skill_version": "0.8.1",
+  "skill_version": "0.8.18",
   "name": "aawf-everyday",
-  "sha256": "fb05bbc7e91bf5f19b5b706b7e7f41a1c73ece8076500ce133935258f1171f3b",
+  "sha256": "4d88a65787586a4d0d78a324d9211d71a1cf702d2d8428266445581e3ab2c739",
   "files": {
     "LICENSE": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -13,8 +13,8 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "e695cb9d4871498e7d6682e8e3f3b1b996196a02b8ea27b2a491f9093a9ba5e8",
-      "bytes": 3785
+      "sha256": "aeb6bcd3321e06e78071e4364cd7e5cf78e5d759c7db5fea68f9244a6959cce1",
+      "bytes": 3621
     },
     "agents/openai.yaml": {
       "sha256": "773900160e69bea1d4713be31e93a4ffe8c0622ac9a18d524e0e0e064a9b8766",
@@ -25,8 +25,8 @@
       "bytes": 1021
     },
     "references/aawf-md.md": {
-      "sha256": "db335454bdcd6d53c1a869b39a7d0edf29b35a4e3ab90fbedc278d5f2c9d5b1d",
-      "bytes": 6405
+      "sha256": "d850a8e3da5d494beefc348e807c1b21df149d5fcc5d8716e36df03868129c65",
+      "bytes": 6625
     },
     "references/connected-tools.md": {
       "sha256": "4d759598122e218b6c6097b82d18e7148e47e406b9c469839d5bb2e4795a6522",
@@ -37,16 +37,16 @@
       "bytes": 1854
     },
     "references/memory.md": {
-      "sha256": "a70c6722a6691302c5ebc75f84024bbb9d8b2801fdeb8434fdde35ad62122c75",
-      "bytes": 5383
+      "sha256": "67026b49f581f70af58e645946a213303c7006f2e4722281a8df4a0c921a52ce",
+      "bytes": 5062
     },
     "references/preparation.md": {
-      "sha256": "bb63b5af0ec8b4f6c01a4e6546f3582ba504a02796cf498cd502ec9613e2c129",
-      "bytes": 3025
+      "sha256": "7363d009a4dff7dd3e5d8816271edf756e72af23f71a41e8c802d0e2b058f92a",
+      "bytes": 2745
     },
     "references/reporting.md": {
-      "sha256": "d8ab52ad6c110779d19b7716ea36c6b680e3d26ff91783cc808498ef5839828d",
-      "bytes": 4227
+      "sha256": "062cbd2ee0037aa42fc8a0605d28df85dc6016d93c538d71cdc6bf9975b68a9f",
+      "bytes": 4433
     },
     "references/workflows.md": {
       "sha256": "9ac1bbb9cb04d3092e81d98aabef9042489aaf3b47f92537b19d63a8ef05e7fe",

@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "skill_version": "0.8.1",
+  "skill_version": "0.8.18",
   "name": "aawf-create-workflow",
   "assistant": "gemini",
-  "sha256": "07e3b8a55c20e193793377dca63bc715f82f9a24c9397806b64e9a27813d2e0f",
+  "sha256": "d4542076813a4a413cf7bcc851079789d5c12af80f200aa751873ab397d84376",
   "files": {
     "LICENSE.txt": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -14,8 +14,8 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "8ac096b2df8d735da6d21c4d03f5d4736fd1e272c0c92842df4c7c68bc6946be",
-      "bytes": 3657
+      "sha256": "5ee197faa7efce7fe16b5dc0f5d530236d089540444545033ab323dd2b493856",
+      "bytes": 3503
     },
     "references-gemini.md": {
       "sha256": "a6544d36e130cda7468394bff19933ea045577ecb7331d882b2902d6cf458c0b",

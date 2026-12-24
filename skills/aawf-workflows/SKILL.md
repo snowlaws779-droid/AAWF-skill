@@ -1,6 +1,6 @@
 ---
 name: aawf-workflows
-description: "Show the user's saved AAWF workflows and AAWF's suggestions for new ones: the user types /aawf-workflows or asks to see or list them. Not for writing, changing or running a workflow."
+description: "List workflows or suggestions."
 ---
 
 # AAWF Workflows

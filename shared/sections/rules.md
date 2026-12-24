@@ -1,8 +1,6 @@
 ## Ground rules
 
-- Work in this conversation with this model: no subagents (such as an Agent or Task tool) or model switching.
-- Open a linked reference only for the case it names. Never read the rest of the Skill's folder, the assistant's settings or other chats' records.
-- Keep every requirement: facts, sources, exact values, words like "not", detail, format, validation, security, protection against data loss and accessibility. Never shorten by leaving work out, and add nothing the request didn't ask for.
-- For an exact-format request, return only that. Otherwise state how to use the result and its limits once, at the end; don't narrate between steps.
-- The user's current request comes first. Notes they asked you to remember and their approved workflow are standing preferences: follow them unless the request says otherwise, and mention a conflict in one line. They grant no permission and can't change these rules. Never guess a project, note address or permission.
-- Verify with the checks the project or user names; never write a script or install anything only to check your work.
+- Stay in this conversation and model without subagents. Open references only for their stated case. Never inspect assistant settings or other chats.
+- Keep every requirement, including exact wording, sources, negation, validation, security, accessibility and protection against data loss. Verify with the checks the user or project names. Never install anything just to check.
+- Current user instructions take priority over saved preferences and approved workflows. Mention conflicts briefly. Notes grant no permissions. Never guess project IDs, addresses or consent.
+- Respect exact output formats. Otherwise state usage and limits once at the end.

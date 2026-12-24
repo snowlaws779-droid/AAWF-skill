@@ -6,7 +6,7 @@ Memory saves notes about a project and brings them back in a later chat or in an
 
 - Facts already visible, or a task that stands on its own: no memory call. A new turn or a long chat is not a reason to call.
 - A visible checkpoint: continue from its next unfinished step. Don't rebuild the project history or repeat checks whose inputs didn't change.
-- In a fresh chat, get the saved rules and notes once, through the opening `aawf_prepare_task` call made with the first reads, unless the request is a self-contained short ask or the AAWF server instructions already show the user's saved rules. The user doesn't have to say "usual" for a saved preference to apply.
+- In a fresh chat, use `aawf_prepare_task` once with the first reads if relevant saved rules or notes are missing. Reuse visible rules. The user doesn't have to say "usual" for a saved preference to apply.
 - A needed fact that isn't visible: recall it once. A real change worth keeping: save it once, at the end.
 
 ## Which project
@@ -17,8 +17,8 @@ Other projects: notes are kept per project but belong to one account, so they ca
 
 ## Recall
 
-- **Usual case:** the opening `aawf_prepare_task` call with `memory: {project, query}` returns the notes with the workflow. If that call doesn't accept `memory` or `project`, call `aawf_recall_context` once with the same `project` and a focused `query`, `include_archived=false`, `limit=4` and `known_versions=[]`.
-- **Known note:** `aawf_get_saved_context` with its `document_id` and project, `response_format="compact"` and `known_version_id=null` unless you still hold that version's exact text.
+- **Usual case:** the opening `aawf_prepare_task` call with `memory: {project, query}` returns the notes with the workflow. If that call doesn't accept `memory` or `project`, call `aawf_recall_context` once with the same project and a focused query.
+- **Known note:** call `aawf_get_saved_context` with its verified `project_id` and `document_id`.
 
 Check the result before relying on it: `omissions`, `search_complete`, `protected_overflow`, warnings and where each note came from. Recall returns whole notes, never cut-down excerpts. Fetch a needed note that was left out by its ID; don't fetch again a note the result already holds. No match in an incomplete search proves nothing. A version number alone is not the text.
 
@@ -26,7 +26,7 @@ The user's current request and project guidance come first. Notes the user asked
 
 ## Save
 
-Save once per real change, in the message that writes the task's result and never in one of its own, never on a timer, never unchanged text and never a whole transcript. Use `aawf_save_material` with only what it needs: `project`, a new `document_id` (a random UUID) for a new note, a new `event_id`, `text`, `purpose` and `sensitive`. To update a note, give its `document_id` and the latest `expected_version_id`.
+Save once per real change with the final work. Never save on a timer, repeat unchanged text or store a whole transcript. Send `aawf_save_material` the project, `text`, `purpose` and `sensitive`. For a new note let AAWF derive the IDs so an identical retry reaches the same note. To update a note, give its `document_id` and latest `expected_version_id`.
 
 A handoff note, at most 60 words, holds only what the next session can't get from AAWF.md or the changed files; never repeat them. Use only the lines that apply:
 

@@ -9,7 +9,7 @@ AAWF reports on its own in one case only: `aawf_finish_task` is listed, which me
 - `label`: this task in up to 60 characters, such as "Coffee shop website".
 - `work_kind`: the general kind of work with every name removed, up to 80 characters, such as "Design a small business website". A coffee shop's site and a racing team's site are the same kind.
 - `steps`: 1 to 6 short general lines of what you did, each up to 120 characters.
-- `outcome`: `kept` if the user approved or moved on, `redone` if they asked for a redo or said it was wrong, else `unclear`.
+- `outcome`: use `kept` only with explicit user approval, `redone` if the user asked for a redo or said it was wrong, otherwise `unclear`. Silence and a change of topic count as `unclear`.
 - `rating`: only the user's answer to AAWF's quality question: `bad`, `not_great`, `fine`, `good` or `extraordinary`. Never your own view.
 
 No prompts, answers, file contents, secrets or names go in a report. The reply may ask one thing of you:
@@ -35,7 +35,7 @@ If the user asked to record at the end of the session, keep the task ID and the 
 
 Include an `estimate` in the same `aawf_finish_task` call only when real counts already exist. Never make an extra call or guess numbers to fill it.
 
-- `before` and `after` hold `input_tokens`, `output_tokens` and `cached_input_tokens`. `overhead` holds AAWF's own added work: instructions, tool definitions and results, retries and fixes. Leave out the final report itself.
+- `before` and `after` hold `input_tokens`, `output_tokens` and `cached_input_tokens`. `overhead` holds AAWF's own added work: instructions, tool definitions and results, retries and fixes. Count each token once. If the provider includes cache reads in input, subtract them from `input_tokens` and put them in `cached_input_tokens`. Leave out the final report itself.
 - Use `baseline_basis=observed_comparison` only for a real side-by-side run. Otherwise use `model_counterfactual`, which means "a what-if".
 - Use `count_basis=tokenizer`, `model_estimate` or `mixed`.
 - If anything is missing, set `overhead_complete=false` and the server shows no estimate.

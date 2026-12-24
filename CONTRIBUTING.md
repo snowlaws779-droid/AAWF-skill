@@ -10,3 +10,5 @@ Edit only the sources, then rebuild:
 Run `python scripts/build.py` to copy the shared files into each Skill and rebuild `downloads/`. Then run `python -m unittest discover -s tests`. The tests fail if any copy differs from its source, a link points nowhere, or a generated file is left over.
 
 Keep keys, private workflows and user data out of published files.
+
+The optional project installer and its two Claude Code profiles live under `integrations/claude-code/`. Edit the reader in `skills/aawf-coding/scripts/`. The build generates its other copies, archives and manifests. Keep Coding manual and the project setup reversible. Run `python scripts/build.py --check` after building. Verify that the downloads match the corresponding product archives before publishing.

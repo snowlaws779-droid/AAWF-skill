@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "skill_version": "0.8.1",
+  "skill_version": "0.8.18",
   "name": "aawf-coding",
   "assistant": "gemini",
-  "sha256": "729d2a34b15957ab5417d3e18558c60e1ebc959c33e6d875c6d1af06959993fd",
+  "sha256": "504294bf9c221e57fb41440f59967f2a77d37a5ac6f8b676428813058b8e158e",
   "files": {
     "LICENSE.txt": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -14,16 +14,16 @@
       "bytes": 1468
     },
     "SKILL.md": {
-      "sha256": "bc4b1ca91d66b0c5c93220a026bd837f73e9ba45e33622592a67777b8a78eea3",
-      "bytes": 9544
+      "sha256": "84d479ba270ea790c54a5547c6dcc02bba9871144620397cde5ec463538ab8bd",
+      "bytes": 2029
     },
     "references-aawf-md-template.md": {
       "sha256": "da67dfd4c6b34c9a47f4cef32d8f53f13099cc33c4998e82ddcf6792dcc766f6",
       "bytes": 1021
     },
     "references-aawf-md.md": {
-      "sha256": "a04c6b1a10a0b6c5ea7d1dffa7e677768b097782b08e48e076f95f35117e296b",
-      "bytes": 6416
+      "sha256": "6a98dc5ef120fc832c2f7410f13c7dce7b2b801b4e69fc5e7bb663225ecf447c",
+      "bytes": 6636
     },
     "references-connected-tools.md": {
       "sha256": "948093cfc41941aa1f06dd27eeedf51192904af461a224efc0565faf2e7a30b7",
@@ -38,16 +38,16 @@
       "bytes": 1854
     },
     "references-memory.md": {
-      "sha256": "9c3de7e6479553952e114e97e17932599a087e771b96aefcb4fde84ce80643c0",
-      "bytes": 5394
+      "sha256": "f9028bf2aacff0d9351749ee3900d772662f26f5e2beca52211f24d976bb1ea8",
+      "bytes": 5073
     },
     "references-preparation.md": {
-      "sha256": "bb7c85726b1bc94081f4e661c0585887b5a7d08b9f53485d02316df15caf041c",
-      "bytes": 3036
+      "sha256": "697b7826fda031136f7a4d9f7c82cb75000aa9c353b49dc7c8ee4a43cda2134e",
+      "bytes": 2756
     },
     "references-reporting.md": {
-      "sha256": "d8ab52ad6c110779d19b7716ea36c6b680e3d26ff91783cc808498ef5839828d",
-      "bytes": 4227
+      "sha256": "062cbd2ee0037aa42fc8a0605d28df85dc6016d93c538d71cdc6bf9975b68a9f",
+      "bytes": 4433
     },
     "references-workflows.md": {
       "sha256": "aeb5eb6724d136833f183f37e75e4ccb16db266b9d57899ba1bdb1df9ef3bf29",

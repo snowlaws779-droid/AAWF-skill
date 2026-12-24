@@ -1,0 +1,12 @@
+What is AAWF-IGNORE?
+
+You can leave this folder alone. Your AI assistant looks after it for you.
+
+It helps your assistant find the right parts of your project without
+opening every file. It keeps a short project guide and a reading tool here.
+If your project already has a guide, it may stay in its original location.
+
+Keep your own work outside this folder. Please leave the files here as
+they are. You never need to run them yourself.
+
+Curious about what's here? Ask your assistant to explain the project guide.

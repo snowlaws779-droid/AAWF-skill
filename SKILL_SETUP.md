@@ -6,25 +6,23 @@ AAWF helps the AI assistant you already use do tasks with less repeated work. Th
 - **Through the website:** an account, the Skill and a connection. You get everything: workflows, memory, AAWF preparation of the task, learning and savings.
 - **Ask the Claude, ChatGPT or Gemini app:** give it a prompt and its skill creator adds the main Skill for you to save. You can also upload the Skill yourself.
 
-Without an account, your assistant follows AAWF's method and writes an AAWF.md map of your project, but nothing is saved to an account. You can connect an account later.
+You can use the Skills locally without an AAWF account. Connect later if you want saved workflows, Memory or reporting.
 
 ## The Skills
 
 A Skill is a small folder of instructions your assistant reads when a task needs it. AAWF has seven. Each one works alone.
 
-You don't have to call a Skill. Your assistant loads one by itself, from its short description, when a task spans several steps or files, continues earlier work or refers to your usual way of doing things. It answers greetings, self-contained quick asks and small edits you spell out directly, without AAWF. You can still ask for a Skill by name.
-
 | Skill | Use it for |
 | --- | --- |
-| `aawf` | Any multi-step task, when the Skill for its kind isn't installed. Also holds the four field methods below as guides. |
-| `aawf-coding` | Building, fixing and reviewing code |
+| `aawf` | Multi-step work when the matching task Skill is missing. Includes the four task guides. |
+| `aawf-coding` | Manual only for building, fixing and reviewing code |
 | `aawf-research` | Research, sources and comparisons |
 | `aawf-work` | Documents, plans and professional writing |
-| `aawf-everyday` | Short messages, rewrites, summaries and sums done your usual way or "same as last time" |
-| `aawf-create-workflow` | Saving your way of doing a task as a workflow draft, or changing a saved workflow. The draft does nothing until you turn it on, on the AAWF website's Workflows page. |
-| `aawf-workflows` | Listing your saved workflows and AAWF's suggestions |
+| `aawf-everyday` | Short requests that depend on saved preferences |
+| `aawf-create-workflow` | Draft a workflow for review |
+| `aawf-workflows` | List workflows and suggestions |
 
-The last two need a connected AAWF account. The first five explain AAWF.md: a map of your project that your assistant writes, reads first and keeps up to date. It is a normal, visible file at the top of your project folder. Only the Skills themselves live in a hidden folder, managed by the app that installs them.
+The two workflow Skills need an account connection. For multi-file projects, your assistant can use a project map in `AAWF-IGNORE/AAWF.md`. If that file is missing, it can use an existing `AAWF.md` in the project root. A map never grants permission to read files.
 
 ## Set up with your agent
 
@@ -54,10 +52,10 @@ Follow these steps exactly. Change nothing outside the Skills folder chosen in s
    | Another agent that reads Agent Skills | its own user Skills folder, from its documentation. If you can't tell, ask the user. |
 
    If the user asked for one project only, use that project's folder instead: `.claude/skills/` for Claude Code, `.agents/skills/` for Codex or Antigravity, or `.gemini/skills/` for Gemini CLI, at the project root.
-3. If the Skills folder already has a folder named `aawf`, `aawf-coding`, `aawf-research`, `aawf-work`, `aawf-everyday`, `aawf-create-workflow`, `aawf-workflows` or `aawf-workflow`, it is an older AAWF. Move each one into a backup folder next to the Skills folder (not inside it), named `aawf-skills-backup-YYYY-MM-DD` with today's date.
-4. Copy the seven folders `skills/aawf`, `skills/aawf-coding`, `skills/aawf-research`, `skills/aawf-work`, `skills/aawf-everyday`, `skills/aawf-create-workflow` and `skills/aawf-workflows` into the Skills folder, each one whole.
-5. Check that each of the seven has `SKILL.md` at its top and that the `name:` in it matches the folder name.
-6. Tell the user, in a few lines: the folder you installed to, the seven Skills, any backup you made, and that a new session loads them. Connecting an AAWF account, for saved workflows, memory and savings, is optional and done on the AAWF website under **Workflows**, then **Use AAWF in your assistant**.
+3. Check all seven source folders in the table above before changing the installation. Each needs a top-level `SKILL.md` whose `name` matches its folder. If any is missing, stop and report which one.
+4. Back up existing folders with those exact names to a new sibling of the Skills folder named `aawf-skills-backup-YYYY-MM-DD`. Use a fresh suffix if that backup exists. Leave unrelated Skills untouched.
+5. Copy all seven folders from `skills/` in full. Verify each installed file against the source. On failure, restore the previous installation from this backup and report the problem.
+6. Tell the user where the seven Skills and any backup are, and that a new session loads them. Connecting an account for workflows, memory and savings is optional.
 
 Don't create AAWF.md, commit or push anything, or ask for or use a password or key during setup.
 
@@ -96,17 +94,29 @@ Download a ZIP from the website's setup page, or use the `skills/` folder of thi
 
 ### Claude Code
 
-The easiest way is [Set up with your agent](#set-up-with-your-agent). To do it by hand, copy the Skill folders you want into `~/.claude/skills/` (for all your projects) or `.claude/skills/` inside one project. Each folder keeps its own `SKILL.md` at the top. With a recent GitHub CLI (one that has `gh skill`), you can install them straight from this repository:
+For one project, [download the Claude Code kit](https://github.com/snowlaws779-droid/AAWF-skill/raw/refs/heads/main/downloads/aawf-claude-code.zip) and choose how to use it. **Manual** lets you type `/aawf` when you want it. **Automatic** (preview) starts new chats in this project with AAWF. It can ask a read-only helper to review files when allowed. It may limit other connected tools. Use `/aawf-coding` yourself in either mode.
+
+Extract `aawf-claude-code.zip`. From its extracted folder, run `python setup.py --project "PATH_TO_PROJECT" --mode manual` with Python 3.10 or newer. Choose `automatic` instead to start each chat with AAWF. Preview the changes, then repeat with `--apply` if you agree. Start a new chat. To switch back, repeat with `manual`. The seven Skills stay installed. Setup removes its local AAWF default and unchanged assistant files it added. Existing personal Skills and other installations are independent.
+
+For a standard installation without the project assistant, use [Set up with your agent](#set-up-with-your-agent). To do it by hand, copy the Skill folders you want into `~/.claude/skills/` (for all your projects) or `.claude/skills/` inside one project. Each folder keeps its own `SKILL.md` at the top. With a recent GitHub CLI (one that has `gh skill`), you can install them straight from this repository:
 
 ```
 gh skill install snowlaws779-droid/AAWF-skill --all --agent claude-code --scope user
 ```
 
-Start a new Claude Code session afterwards. Claude Code loads a Skill by itself when a task calls for it; you can also ask for one by name, for example `/aawf-coding`. AAWF adds nothing to `CLAUDE.md`. If an older setup added an AAWF line there, delete it: [hosts/claude-code.md](hosts/claude-code.md) says why.
+In version 0.8.18, Coding is manual in Claude Code and Codex. Start a new session after updating. Invoke `/aawf-coding` or `$aawf-coding` explicitly if desired. AAWF needs no line in `CLAUDE.md`. For a quick question, start normally without extra reader instructions. Keep your Skills and connection available.
+
+For an unfamiliar public project, a trusted host can [prepare excerpts without a file list](hosts/claude-code.md#searching-an-unfamiliar-public-project). This requires permission to read and share the entire clean export. Choose a short read for a proposed edit or a wider read for an investigation. Follow missing details in the original files. These tools never write to the export.
+
+For projects that only use local files, the Skills and reader work on their own. To use saved workflows, Memory or Learning, connect AAWF. For a new Claude Code MCP connection, [local scope](https://code.claude.com/docs/en/mcp#local-scope) keeps the connection in the current project. Check existing connections first to avoid adding a second copy.
+
+The [optional project reader](hosts/claude-code.md#optional-local-project-reader) ships with Main, Research, Work and Coding. It can run independently. For an authorized project run `py -I -S PATH/setup_project.py` from the project root with the trusted scripts directory in place of PATH. Verify the local copy with `--check` before using it. Setup includes a plain-language `Description.txt` so project owners know they can leave the folder alone. Treat the ignored folder like other local files. Git ignore rules do not provide privacy, access control or protection for files already tracked.
+
+For a targeted question across large files, a trusted host can [prepare numbered excerpts before the first turn](hosts/claude-code.md#preparing-source-excerpts). This is optional. Only share files you are allowed to send to the assistant. Setup never starts Claude or sends the files.
 
 ### ChatGPT
 
-ChatGPT's Skills page (under **Plugins**, then **Skills**, then **+**, then **Upload from your computer**) expects its own `.skill` file. AAWF's ZIP has not been checked there yet. Until it is, use the instructions file: download `aawf-chatgpt-instructions.md` and paste it into a project's or a custom GPT's instructions. Pasted instructions are always on, so their first rule is to do a small or self-contained request directly.
+ChatGPT's Skills page (under **Plugins**, then **Skills**, then **+**, then **Upload from your computer**) expects its own `.skill` file. AAWF's ZIP has not been checked there yet. Until it is, use the instructions file: download `aawf-chatgpt-instructions.md` and paste it into a project's or a custom GPT's instructions.
 
 ### Gemini
 

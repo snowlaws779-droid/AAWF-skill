@@ -1,0 +1,744 @@
+{
+  "schema_version": 2,
+  "skill_version": "0.8.18",
+  "name": "aawf-claude-code",
+  "sha256": "616e682bd41cd4a8a355642469e3de36c6b16f9be9460136da0dce8b1b352577",
+  "files": {
+    "LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "NOTICE": {
+      "sha256": "e37b27840c00ebb6b6b1af9482efb4f85ce178bb93b3fcd624d990e328b64ff6",
+      "bytes": 1468
+    },
+    "agents/aawf-auto.md": {
+      "sha256": "40155a31869d323a231fd247f63dadccdcc5bc5b844c5b55df2f2bb789589fbf",
+      "bytes": 1417
+    },
+    "agents/aawf-helper.md": {
+      "sha256": "70d38aa8acbc12640e339f397318f45c6d5364768742689442b22a56ae0220ec",
+      "bytes": 440
+    },
+    "setup.py": {
+      "sha256": "b1a61ab9ea354a123a08558f39465a5879451c6362ccc2c70e1fe5cc1a686da0",
+      "bytes": 5862
+    },
+    "skills/aawf-coding/LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "skills/aawf-coding/NOTICE": {
+      "sha256": "e37b27840c00ebb6b6b1af9482efb4f85ce178bb93b3fcd624d990e328b64ff6",
+      "bytes": 1468
+    },
+    "skills/aawf-coding/SKILL.md": {
+      "sha256": "679dfa44b90069994433549b376ff2474a03e94d83ebab2b892386bdee9ecc22",
+      "bytes": 2552
+    },
+    "skills/aawf-coding/agents/openai.yaml": {
+      "sha256": "16a4771e571b9a2b4bc229d1f35a3ac96ec5b79dcdd67cc8f1e1e031d905c686",
+      "bytes": 248
+    },
+    "skills/aawf-coding/references/aawf-md-template.md": {
+      "sha256": "da67dfd4c6b34c9a47f4cef32d8f53f13099cc33c4998e82ddcf6792dcc766f6",
+      "bytes": 1021
+    },
+    "skills/aawf-coding/references/aawf-md.md": {
+      "sha256": "d850a8e3da5d494beefc348e807c1b21df149d5fcc5d8716e36df03868129c65",
+      "bytes": 6625
+    },
+    "skills/aawf-coding/references/connected-tools.md": {
+      "sha256": "4d759598122e218b6c6097b82d18e7148e47e406b9c469839d5bb2e4795a6522",
+      "bytes": 4054
+    },
+    "skills/aawf-coding/references/learning.md": {
+      "sha256": "14049d57f6b6d1e6d222d987d0c9d51857211d260ecf6b821869cce71ab3fa8b",
+      "bytes": 1854
+    },
+    "skills/aawf-coding/references/memory.md": {
+      "sha256": "67026b49f581f70af58e645946a213303c7006f2e4722281a8df4a0c921a52ce",
+      "bytes": 5062
+    },
+    "skills/aawf-coding/references/preparation.md": {
+      "sha256": "7363d009a4dff7dd3e5d8816271edf756e72af23f71a41e8c802d0e2b058f92a",
+      "bytes": 2745
+    },
+    "skills/aawf-coding/references/reporting.md": {
+      "sha256": "062cbd2ee0037aa42fc8a0605d28df85dc6016d93c538d71cdc6bf9975b68a9f",
+      "bytes": 4433
+    },
+    "skills/aawf-coding/references/workflows.md": {
+      "sha256": "9ac1bbb9cb04d3092e81d98aabef9042489aaf3b47f92537b19d63a8ef05e7fe",
+      "bytes": 2191
+    },
+    "skills/aawf-coding/scripts/Description.txt": {
+      "sha256": "54133dfa47087826f33da451120bb33c59edade405ef90910a697ecbfa73aeb0",
+      "bytes": 514
+    },
+    "skills/aawf-coding/scripts/aawf.py": {
+      "sha256": "0cae35181bb438886ef84addeaa8d05265f2c29dc53ecc761703ced1947206f0",
+      "bytes": 47762
+    },
+    "skills/aawf-coding/scripts/brief.py": {
+      "sha256": "98dd17310b22deb356b72a95f372c7bfa986ffefa356a662dbe9136ca6e1c064",
+      "bytes": 58192
+    },
+    "skills/aawf-coding/scripts/brief.txt": {
+      "sha256": "35545b930c3c5b919d7e421fa382f52aee27885ae0e442b9c6d8ff308d91c399",
+      "bytes": 534
+    },
+    "skills/aawf-coding/scripts/check_change.py": {
+      "sha256": "06fd2b31bd8881a406e05483e2d4cdacf91e73792bec68bdfdba755392af89d9",
+      "bytes": 15530
+    },
+    "skills/aawf-coding/scripts/crosscheck.py": {
+      "sha256": "fbb2b2384e1a025b2b6ba91011d999e9391279586ed65c714e355560a170c84b",
+      "bytes": 13173
+    },
+    "skills/aawf-coding/scripts/discover.py": {
+      "sha256": "0cca21cf4938ace9516c7548e4d3dcb1dc81032c99599c3fd248c4bf7b93095a",
+      "bytes": 47059
+    },
+    "skills/aawf-coding/scripts/discovery.txt": {
+      "sha256": "ba3be650fece6f852a7ac0f82615fd8dee244d0a7709d78d3c384d560dc76438",
+      "bytes": 417
+    },
+    "skills/aawf-coding/scripts/evidence.txt": {
+      "sha256": "aca61531b02c49ebbce2e5e3852c3932b527f6a5cfcfe7ab0c11b3149644de29",
+      "bytes": 327
+    },
+    "skills/aawf-coding/scripts/explore.py": {
+      "sha256": "aab2acf35da8d293b244de21ce9a7a672972caae125d8f6a08846686cb877217",
+      "bytes": 98250
+    },
+    "skills/aawf-coding/scripts/focus.py": {
+      "sha256": "634eced64103314f5d8c9ecfb6cb6b7f5970224173c3534470a53c9dc6ca7e62",
+      "bytes": 358
+    },
+    "skills/aawf-coding/scripts/follow.txt": {
+      "sha256": "f34b267ac155bb6cdcf2401ac29b495b964885f7f5fbb101ab7ba167d2deabd6",
+      "bytes": 525
+    },
+    "skills/aawf-coding/scripts/guide.txt": {
+      "sha256": "fe48d6d71359201f8aef9909f4bf91159c99b54f5cf510348352719152d7427f",
+      "bytes": 440
+    },
+    "skills/aawf-coding/scripts/links.py": {
+      "sha256": "7004d1059c02a453efd1ef8efed5724418391ca1b78b8793688277b8cc071449",
+      "bytes": 53357
+    },
+    "skills/aawf-coding/scripts/navigation.txt": {
+      "sha256": "af9866dad48b8e78a3f29f7e7207f2361cd7b9f88fba0d1b912e5af326f557e0",
+      "bytes": 338
+    },
+    "skills/aawf-coding/scripts/orientation.py": {
+      "sha256": "c9e97d4e393a68adfd95435f68da6a11ff4e0ae79dda6f84653c2d0828fef7b2",
+      "bytes": 36246
+    },
+    "skills/aawf-coding/scripts/parallel_cases.py": {
+      "sha256": "f87329c177d7d8f919c9c4263737476cd2e36f66d1b214051220dc8b8fdf9106",
+      "bytes": 10373
+    },
+    "skills/aawf-coding/scripts/partners.py": {
+      "sha256": "813a050a66bdc7f1e725cefe1e48168bbb3d3f2b4a4350ec43f093dc0de1545f",
+      "bytes": 5063
+    },
+    "skills/aawf-coding/scripts/preview.py": {
+      "sha256": "837649f8a289082fe2bb7f179d7460684aea157d4ab75ee27f62aa1edd4c6560",
+      "bytes": 25020
+    },
+    "skills/aawf-coding/scripts/reader.txt": {
+      "sha256": "c0267fd3e21590c296e2d96f2ee0ecf547590003ab2f3787f663e6dabbe78a42",
+      "bytes": 412
+    },
+    "skills/aawf-coding/scripts/regions.py": {
+      "sha256": "0eacea091b152476dda5f5af09e92087b019597ac74679642d11167b25057097",
+      "bytes": 13881
+    },
+    "skills/aawf-coding/scripts/review.txt": {
+      "sha256": "5b2bc5f2773fbf7f55cdbc22b8765cedd2f7d0965c7d78366acfdbda9836dcfd",
+      "bytes": 526
+    },
+    "skills/aawf-coding/scripts/setup_project.py": {
+      "sha256": "85932ed6a3197cf5e4bf57a130fc7350d9fe1f0aa55940b47243c714f136a436",
+      "bytes": 16488
+    },
+    "skills/aawf-coding/scripts/surroundings.py": {
+      "sha256": "19cfc9052b2a93916d35d34e63bdb2cb2595f3b32e72d4b6fb642e2f28356de7",
+      "bytes": 39843
+    },
+    "skills/aawf-coding/scripts/survey.py": {
+      "sha256": "95d2fa10d674c5da6ff3f11cdce4e5e741870e49e78e6bc8be5a21e923f3169c",
+      "bytes": 4280
+    },
+    "skills/aawf-coding/scripts/variants.py": {
+      "sha256": "279f321b34ed7c24c2ac52250cb94ebe9200bae3ab69513e1a41b8d71b7c087d",
+      "bytes": 8401
+    },
+    "skills/aawf-coding/workflows/index.json": {
+      "sha256": "6321fd402c1dcbdcb8179e9f658b646db8c438d19b444ffa538202cfbc229ba8",
+      "bytes": 36
+    },
+    "skills/aawf-create-workflow/LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "skills/aawf-create-workflow/NOTICE": {
+      "sha256": "e37b27840c00ebb6b6b1af9482efb4f85ce178bb93b3fcd624d990e328b64ff6",
+      "bytes": 1468
+    },
+    "skills/aawf-create-workflow/SKILL.md": {
+      "sha256": "a0fdcd132ea5c53e8e11b2f5866cc710414726a62791c5b7e1f862b699449e20",
+      "bytes": 3480
+    },
+    "skills/aawf-create-workflow/agents/openai.yaml": {
+      "sha256": "5bfec1ecd653d6580e8c72934c0bdf2b01f14f8d4b1f1c3d3cea659f6f4bff1e",
+      "bytes": 243
+    },
+    "skills/aawf-everyday/LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "skills/aawf-everyday/NOTICE": {
+      "sha256": "e37b27840c00ebb6b6b1af9482efb4f85ce178bb93b3fcd624d990e328b64ff6",
+      "bytes": 1468
+    },
+    "skills/aawf-everyday/SKILL.md": {
+      "sha256": "1a2598b5a92cf9424b9c65b9517bde5cbe1961485b6068853045b0fedb90b9d4",
+      "bytes": 3652
+    },
+    "skills/aawf-everyday/agents/openai.yaml": {
+      "sha256": "773900160e69bea1d4713be31e93a4ffe8c0622ac9a18d524e0e0e064a9b8766",
+      "bytes": 250
+    },
+    "skills/aawf-everyday/references/aawf-md-template.md": {
+      "sha256": "da67dfd4c6b34c9a47f4cef32d8f53f13099cc33c4998e82ddcf6792dcc766f6",
+      "bytes": 1021
+    },
+    "skills/aawf-everyday/references/aawf-md.md": {
+      "sha256": "d850a8e3da5d494beefc348e807c1b21df149d5fcc5d8716e36df03868129c65",
+      "bytes": 6625
+    },
+    "skills/aawf-everyday/references/connected-tools.md": {
+      "sha256": "4d759598122e218b6c6097b82d18e7148e47e406b9c469839d5bb2e4795a6522",
+      "bytes": 4054
+    },
+    "skills/aawf-everyday/references/learning.md": {
+      "sha256": "14049d57f6b6d1e6d222d987d0c9d51857211d260ecf6b821869cce71ab3fa8b",
+      "bytes": 1854
+    },
+    "skills/aawf-everyday/references/memory.md": {
+      "sha256": "67026b49f581f70af58e645946a213303c7006f2e4722281a8df4a0c921a52ce",
+      "bytes": 5062
+    },
+    "skills/aawf-everyday/references/preparation.md": {
+      "sha256": "7363d009a4dff7dd3e5d8816271edf756e72af23f71a41e8c802d0e2b058f92a",
+      "bytes": 2745
+    },
+    "skills/aawf-everyday/references/reporting.md": {
+      "sha256": "062cbd2ee0037aa42fc8a0605d28df85dc6016d93c538d71cdc6bf9975b68a9f",
+      "bytes": 4433
+    },
+    "skills/aawf-everyday/references/workflows.md": {
+      "sha256": "9ac1bbb9cb04d3092e81d98aabef9042489aaf3b47f92537b19d63a8ef05e7fe",
+      "bytes": 2191
+    },
+    "skills/aawf-everyday/workflows/index.json": {
+      "sha256": "6321fd402c1dcbdcb8179e9f658b646db8c438d19b444ffa538202cfbc229ba8",
+      "bytes": 36
+    },
+    "skills/aawf-research/LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "skills/aawf-research/NOTICE": {
+      "sha256": "e37b27840c00ebb6b6b1af9482efb4f85ce178bb93b3fcd624d990e328b64ff6",
+      "bytes": 1468
+    },
+    "skills/aawf-research/SKILL.md": {
+      "sha256": "2118d9239fefc1fcf904aaeaad1a8ba5112edbd9035de16c4dba38fc3351a30d",
+      "bytes": 5982
+    },
+    "skills/aawf-research/agents/openai.yaml": {
+      "sha256": "646f1cf3d20c667cf586ebcfa5b705ab20b47a7d3c03f21a55898d7741404270",
+      "bytes": 254
+    },
+    "skills/aawf-research/references/aawf-md-template.md": {
+      "sha256": "da67dfd4c6b34c9a47f4cef32d8f53f13099cc33c4998e82ddcf6792dcc766f6",
+      "bytes": 1021
+    },
+    "skills/aawf-research/references/aawf-md.md": {
+      "sha256": "d850a8e3da5d494beefc348e807c1b21df149d5fcc5d8716e36df03868129c65",
+      "bytes": 6625
+    },
+    "skills/aawf-research/references/connected-tools.md": {
+      "sha256": "4d759598122e218b6c6097b82d18e7148e47e406b9c469839d5bb2e4795a6522",
+      "bytes": 4054
+    },
+    "skills/aawf-research/references/learning.md": {
+      "sha256": "14049d57f6b6d1e6d222d987d0c9d51857211d260ecf6b821869cce71ab3fa8b",
+      "bytes": 1854
+    },
+    "skills/aawf-research/references/memory.md": {
+      "sha256": "67026b49f581f70af58e645946a213303c7006f2e4722281a8df4a0c921a52ce",
+      "bytes": 5062
+    },
+    "skills/aawf-research/references/preparation.md": {
+      "sha256": "7363d009a4dff7dd3e5d8816271edf756e72af23f71a41e8c802d0e2b058f92a",
+      "bytes": 2745
+    },
+    "skills/aawf-research/references/reporting.md": {
+      "sha256": "062cbd2ee0037aa42fc8a0605d28df85dc6016d93c538d71cdc6bf9975b68a9f",
+      "bytes": 4433
+    },
+    "skills/aawf-research/references/workflows.md": {
+      "sha256": "9ac1bbb9cb04d3092e81d98aabef9042489aaf3b47f92537b19d63a8ef05e7fe",
+      "bytes": 2191
+    },
+    "skills/aawf-research/scripts/Description.txt": {
+      "sha256": "54133dfa47087826f33da451120bb33c59edade405ef90910a697ecbfa73aeb0",
+      "bytes": 514
+    },
+    "skills/aawf-research/scripts/aawf.py": {
+      "sha256": "0cae35181bb438886ef84addeaa8d05265f2c29dc53ecc761703ced1947206f0",
+      "bytes": 47762
+    },
+    "skills/aawf-research/scripts/brief.py": {
+      "sha256": "98dd17310b22deb356b72a95f372c7bfa986ffefa356a662dbe9136ca6e1c064",
+      "bytes": 58192
+    },
+    "skills/aawf-research/scripts/brief.txt": {
+      "sha256": "35545b930c3c5b919d7e421fa382f52aee27885ae0e442b9c6d8ff308d91c399",
+      "bytes": 534
+    },
+    "skills/aawf-research/scripts/check_change.py": {
+      "sha256": "06fd2b31bd8881a406e05483e2d4cdacf91e73792bec68bdfdba755392af89d9",
+      "bytes": 15530
+    },
+    "skills/aawf-research/scripts/crosscheck.py": {
+      "sha256": "fbb2b2384e1a025b2b6ba91011d999e9391279586ed65c714e355560a170c84b",
+      "bytes": 13173
+    },
+    "skills/aawf-research/scripts/discover.py": {
+      "sha256": "0cca21cf4938ace9516c7548e4d3dcb1dc81032c99599c3fd248c4bf7b93095a",
+      "bytes": 47059
+    },
+    "skills/aawf-research/scripts/discovery.txt": {
+      "sha256": "ba3be650fece6f852a7ac0f82615fd8dee244d0a7709d78d3c384d560dc76438",
+      "bytes": 417
+    },
+    "skills/aawf-research/scripts/evidence.txt": {
+      "sha256": "aca61531b02c49ebbce2e5e3852c3932b527f6a5cfcfe7ab0c11b3149644de29",
+      "bytes": 327
+    },
+    "skills/aawf-research/scripts/explore.py": {
+      "sha256": "aab2acf35da8d293b244de21ce9a7a672972caae125d8f6a08846686cb877217",
+      "bytes": 98250
+    },
+    "skills/aawf-research/scripts/follow.txt": {
+      "sha256": "f34b267ac155bb6cdcf2401ac29b495b964885f7f5fbb101ab7ba167d2deabd6",
+      "bytes": 525
+    },
+    "skills/aawf-research/scripts/guide.txt": {
+      "sha256": "fe48d6d71359201f8aef9909f4bf91159c99b54f5cf510348352719152d7427f",
+      "bytes": 440
+    },
+    "skills/aawf-research/scripts/links.py": {
+      "sha256": "7004d1059c02a453efd1ef8efed5724418391ca1b78b8793688277b8cc071449",
+      "bytes": 53357
+    },
+    "skills/aawf-research/scripts/navigation.txt": {
+      "sha256": "af9866dad48b8e78a3f29f7e7207f2361cd7b9f88fba0d1b912e5af326f557e0",
+      "bytes": 338
+    },
+    "skills/aawf-research/scripts/orientation.py": {
+      "sha256": "c9e97d4e393a68adfd95435f68da6a11ff4e0ae79dda6f84653c2d0828fef7b2",
+      "bytes": 36246
+    },
+    "skills/aawf-research/scripts/parallel_cases.py": {
+      "sha256": "f87329c177d7d8f919c9c4263737476cd2e36f66d1b214051220dc8b8fdf9106",
+      "bytes": 10373
+    },
+    "skills/aawf-research/scripts/partners.py": {
+      "sha256": "813a050a66bdc7f1e725cefe1e48168bbb3d3f2b4a4350ec43f093dc0de1545f",
+      "bytes": 5063
+    },
+    "skills/aawf-research/scripts/preview.py": {
+      "sha256": "837649f8a289082fe2bb7f179d7460684aea157d4ab75ee27f62aa1edd4c6560",
+      "bytes": 25020
+    },
+    "skills/aawf-research/scripts/reader.txt": {
+      "sha256": "c0267fd3e21590c296e2d96f2ee0ecf547590003ab2f3787f663e6dabbe78a42",
+      "bytes": 412
+    },
+    "skills/aawf-research/scripts/regions.py": {
+      "sha256": "0eacea091b152476dda5f5af09e92087b019597ac74679642d11167b25057097",
+      "bytes": 13881
+    },
+    "skills/aawf-research/scripts/review.txt": {
+      "sha256": "5b2bc5f2773fbf7f55cdbc22b8765cedd2f7d0965c7d78366acfdbda9836dcfd",
+      "bytes": 526
+    },
+    "skills/aawf-research/scripts/setup_project.py": {
+      "sha256": "85932ed6a3197cf5e4bf57a130fc7350d9fe1f0aa55940b47243c714f136a436",
+      "bytes": 16488
+    },
+    "skills/aawf-research/scripts/surroundings.py": {
+      "sha256": "19cfc9052b2a93916d35d34e63bdb2cb2595f3b32e72d4b6fb642e2f28356de7",
+      "bytes": 39843
+    },
+    "skills/aawf-research/scripts/survey.py": {
+      "sha256": "95d2fa10d674c5da6ff3f11cdce4e5e741870e49e78e6bc8be5a21e923f3169c",
+      "bytes": 4280
+    },
+    "skills/aawf-research/scripts/variants.py": {
+      "sha256": "279f321b34ed7c24c2ac52250cb94ebe9200bae3ab69513e1a41b8d71b7c087d",
+      "bytes": 8401
+    },
+    "skills/aawf-research/workflows/index.json": {
+      "sha256": "6321fd402c1dcbdcb8179e9f658b646db8c438d19b444ffa538202cfbc229ba8",
+      "bytes": 36
+    },
+    "skills/aawf-work/LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "skills/aawf-work/NOTICE": {
+      "sha256": "e37b27840c00ebb6b6b1af9482efb4f85ce178bb93b3fcd624d990e328b64ff6",
+      "bytes": 1468
+    },
+    "skills/aawf-work/SKILL.md": {
+      "sha256": "de93c9cb43cb9ce7773c1516fbac03e929d39f9d7a0c0f76a1dd3cb3aab7c3f9",
+      "bytes": 6682
+    },
+    "skills/aawf-work/agents/openai.yaml": {
+      "sha256": "f3d1fb7e3383cb6ea8905b3a5fae920142be634ac0ddd2cdc26c240a2f2ca3c1",
+      "bytes": 252
+    },
+    "skills/aawf-work/references/aawf-md-template.md": {
+      "sha256": "da67dfd4c6b34c9a47f4cef32d8f53f13099cc33c4998e82ddcf6792dcc766f6",
+      "bytes": 1021
+    },
+    "skills/aawf-work/references/aawf-md.md": {
+      "sha256": "d850a8e3da5d494beefc348e807c1b21df149d5fcc5d8716e36df03868129c65",
+      "bytes": 6625
+    },
+    "skills/aawf-work/references/connected-tools.md": {
+      "sha256": "4d759598122e218b6c6097b82d18e7148e47e406b9c469839d5bb2e4795a6522",
+      "bytes": 4054
+    },
+    "skills/aawf-work/references/learning.md": {
+      "sha256": "14049d57f6b6d1e6d222d987d0c9d51857211d260ecf6b821869cce71ab3fa8b",
+      "bytes": 1854
+    },
+    "skills/aawf-work/references/memory.md": {
+      "sha256": "67026b49f581f70af58e645946a213303c7006f2e4722281a8df4a0c921a52ce",
+      "bytes": 5062
+    },
+    "skills/aawf-work/references/preparation.md": {
+      "sha256": "7363d009a4dff7dd3e5d8816271edf756e72af23f71a41e8c802d0e2b058f92a",
+      "bytes": 2745
+    },
+    "skills/aawf-work/references/reporting.md": {
+      "sha256": "062cbd2ee0037aa42fc8a0605d28df85dc6016d93c538d71cdc6bf9975b68a9f",
+      "bytes": 4433
+    },
+    "skills/aawf-work/references/workflows.md": {
+      "sha256": "9ac1bbb9cb04d3092e81d98aabef9042489aaf3b47f92537b19d63a8ef05e7fe",
+      "bytes": 2191
+    },
+    "skills/aawf-work/scripts/Description.txt": {
+      "sha256": "54133dfa47087826f33da451120bb33c59edade405ef90910a697ecbfa73aeb0",
+      "bytes": 514
+    },
+    "skills/aawf-work/scripts/aawf.py": {
+      "sha256": "0cae35181bb438886ef84addeaa8d05265f2c29dc53ecc761703ced1947206f0",
+      "bytes": 47762
+    },
+    "skills/aawf-work/scripts/brief.py": {
+      "sha256": "98dd17310b22deb356b72a95f372c7bfa986ffefa356a662dbe9136ca6e1c064",
+      "bytes": 58192
+    },
+    "skills/aawf-work/scripts/brief.txt": {
+      "sha256": "35545b930c3c5b919d7e421fa382f52aee27885ae0e442b9c6d8ff308d91c399",
+      "bytes": 534
+    },
+    "skills/aawf-work/scripts/check_change.py": {
+      "sha256": "06fd2b31bd8881a406e05483e2d4cdacf91e73792bec68bdfdba755392af89d9",
+      "bytes": 15530
+    },
+    "skills/aawf-work/scripts/crosscheck.py": {
+      "sha256": "fbb2b2384e1a025b2b6ba91011d999e9391279586ed65c714e355560a170c84b",
+      "bytes": 13173
+    },
+    "skills/aawf-work/scripts/discover.py": {
+      "sha256": "0cca21cf4938ace9516c7548e4d3dcb1dc81032c99599c3fd248c4bf7b93095a",
+      "bytes": 47059
+    },
+    "skills/aawf-work/scripts/discovery.txt": {
+      "sha256": "ba3be650fece6f852a7ac0f82615fd8dee244d0a7709d78d3c384d560dc76438",
+      "bytes": 417
+    },
+    "skills/aawf-work/scripts/evidence.txt": {
+      "sha256": "aca61531b02c49ebbce2e5e3852c3932b527f6a5cfcfe7ab0c11b3149644de29",
+      "bytes": 327
+    },
+    "skills/aawf-work/scripts/explore.py": {
+      "sha256": "aab2acf35da8d293b244de21ce9a7a672972caae125d8f6a08846686cb877217",
+      "bytes": 98250
+    },
+    "skills/aawf-work/scripts/follow.txt": {
+      "sha256": "f34b267ac155bb6cdcf2401ac29b495b964885f7f5fbb101ab7ba167d2deabd6",
+      "bytes": 525
+    },
+    "skills/aawf-work/scripts/guide.txt": {
+      "sha256": "fe48d6d71359201f8aef9909f4bf91159c99b54f5cf510348352719152d7427f",
+      "bytes": 440
+    },
+    "skills/aawf-work/scripts/links.py": {
+      "sha256": "7004d1059c02a453efd1ef8efed5724418391ca1b78b8793688277b8cc071449",
+      "bytes": 53357
+    },
+    "skills/aawf-work/scripts/navigation.txt": {
+      "sha256": "af9866dad48b8e78a3f29f7e7207f2361cd7b9f88fba0d1b912e5af326f557e0",
+      "bytes": 338
+    },
+    "skills/aawf-work/scripts/orientation.py": {
+      "sha256": "c9e97d4e393a68adfd95435f68da6a11ff4e0ae79dda6f84653c2d0828fef7b2",
+      "bytes": 36246
+    },
+    "skills/aawf-work/scripts/parallel_cases.py": {
+      "sha256": "f87329c177d7d8f919c9c4263737476cd2e36f66d1b214051220dc8b8fdf9106",
+      "bytes": 10373
+    },
+    "skills/aawf-work/scripts/partners.py": {
+      "sha256": "813a050a66bdc7f1e725cefe1e48168bbb3d3f2b4a4350ec43f093dc0de1545f",
+      "bytes": 5063
+    },
+    "skills/aawf-work/scripts/preview.py": {
+      "sha256": "837649f8a289082fe2bb7f179d7460684aea157d4ab75ee27f62aa1edd4c6560",
+      "bytes": 25020
+    },
+    "skills/aawf-work/scripts/reader.txt": {
+      "sha256": "c0267fd3e21590c296e2d96f2ee0ecf547590003ab2f3787f663e6dabbe78a42",
+      "bytes": 412
+    },
+    "skills/aawf-work/scripts/regions.py": {
+      "sha256": "0eacea091b152476dda5f5af09e92087b019597ac74679642d11167b25057097",
+      "bytes": 13881
+    },
+    "skills/aawf-work/scripts/review.txt": {
+      "sha256": "5b2bc5f2773fbf7f55cdbc22b8765cedd2f7d0965c7d78366acfdbda9836dcfd",
+      "bytes": 526
+    },
+    "skills/aawf-work/scripts/setup_project.py": {
+      "sha256": "85932ed6a3197cf5e4bf57a130fc7350d9fe1f0aa55940b47243c714f136a436",
+      "bytes": 16488
+    },
+    "skills/aawf-work/scripts/surroundings.py": {
+      "sha256": "19cfc9052b2a93916d35d34e63bdb2cb2595f3b32e72d4b6fb642e2f28356de7",
+      "bytes": 39843
+    },
+    "skills/aawf-work/scripts/survey.py": {
+      "sha256": "95d2fa10d674c5da6ff3f11cdce4e5e741870e49e78e6bc8be5a21e923f3169c",
+      "bytes": 4280
+    },
+    "skills/aawf-work/scripts/variants.py": {
+      "sha256": "279f321b34ed7c24c2ac52250cb94ebe9200bae3ab69513e1a41b8d71b7c087d",
+      "bytes": 8401
+    },
+    "skills/aawf-work/workflows/index.json": {
+      "sha256": "6321fd402c1dcbdcb8179e9f658b646db8c438d19b444ffa538202cfbc229ba8",
+      "bytes": 36
+    },
+    "skills/aawf-workflows/LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "skills/aawf-workflows/NOTICE": {
+      "sha256": "e37b27840c00ebb6b6b1af9482efb4f85ce178bb93b3fcd624d990e328b64ff6",
+      "bytes": 1468
+    },
+    "skills/aawf-workflows/SKILL.md": {
+      "sha256": "3058f7eba369223d962e99487d959e6fca344830648e980c0712adbd7f96c87a",
+      "bytes": 1269
+    },
+    "skills/aawf-workflows/agents/openai.yaml": {
+      "sha256": "f5694d330f38029bd3bfbce2671ae0d6959b08bbd06d3d73bf9dfc7655fc9dde",
+      "bytes": 236
+    },
+    "skills/aawf/LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "skills/aawf/NOTICE": {
+      "sha256": "e37b27840c00ebb6b6b1af9482efb4f85ce178bb93b3fcd624d990e328b64ff6",
+      "bytes": 1468
+    },
+    "skills/aawf/SKILL.md": {
+      "sha256": "12701b98ff0a6d4e8167ef1cd4c08f6df4c00fcd48e0c494d03a6aecc3ecc33c",
+      "bytes": 5479
+    },
+    "skills/aawf/agents/openai.yaml": {
+      "sha256": "bbb27350dcb50d38d09aec27918d524077352fa79174ef0a51933ae33bd0f68a",
+      "bytes": 224
+    },
+    "skills/aawf/guides/coding.md": {
+      "sha256": "90f72105dd63d2a080242fb84d934073f6a3970d4149030b8af7585e1b0df3c4",
+      "bytes": 839
+    },
+    "skills/aawf/guides/everyday.md": {
+      "sha256": "8a2d265927014ed72fa7437621423e0c4628c50f9c8b033b3aa9cd8ab828fb29",
+      "bytes": 1570
+    },
+    "skills/aawf/guides/research.md": {
+      "sha256": "c27144c642e5c8ed0098cb0f2f730d6f9fd434c0ac058bc507b963182de742ff",
+      "bytes": 2312
+    },
+    "skills/aawf/guides/work.md": {
+      "sha256": "b01bab8e75e067b81c54a98f5c81db1f589f2561656e7735b1f7054a7e2ea1cc",
+      "bytes": 2940
+    },
+    "skills/aawf/references/aawf-md-template.md": {
+      "sha256": "da67dfd4c6b34c9a47f4cef32d8f53f13099cc33c4998e82ddcf6792dcc766f6",
+      "bytes": 1021
+    },
+    "skills/aawf/references/aawf-md.md": {
+      "sha256": "d850a8e3da5d494beefc348e807c1b21df149d5fcc5d8716e36df03868129c65",
+      "bytes": 6625
+    },
+    "skills/aawf/references/connected-tools.md": {
+      "sha256": "4d759598122e218b6c6097b82d18e7148e47e406b9c469839d5bb2e4795a6522",
+      "bytes": 4054
+    },
+    "skills/aawf/references/features.md": {
+      "sha256": "fd3667493b7c1e8602a203f9adabb073aca6caa7bea42673fc94fa6df97f9ff6",
+      "bytes": 1279
+    },
+    "skills/aawf/references/learning.md": {
+      "sha256": "14049d57f6b6d1e6d222d987d0c9d51857211d260ecf6b821869cce71ab3fa8b",
+      "bytes": 1854
+    },
+    "skills/aawf/references/memory.md": {
+      "sha256": "67026b49f581f70af58e645946a213303c7006f2e4722281a8df4a0c921a52ce",
+      "bytes": 5062
+    },
+    "skills/aawf/references/preparation.md": {
+      "sha256": "7363d009a4dff7dd3e5d8816271edf756e72af23f71a41e8c802d0e2b058f92a",
+      "bytes": 2745
+    },
+    "skills/aawf/references/reporting.md": {
+      "sha256": "062cbd2ee0037aa42fc8a0605d28df85dc6016d93c538d71cdc6bf9975b68a9f",
+      "bytes": 4433
+    },
+    "skills/aawf/references/workflows.md": {
+      "sha256": "9ac1bbb9cb04d3092e81d98aabef9042489aaf3b47f92537b19d63a8ef05e7fe",
+      "bytes": 2191
+    },
+    "skills/aawf/scripts/Description.txt": {
+      "sha256": "54133dfa47087826f33da451120bb33c59edade405ef90910a697ecbfa73aeb0",
+      "bytes": 514
+    },
+    "skills/aawf/scripts/aawf.py": {
+      "sha256": "0cae35181bb438886ef84addeaa8d05265f2c29dc53ecc761703ced1947206f0",
+      "bytes": 47762
+    },
+    "skills/aawf/scripts/brief.py": {
+      "sha256": "98dd17310b22deb356b72a95f372c7bfa986ffefa356a662dbe9136ca6e1c064",
+      "bytes": 58192
+    },
+    "skills/aawf/scripts/brief.txt": {
+      "sha256": "35545b930c3c5b919d7e421fa382f52aee27885ae0e442b9c6d8ff308d91c399",
+      "bytes": 534
+    },
+    "skills/aawf/scripts/check_change.py": {
+      "sha256": "06fd2b31bd8881a406e05483e2d4cdacf91e73792bec68bdfdba755392af89d9",
+      "bytes": 15530
+    },
+    "skills/aawf/scripts/crosscheck.py": {
+      "sha256": "fbb2b2384e1a025b2b6ba91011d999e9391279586ed65c714e355560a170c84b",
+      "bytes": 13173
+    },
+    "skills/aawf/scripts/discover.py": {
+      "sha256": "0cca21cf4938ace9516c7548e4d3dcb1dc81032c99599c3fd248c4bf7b93095a",
+      "bytes": 47059
+    },
+    "skills/aawf/scripts/discovery.txt": {
+      "sha256": "ba3be650fece6f852a7ac0f82615fd8dee244d0a7709d78d3c384d560dc76438",
+      "bytes": 417
+    },
+    "skills/aawf/scripts/evidence.txt": {
+      "sha256": "aca61531b02c49ebbce2e5e3852c3932b527f6a5cfcfe7ab0c11b3149644de29",
+      "bytes": 327
+    },
+    "skills/aawf/scripts/explore.py": {
+      "sha256": "aab2acf35da8d293b244de21ce9a7a672972caae125d8f6a08846686cb877217",
+      "bytes": 98250
+    },
+    "skills/aawf/scripts/follow.txt": {
+      "sha256": "f34b267ac155bb6cdcf2401ac29b495b964885f7f5fbb101ab7ba167d2deabd6",
+      "bytes": 525
+    },
+    "skills/aawf/scripts/guide.txt": {
+      "sha256": "fe48d6d71359201f8aef9909f4bf91159c99b54f5cf510348352719152d7427f",
+      "bytes": 440
+    },
+    "skills/aawf/scripts/links.py": {
+      "sha256": "7004d1059c02a453efd1ef8efed5724418391ca1b78b8793688277b8cc071449",
+      "bytes": 53357
+    },
+    "skills/aawf/scripts/navigation.txt": {
+      "sha256": "af9866dad48b8e78a3f29f7e7207f2361cd7b9f88fba0d1b912e5af326f557e0",
+      "bytes": 338
+    },
+    "skills/aawf/scripts/orientation.py": {
+      "sha256": "c9e97d4e393a68adfd95435f68da6a11ff4e0ae79dda6f84653c2d0828fef7b2",
+      "bytes": 36246
+    },
+    "skills/aawf/scripts/parallel_cases.py": {
+      "sha256": "f87329c177d7d8f919c9c4263737476cd2e36f66d1b214051220dc8b8fdf9106",
+      "bytes": 10373
+    },
+    "skills/aawf/scripts/partners.py": {
+      "sha256": "813a050a66bdc7f1e725cefe1e48168bbb3d3f2b4a4350ec43f093dc0de1545f",
+      "bytes": 5063
+    },
+    "skills/aawf/scripts/preview.py": {
+      "sha256": "837649f8a289082fe2bb7f179d7460684aea157d4ab75ee27f62aa1edd4c6560",
+      "bytes": 25020
+    },
+    "skills/aawf/scripts/reader.txt": {
+      "sha256": "c0267fd3e21590c296e2d96f2ee0ecf547590003ab2f3787f663e6dabbe78a42",
+      "bytes": 412
+    },
+    "skills/aawf/scripts/regions.py": {
+      "sha256": "0eacea091b152476dda5f5af09e92087b019597ac74679642d11167b25057097",
+      "bytes": 13881
+    },
+    "skills/aawf/scripts/review.txt": {
+      "sha256": "5b2bc5f2773fbf7f55cdbc22b8765cedd2f7d0965c7d78366acfdbda9836dcfd",
+      "bytes": 526
+    },
+    "skills/aawf/scripts/setup_project.py": {
+      "sha256": "85932ed6a3197cf5e4bf57a130fc7350d9fe1f0aa55940b47243c714f136a436",
+      "bytes": 16488
+    },
+    "skills/aawf/scripts/surroundings.py": {
+      "sha256": "19cfc9052b2a93916d35d34e63bdb2cb2595f3b32e72d4b6fb642e2f28356de7",
+      "bytes": 39843
+    },
+    "skills/aawf/scripts/survey.py": {
+      "sha256": "95d2fa10d674c5da6ff3f11cdce4e5e741870e49e78e6bc8be5a21e923f3169c",
+      "bytes": 4280
+    },
+    "skills/aawf/scripts/variants.py": {
+      "sha256": "279f321b34ed7c24c2ac52250cb94ebe9200bae3ab69513e1a41b8d71b7c087d",
+      "bytes": 8401
+    },
+    "skills/aawf/workflows/index.json": {
+      "sha256": "6321fd402c1dcbdcb8179e9f658b646db8c438d19b444ffa538202cfbc229ba8",
+      "bytes": 36
+    }
+  }
+}

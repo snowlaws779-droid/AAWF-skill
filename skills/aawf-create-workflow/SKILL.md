@@ -1,6 +1,6 @@
 ---
 name: aawf-create-workflow
-description: "Draft or change an AAWF workflow: the user types /aawf-create-workflow, says \"save this as a workflow\", or accepts AAWF's offer to save one. Not for running or listing workflows."
+description: "Draft or revise workflows."
 ---
 
 # AAWF Create Workflow
